@@ -56,18 +56,18 @@ ACTIONS = {
 }
 
 
-def run_suite(seed, trials_per_level):
+def run_suite(seed, trials_per_level, *, scenes=SCENES, actions=ACTIONS, observation=observe):
     rng = np.random.default_rng(seed)
     suite = {}
-    for scene in SCENES:
+    for scene in scenes:
         scores = []
         for level in range(3):
             for _ in range(trials_per_level):
                 reference = reference_trace(rng)
-                observed = observe(reference, scene, level, rng)
+                observed = observation(reference, scene, level, rng)
                 baseline_mse = np.mean((observed - reference)**2)
                 gains = []
-                for action in ACTIONS.values():
+                for action in actions.values():
                     output = action(observed.copy())
                     mse = np.mean((output - reference)**2)
                     gains.append(10 * np.log10(baseline_mse / max(mse, 1e-12)))
