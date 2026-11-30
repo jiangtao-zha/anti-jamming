@@ -1,0 +1,103 @@
+import csv
+import unittest
+from contextlib import ExitStack
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import call, patch
+
+import numpy as np
+
+import validate_evaluation as evaluation
+from utils.test_contract import FORBIDDEN_ALGORITHM_KEYS
+
+
+class EvaluationInputTests(unittest.TestCase):
+    def setUp(self):
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.output_dir = Path(stack.enter_context(TemporaryDirectory()))
+        rng = np.random.default_rng(7)
+        self.template = rng.normal(size=16).astype(complex)
+        self.target = np.zeros(128, dtype=complex)
+        self.target[40:56] = self.template
+        self.received = self.target + 0.1 * rng.normal(size=128)
+        self.config = {
+            'C': 1.0, 'Fs': 1.0, 'N': 128, 'M': 1, 'pulse_samples': 16,
+            'target_start_idx': 40, 'target_idx': 48, 'target_dist': 17,
+            'jam_info': {'label': 'fixture'},
+        }
+        stack.enter_context(patch.object(evaluation, 'JAMMERS', ['fixture']))
+        stack.enter_context(patch.object(evaluation, 'get_phase1_radar_params', return_value=self.config))
+        stack.enter_context(patch.object(evaluation, 'RadarEnvironment', return_value=SimpleNamespace(
+            generate_target_signal=lambda: self.template,
+        )))
+        stack.enter_context(patch.object(evaluation.JammerLoader, 'load', return_value=SimpleNamespace(
+            generate=lambda **_: {'received': self.received, 'target': self.target},
+        )))
+
+    def test_candidate_inputs_and_identity_are_isolated(self):
+        observed_inputs = []
+
+        def mutate(inputs):
+            inputs['Srt_matrix'][0, 0] += 1
+            inputs['St_base'][0] += 100
+            return inputs['Srt_matrix'], inputs['St_base']
+
+        def observe(inputs):
+            self.assertFalse(FORBIDDEN_ALGORITHM_KEYS.intersection(inputs))
+            np.testing.assert_array_equal(inputs['St_base'], self.template)
+            observed_inputs.append(inputs['Srt_matrix'][0].copy())
+            return inputs['Srt_matrix'], inputs['St_base']
+
+        def lookup(name):
+            return {'mutate': mutate, 'observe': observe}[name]
+
+        candidates = ['Identity', 'mutate', 'adapt_filter', 'observe']
+        stub_types = {name: name for name in candidates[1:]}
+        stub_params = {name: {} for name in candidates[1:]}
+        original_received = self.received.copy()
+        original_target = self.target.copy()
+        original_template = self.template.copy()
+        with (
+            patch.object(evaluation, 'ALGORITHMS', candidates),
+            patch.object(evaluation, 'ALGORITHM_TYPES', stub_types),
+            patch.object(evaluation, 'ALGORITHM_PARAMS', stub_params),
+            patch.object(evaluation, 'get_antijam_func', side_effect=lookup) as get_adapter,
+        ):
+            rows, summary, _ = evaluation.run_matrix(self.output_dir, seeds=[7])
+
+        self.assertEqual(len(observed_inputs), 8)
+        for received, target in zip(observed_inputs[::2], observed_inputs[1::2]):
+            np.testing.assert_array_equal(received, original_received)
+            np.testing.assert_array_equal(target, original_target)
+        np.testing.assert_array_equal(self.received, original_received)
+        np.testing.assert_array_equal(self.target, original_target)
+        np.testing.assert_array_equal(self.template, original_template)
+        self.assertNotIn(call('adapt_filter'), get_adapter.call_args_list)
+        self.assertTrue(all(row['oracle_input_status'] == 'PASS' for row in rows))
+        baseline_rows = [row for row in rows if row['algorithm'] in ('Identity', 'observe')]
+        self.assertTrue(all(row['interface_ok'] and row['delta_sinr_db'] == 0 for row in baseline_rows))
+        blocked = [row for row in summary if row['Algorithm'] == 'adapt_filter']
+        self.assertEqual(len(blocked), 4)
+        self.assertTrue(all(row['Conclusion'] == 'Blocked oracle-risk' for row in blocked))
+        with (self.output_dir / 'oracle_check.csv').open(newline='') as file:
+            audits = list(csv.DictReader(file))
+        self.assertEqual(len(audits), 4)
+        self.assertTrue(all(row['target_idx_in_radar_par'] == 'False' for row in audits))
+        self.assertTrue(all(row['oracle_input_status'] == 'PASS' for row in audits))
+
+    def test_reintroduced_truth_stops_before_dispatch(self):
+        build_input = evaluation._whitelist_radar_par
+
+        def leak(config, received, template):
+            return {**build_input(config, received, template), 'target_idx': config['target_idx']}
+
+        with (
+            patch.object(evaluation, '_whitelist_radar_par', side_effect=leak),
+            patch.object(evaluation, 'get_antijam_func') as get_adapter,
+        ):
+            with self.assertRaisesRegex(ValueError, 'target_idx'):
+                evaluation.run_matrix(self.output_dir, seeds=[7])
+        get_adapter.assert_not_called()
+        self.assertFalse((self.output_dir / 'metrics.csv').exists())

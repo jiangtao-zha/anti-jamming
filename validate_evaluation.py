@@ -14,6 +14,7 @@ from anti_jamming.adapters import get_antijam_func
 from configs.phase1_radar import get_phase1_radar_params
 from unified_framework import JammerLoader, RadarEnvironment
 from utils.evaluation import evaluate_algorithm_output, evaluate_target_preservation
+from utils.test_contract import _audit_algorithm_input, _whitelist_radar_par
 
 
 JAMMERS = [
@@ -71,13 +72,13 @@ def _rate(rows, key):
 
 
 def _conclusion(rows, algorithm):
-    if algorithm == 'Identity':
-        return 'Baseline'
     if algorithm == 'adapt_filter':
         return 'Blocked oracle-risk'
     valid = [row for row in rows if row['interface_ok']]
     if not valid:
         return 'Interface FAIL'
+    if algorithm == 'Identity':
+        return 'Baseline'
     delta = _mean(valid, 'delta_sinr_db')
     delta_ci = _ci95(valid, 'delta_sinr_db')
     pd_before = _rate(valid, 'detected_before')
@@ -115,50 +116,56 @@ def run_matrix(output_dir, seeds):
                     seed=seed,
                 )
                 received = generated['received']
-                # No target_idx, jammer type, true jammer, or jam_info enters
-                # the algorithm adapter dictionary below.
-                radar_par = dict(config)
-                radar_par['Srt_matrix'] = received[np.newaxis, :]
-                radar_par['St_base'] = target_template
+                target = generated['target']
+                case_input_keys = set()
                 for algorithm in ALGORITHMS:
+                    radar_par = _whitelist_radar_par(config, received.copy(), target_template)
+                    target_only_par = _whitelist_radar_par(config, target.copy(), target_template)
+                    input_keys = radar_par.keys() | target_only_par.keys()
+                    case_input_keys.update(input_keys)
+                    audit = _audit_algorithm_input(input_keys)
+                    if audit['oracle_input_status'] != 'PASS':
+                        raise ValueError(f"Evaluation-only fields in algorithm input: {audit['forbidden_keys_present']}")
+
                     base = {
                         'jammer': jammer_type,
                         'algorithm': algorithm,
                         'jsr_db': jsr_db,
                         'seed': seed,
                         'interface_ok': False,
-                        'oracle_target_idx_passed': False,
-                        'oracle_jammer_info_passed': False,
+                        'oracle_target_idx_passed': 'target_idx' in input_keys,
+                        'oracle_jammer_info_passed': 'jam_info' in input_keys,
+                        **audit,
                     }
+                    if algorithm == 'adapt_filter':
+                        base['evaluation_status'] = 'BLOCKED_ORACLE'
+                        raw_rows.append(base)
+                        continue
+
                     tracemalloc.start()
                     tracemalloc.reset_peak()
                     started = time.perf_counter()
                     try:
                         if algorithm == 'Identity':
-                            processed = received.copy()
+                            processed = radar_par['Srt_matrix'][0]
+                            processed_target = target_only_par['Srt_matrix'][0]
                         else:
                             func = get_antijam_func(ALGORITHM_TYPES[algorithm])
                             processed, _ = func(
                                 radar_par, **ALGORITHM_PARAMS[algorithm]
                             )
                             processed = np.asarray(processed)[0]
-
-                        target_only_par = dict(radar_par)
-                        target_only_par['Srt_matrix'] = generated['target'][np.newaxis, :]
-                        if algorithm == 'Identity':
-                            processed_target = generated['target'].copy()
-                        else:
                             processed_target, _ = func(
                                 target_only_par, **ALGORITHM_PARAMS[algorithm]
                             )
                             processed_target = np.asarray(processed_target)[0]
                         target_metrics = evaluate_target_preservation(
-                            generated['target'], processed_target, config
+                            target, processed_target, config
                         )
                         runtime_ms = (time.perf_counter() - started) * 1000.0
                         _, peak_memory = tracemalloc.get_traced_memory()
                         metrics = evaluate_algorithm_output(
-                            generated['target'],
+                            target,
                             received,
                             processed,
                             config,
@@ -167,8 +174,10 @@ def run_matrix(output_dir, seeds):
                         )
                         base.update(metrics)
                         base.update(target_metrics)
+                        base['evaluation_status'] = 'PASS'
                     except Exception as exc:
                         base.update({
+                            'evaluation_status': 'INTERFACE_FAIL',
                             'error': repr(exc),
                             'runtime_ms': (time.perf_counter() - started) * 1000.0,
                             'memory_usage_bytes': tracemalloc.get_traced_memory()[1],
@@ -179,12 +188,14 @@ def run_matrix(output_dir, seeds):
                 if seed == seeds[0]:
                     oracle_notes.append({
                         'jammer': jammer_type,
+                        'jsr_db': jsr_db,
                         'algorithms': ','.join(ALGORITHMS),
-                        'target_idx_in_radar_par': False,
-                        'jam_info_in_radar_par': False,
-                        'true_jammer_signal_in_radar_par': False,
+                        'target_idx_in_radar_par': 'target_idx' in case_input_keys,
+                        'jam_info_in_radar_par': 'jam_info' in case_input_keys,
+                        'true_jammer_signal_in_radar_par': 'true_jammer_signal' in case_input_keys,
                         'adapt_filter_target_idx_dependency': True,
                         'oracle_status': 'blocked_for_fair_comparison',
+                        **_audit_algorithm_input(case_input_keys),
                     })
 
     metrics_path = output_dir / 'metrics.csv'
@@ -219,7 +230,7 @@ def run_matrix(output_dir, seeds):
             'TargetOnlyResponseChange_ci95_dB': _ci95(valid, 'target_only_response_change_db') if valid else float('nan'),
             'Pd_after_ci95': _ci95(valid, 'detected_after') if valid else float('nan'),
             'MeanRuntime_ms': _mean(valid, 'runtime_ms') if valid else float('nan'),
-            'Conclusion': _conclusion(valid, algorithm) if valid else 'Interface FAIL',
+            'Conclusion': _conclusion(valid, algorithm),
         })
     _write_csv(output_dir / 'summary.csv', summary)
 
@@ -246,7 +257,7 @@ def run_matrix(output_dir, seeds):
             'TargetOnlyResponseChange_dB': _mean(valid, 'target_only_response_change_db') if valid else float('nan'),
             'TargetOnlyResponseChange_ci95_dB': _ci95(valid, 'target_only_response_change_db') if valid else float('nan'),
             'Pd_after_ci95': _ci95(valid, 'detected_after') if valid else float('nan'),
-            'Conclusion': _conclusion(valid, algorithm) if valid else 'Interface FAIL',
+            'Conclusion': _conclusion(valid, algorithm),
         })
     _write_csv(output_dir / 'algorithm_matrix.csv', matrix)
     _write_csv(output_dir / 'algorithm_applicability_matrix.csv', matrix)
@@ -266,7 +277,9 @@ def main():
     seeds = list(range(42, 42 + args.seeds))
     raw_rows, summary, matrix = run_matrix(Path(args.output_dir), seeds)
     print(f'cases={len(raw_rows)} summary_rows={len(summary)} matrix_rows={len(matrix)}')
-    print(f'interface_pass_rate={np.mean([row["interface_ok"] for row in raw_rows]):.4f}')
+    attempted = [row for row in raw_rows if row['evaluation_status'] != 'BLOCKED_ORACLE']
+    print(f'interface_pass_rate={np.mean([row["interface_ok"] for row in attempted]):.4f}')
+    print(f'oracle_blocked_cases={len(raw_rows) - len(attempted)}')
 
 
 if __name__ == '__main__':
