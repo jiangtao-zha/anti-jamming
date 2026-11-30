@@ -1,0 +1,11 @@
+prior AMNoiseGaiJam all: Calibrated FDC, gain=+2.501, reference lower=+0.875, family lower=+0.631, family pass=True
+calibration FMNoiseAimedJam all: WLN order=4, gain=+1.299, reference lower=+0.035, family lower=+0.463, family pass=False
+calibration FMNoiseAimedJam 10.0: qpzh 20 segments, gain=+2.770, reference lower=-0.019, family lower=+1.121, family pass=True
+prior FMNoiseSaopin all: WLN, gain=+6.757, reference lower=+2.695, family lower=+2.378, family pass=True
+calibration FMZuse all: qpzh 8 segments, gain=+1.894, reference lower=+0.001, family lower=+0.083, family pass=True
+calibration FMZuse 10.0: qpzh 24 segments, gain=+2.611, reference lower=+0.000, family lower=+1.366, family pass=True
+calibration NoiseConvolutionJamming all: WLN order=4, gain=+1.244, reference lower=+0.009, family lower=+0.824, family pass=True
+calibration NoiseConvolutionJamming 10.0: qpzh 20 segments, gain=+2.357, reference lower=-0.444, family lower=-0.460, family pass=False
+prior NoiseProductJamming all: qpzh, gain=+6.638, reference lower=+3.677, family lower=+3.677, family pass=True
+calibration SMSP all: qpzh 12 segments, gain=+4.105, reference lower=+2.758, family lower=+2.758, family pass=True
+calibration SMSP 10.0: qpzh 12 segments, gain=+3.937, reference lower=+0.396, family lower=+2.306, family pass=True

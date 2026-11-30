@@ -2,7 +2,7 @@
 
 ## 目标与范围
 
-逐一校准 Phase 1 统一矩阵剩余的四类场景：`FMNoiseAimedJam`、`FMZuse`、`NoiseConvolutionJamming`、`SMSP`。保留 033-fix5 的三组参考结果。每类给出四档等权和 10 dB 单档结果，并单独判断能否形成新的独立算法配对。
+逐一校准 Phase 1 统一矩阵剩余的 `FMNoiseAimedJam`、`FMZuse`、`NoiseConvolutionJamming` 和 `SMSP` 四类场景。保留 033-fix5 的三组参考结果。每类给出四档等权和 10 dB 单档结果，并单独判断能否形成新的独立算法配对。
 
 必读文件为 `AGENTS.md`、`ROADMAP.md`、`docs/tasks/033_fix5_pairwise_evaluation.md`、`docs/reports/033_fix5_pairwise_evaluation_result.md`、`docs/reports/phase1_blocked_issues.md` 和 `validate_evaluation.py`。
 
@@ -23,7 +23,7 @@
 每类报告校准前后差异、同族竞争、检测率、纯目标保真、距离误差和假峰，保存逐样本矩阵及冻结清单。统计判据与 033-fix5 一致，对重复家族和失败的档位保留原始结论。基线、代码、开发集冻结和留出结论分别提交。
 
 ```bash
-calibration_results=results/phase1/task033_fix6_remaining_calibration
+calibration_results=$(mktemp -d /tmp/033-fix6-replay.XXXXXX)
 .venv/bin/python -B -m unittest discover -s tests -v
 .venv/bin/python -B validate_evaluation.py --include-calibrated-fdc --seed-start 71000 --seeds 24 --output-dir "$calibration_results/baseline"
 .venv/bin/python -B -m scripts.calibrate_receiver_pairings development --output-dir "$calibration_results"
