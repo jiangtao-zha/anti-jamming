@@ -98,8 +98,18 @@ def _conclusion(rows, algorithm):
     return 'Harmful/Not demonstrated'
 
 
-def run_matrix(output_dir, seeds):
+def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False):
     output_dir.mkdir(parents=True, exist_ok=True)
+    algorithms = list(ALGORITHMS)
+    algorithm_types = dict(ALGORITHM_TYPES)
+    algorithm_params = dict(ALGORITHM_PARAMS)
+    if include_calibrated_fdc:
+        name = 'Calibrated FDC'
+        algorithms.append(name)
+        algorithm_types[name] = 'FrequencyDomainCancellerCalibrated'
+        # Frozen Task 034 settings, applied to every scene and every split.
+        algorithm_params[name] = {'cancellation_strength': 1.0, 'regularization': 0.05}
+
     raw_rows = []
     oracle_notes = []
     for jammer_type in JAMMERS:
@@ -118,7 +128,7 @@ def run_matrix(output_dir, seeds):
                 received = generated['received']
                 target = generated['target']
                 case_input_keys = set()
-                for algorithm in ALGORITHMS:
+                for algorithm in algorithms:
                     radar_par = _whitelist_radar_par(config, received.copy(), target_template)
                     target_only_par = _whitelist_radar_par(config, target.copy(), target_template)
                     input_keys = radar_par.keys() | target_only_par.keys()
@@ -150,13 +160,13 @@ def run_matrix(output_dir, seeds):
                             processed = radar_par['Srt_matrix'][0]
                             processed_target = target_only_par['Srt_matrix'][0]
                         else:
-                            func = get_antijam_func(ALGORITHM_TYPES[algorithm])
+                            func = get_antijam_func(algorithm_types[algorithm])
                             processed, _ = func(
-                                radar_par, **ALGORITHM_PARAMS[algorithm]
+                                radar_par, **algorithm_params[algorithm]
                             )
                             processed = np.asarray(processed)[0]
                             processed_target, _ = func(
-                                target_only_par, **ALGORITHM_PARAMS[algorithm]
+                                target_only_par, **algorithm_params[algorithm]
                             )
                             processed_target = np.asarray(processed_target)[0]
                         target_metrics = evaluate_target_preservation(
@@ -189,7 +199,7 @@ def run_matrix(output_dir, seeds):
                     oracle_notes.append({
                         'jammer': jammer_type,
                         'jsr_db': jsr_db,
-                        'algorithms': ','.join(ALGORITHMS),
+                        'algorithms': ','.join(algorithms),
                         'target_idx_in_radar_par': 'target_idx' in case_input_keys,
                         'jam_info_in_radar_par': 'jam_info' in case_input_keys,
                         'true_jammer_signal_in_radar_par': 'true_jammer_signal' in case_input_keys,
@@ -273,9 +283,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output-dir', default='results/phase1/evaluation')
     parser.add_argument('--seeds', type=int, default=20)
+    parser.add_argument('--seed-start', type=int, default=42)
+    parser.add_argument('--include-calibrated-fdc', action='store_true')
     args = parser.parse_args()
-    seeds = list(range(42, 42 + args.seeds))
-    raw_rows, summary, matrix = run_matrix(Path(args.output_dir), seeds)
+    if args.seeds < 1 or args.seed_start < 0:
+        parser.error('--seeds must be positive and --seed-start must be nonnegative')
+    seeds = list(range(args.seed_start, args.seed_start + args.seeds))
+    raw_rows, summary, matrix = run_matrix(
+        Path(args.output_dir), seeds, include_calibrated_fdc=args.include_calibrated_fdc
+    )
     print(f'cases={len(raw_rows)} summary_rows={len(summary)} matrix_rows={len(matrix)}')
     attempted = [row for row in raw_rows if row['evaluation_status'] != 'BLOCKED_ORACLE']
     print(f'interface_pass_rate={np.mean([row["interface_ok"] for row in attempted]):.4f}')
