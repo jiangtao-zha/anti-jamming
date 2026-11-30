@@ -1,0 +1,288 @@
+{
+  "choices": [
+    {
+      "candidate": "Calibrated FDC",
+      "origin": "prior",
+      "scene": "AMNoiseGaiJam",
+      "selection_scope": "all"
+    },
+    {
+      "candidate": "WLN order=4",
+      "development_gain_db": 1.328275754205089,
+      "development_reference_best": "WLN",
+      "development_reference_gain_db": 1.2824914207103493,
+      "origin": "calibration",
+      "scene": "FMNoiseAimedJam",
+      "selection_scope": "all"
+    },
+    {
+      "candidate": "qpzh 20 segments",
+      "development_gain_db": 2.844481474274643,
+      "development_reference_best": "qpzh",
+      "development_reference_gain_db": 2.7863318166285076,
+      "origin": "calibration",
+      "scene": "FMNoiseAimedJam",
+      "selection_scope": 10.0
+    },
+    {
+      "candidate": "WLN",
+      "origin": "prior",
+      "scene": "FMNoiseSaopin",
+      "selection_scope": "all"
+    },
+    {
+      "candidate": "qpzh 8 segments",
+      "development_gain_db": 1.5255081861022441,
+      "development_reference_best": "qpzh",
+      "development_reference_gain_db": 1.4948427282058725,
+      "origin": "calibration",
+      "scene": "FMZuse",
+      "selection_scope": "all"
+    },
+    {
+      "candidate": "qpzh 24 segments",
+      "development_gain_db": 2.6243299303473098,
+      "development_reference_best": "qpzh",
+      "development_reference_gain_db": 2.620570527606439,
+      "origin": "calibration",
+      "scene": "FMZuse",
+      "selection_scope": 10.0
+    },
+    {
+      "candidate": "WLN order=4",
+      "development_gain_db": 1.23216484066327,
+      "development_reference_best": "WLN",
+      "development_reference_gain_db": 1.2146761621218034,
+      "origin": "calibration",
+      "scene": "NoiseConvolutionJamming",
+      "selection_scope": "all"
+    },
+    {
+      "candidate": "qpzh 20 segments",
+      "development_gain_db": 3.2668475062453797,
+      "development_reference_best": "qpzh",
+      "development_reference_gain_db": 3.087216639046941,
+      "origin": "calibration",
+      "scene": "NoiseConvolutionJamming",
+      "selection_scope": 10.0
+    },
+    {
+      "candidate": "qpzh",
+      "origin": "prior",
+      "scene": "NoiseProductJamming",
+      "selection_scope": "all"
+    },
+    {
+      "candidate": "qpzh 12 segments",
+      "development_gain_db": 4.115600851519397,
+      "development_reference_best": "WLN",
+      "development_reference_gain_db": 1.336255814514358,
+      "origin": "calibration",
+      "scene": "SMSP",
+      "selection_scope": "all"
+    },
+    {
+      "candidate": "qpzh 12 segments",
+      "development_gain_db": 3.9548360697786737,
+      "development_reference_best": "qpzh",
+      "development_reference_gain_db": 3.5080934956391023,
+      "origin": "calibration",
+      "scene": "SMSP",
+      "selection_scope": 10.0
+    }
+  ],
+  "development_metrics_sha256": "22769a5a63b5eff98202c9599bbd3d6148c00017e6c769e7620b49a9961acb99",
+  "development_seeds": [
+    71000,
+    71001,
+    71002,
+    71003,
+    71004,
+    71005,
+    71006,
+    71007,
+    71008,
+    71009,
+    71010,
+    71011,
+    71012,
+    71013,
+    71014,
+    71015,
+    71016,
+    71017,
+    71018,
+    71019,
+    71020,
+    71021,
+    71022,
+    71023
+  ],
+  "holdout_seeds": [
+    71400,
+    71401,
+    71402,
+    71403,
+    71404,
+    71405,
+    71406,
+    71407,
+    71408,
+    71409,
+    71410,
+    71411,
+    71412,
+    71413,
+    71414,
+    71415,
+    71416,
+    71417,
+    71418,
+    71419,
+    71420,
+    71421,
+    71422,
+    71423,
+    71424,
+    71425,
+    71426,
+    71427,
+    71428,
+    71429,
+    71430,
+    71431,
+    71432,
+    71433,
+    71434,
+    71435,
+    71436,
+    71437,
+    71438,
+    71439,
+    71440,
+    71441,
+    71442,
+    71443,
+    71444,
+    71445,
+    71446,
+    71447,
+    71448,
+    71449,
+    71450,
+    71451,
+    71452,
+    71453,
+    71454,
+    71455,
+    71456,
+    71457,
+    71458,
+    71459,
+    71460,
+    71461,
+    71462,
+    71463
+  ],
+  "reference_actions": [
+    "Calibrated FDC",
+    "FDC",
+    "FrFT",
+    "Identity",
+    "WLN",
+    "qpzh"
+  ],
+  "scenes": [
+    "AMNoiseGaiJam",
+    "FMNoiseAimedJam",
+    "FMNoiseSaopin",
+    "FMZuse",
+    "NoiseConvolutionJamming",
+    "NoiseProductJamming",
+    "SMSP"
+  ],
+  "strengths": [
+    0.0,
+    10.0,
+    20.0,
+    30.0
+  ],
+  "variant_settings": {
+    "FDC strength=0.4": {
+      "adapter": "FrequencyDomainCanceller",
+      "params": {
+        "cancellation_strength": 0.4
+      }
+    },
+    "FDC strength=1.0": {
+      "adapter": "FrequencyDomainCanceller",
+      "params": {
+        "cancellation_strength": 1.0
+      }
+    },
+    "WLN order=4": {
+      "adapter": "WLN",
+      "params": {
+        "par1": 0.3,
+        "par2": 4
+      }
+    },
+    "WLN par1=0.1": {
+      "adapter": "WLN",
+      "params": {
+        "par1": 0.1,
+        "par2": 6
+      }
+    },
+    "WLN par1=0.6": {
+      "adapter": "WLN",
+      "params": {
+        "par1": 0.6,
+        "par2": 6
+      }
+    },
+    "WLN par1=1.0": {
+      "adapter": "WLN",
+      "params": {
+        "par1": 1.0,
+        "par2": 6
+      }
+    },
+    "qpzh 12 segments": {
+      "adapter": "qpzh",
+      "params": {
+        "m": 6,
+        "n": 2
+      }
+    },
+    "qpzh 20 segments": {
+      "adapter": "qpzh",
+      "params": {
+        "m": 10,
+        "n": 2
+      }
+    },
+    "qpzh 24 segments": {
+      "adapter": "qpzh",
+      "params": {
+        "m": 8,
+        "n": 3
+      }
+    },
+    "qpzh 8 segments": {
+      "adapter": "qpzh",
+      "params": {
+        "m": 4,
+        "n": 2
+      }
+    },
+    "qpzh half reconstruction": {
+      "adapter": "qpzh",
+      "params": {
+        "m": 8,
+        "n": 2,
+        "reconstruction_strength": 0.5
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+prior AMNoiseGaiJam all Calibrated FDC
+calibration FMNoiseAimedJam all WLN order=4
+calibration FMNoiseAimedJam 10.0 qpzh 20 segments
+prior FMNoiseSaopin all WLN
+calibration FMZuse all qpzh 8 segments
+calibration FMZuse 10.0 qpzh 24 segments
+calibration NoiseConvolutionJamming all WLN order=4
+calibration NoiseConvolutionJamming 10.0 qpzh 20 segments
+prior NoiseProductJamming all qpzh
+calibration SMSP all qpzh 12 segments
+calibration SMSP 10.0 qpzh 12 segments

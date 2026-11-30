@@ -20,3 +20,16 @@
 `validate_evaluation.py` 增加可选的额外接收端设置，使用已有输入白名单、纯目标分支和动作适配器。`scripts/calibrate_receiver_pairings.py` 声明 11 个额外设置，包含 4 个 WLN、2 个原版 FDC 和 5 个 qpzh 参数对照。原版与校准版 FDC 归入同一家族。`scripts/validate_receiver_pairings.py` 提供原有的配对 bootstrap，用于全候选、原候选和其他家族三个比较视角。
 
 三项单测通过。新增测试覆盖额外设置的实际分发、输入真值隔离、重名拒绝及默认矩阵隔离。具体复跑命令记录在 `docs/tasks/033_fix6_remaining_calibration.md`。
+
+## 第三步 冻结开发集候选
+
+开发矩阵共有 12,096 条记录。11,424 次可比调用通过，另有 672 条历史真值依赖记录。扩展矩阵中原有动作的 ΔSINR、检测、目标保真、距离误差和假峰，与第一步在同一场景及种子下逐样本一致。033-fix5 的选择文件与留出证据也逐字节复现。
+
+| 场景 | 四档等权首选及开发集 ΔSINR | 10 dB 首选及开发集 ΔSINR |
+|---|---|---|
+| FMNoiseAimedJam | WLN 四阶，+1.33 dB | qpzh 20 段，+2.84 dB |
+| FMZuse | qpzh 8 段，+1.53 dB | qpzh 24 段，+2.62 dB |
+| NoiseConvolutionJamming | WLN 四阶，+1.23 dB | qpzh 20 段，+3.27 dB |
+| SMSP | qpzh 12 段，+4.12 dB | qpzh 12 段，+3.95 dB |
+
+`frozen_candidates.json` 在生成留出矩阵之前提交，SHA-256 为 `db62f3d4d2547132a5657884fe65c79c4c9cad311feb01a1363bf4e259c47ae9`。其中开发逐样本矩阵的 SHA-256 为 `22769a5a63b5eff98202c9599bbd3d6148c00017e6c769e7620b49a9961acb99`。
