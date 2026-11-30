@@ -14,3 +14,9 @@
 | SMSP | WLN，+1.34 dB | qpzh，+3.51 dB |
 
 逐样本输出为 `results/phase1/task033_fix6_remaining_calibration/baseline/metrics.csv`，SHA-256 为 `437c5c820dd184b77789f4c207d6527333e240e21b26f0375714eee54b4821f6`。名次摘要为同目录上层的 `baseline_winners.csv`。上轮 `holdout_evidence.csv` 的 SHA-256 为 `b991ff7c0f3c95cc648ee3e31be354fdf91edc51e0df232244d6a4f4ec1142d8`。
+
+## 第二步 记录评测代码和参数对照
+
+`validate_evaluation.py` 增加可选的额外接收端设置，使用已有输入白名单、纯目标分支和动作适配器。`scripts/calibrate_receiver_pairings.py` 声明 11 个额外设置，包含 4 个 WLN、2 个原版 FDC 和 5 个 qpzh 参数对照。原版与校准版 FDC 归入同一家族。`scripts/validate_receiver_pairings.py` 提供原有的配对 bootstrap，用于全候选、原候选和其他家族三个比较视角。
+
+三项单测通过。新增测试覆盖额外设置的实际分发、输入真值隔离、重名拒绝及默认矩阵隔离。具体复跑命令记录在 `docs/tasks/033_fix6_remaining_calibration.md`。

@@ -101,3 +101,30 @@ class EvaluationInputTests(unittest.TestCase):
                 evaluation.run_matrix(self.output_dir, seeds=[7])
         get_adapter.assert_not_called()
         self.assertFalse((self.output_dir / 'metrics.csv').exists())
+
+    def test_extra_preset_uses_frozen_parameters_and_leaves_defaults_intact(self):
+        dispatched = []
+
+        def variant(inputs, **params):
+            self.assertFalse(FORBIDDEN_ALGORITHM_KEYS.intersection(inputs))
+            dispatched.append(params)
+            return inputs['Srt_matrix'], inputs['St_base']
+
+        with (
+            patch.object(evaluation, 'ALGORITHMS', ['Identity']),
+            patch.object(evaluation, 'get_antijam_func', return_value=variant) as get_adapter,
+        ):
+            rows, _, _ = evaluation.run_matrix(
+                self.output_dir / 'extended', seeds=[7], extra_actions={'WLN preset': ('WLN', {'par1': 0.6})}
+            )
+            defaults, _, _ = evaluation.run_matrix(self.output_dir / 'defaults', seeds=[7])
+            with self.assertRaisesRegex(ValueError, 'overlaps a reference action'):
+                evaluation.run_matrix(self.output_dir / 'duplicate', seeds=[7], extra_actions={
+                    'Identity': ('WLN', {'par1': 0.6}),
+                })
+
+        self.assertEqual(get_adapter.call_args_list, [call('WLN')] * 4)
+        self.assertEqual(dispatched, [{'par1': 0.6}] * 8)
+        self.assertEqual(len(rows), 8)
+        self.assertTrue(all(row['evaluation_status'] == 'PASS' for row in rows))
+        self.assertEqual([row['algorithm'] for row in defaults], ['Identity'] * 4)

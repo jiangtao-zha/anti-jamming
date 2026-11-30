@@ -98,8 +98,7 @@ def _conclusion(rows, algorithm):
     return 'Harmful/Not demonstrated'
 
 
-def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False):
-    output_dir.mkdir(parents=True, exist_ok=True)
+def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions=None):
     algorithms = list(ALGORITHMS)
     algorithm_types = dict(ALGORITHM_TYPES)
     algorithm_params = dict(ALGORITHM_PARAMS)
@@ -110,6 +109,14 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False):
         # Frozen Task 034 settings, applied to every scene and every split.
         algorithm_params[name] = {'cancellation_strength': 1.0, 'regularization': 0.05}
 
+    for name, (adapter, params) in (extra_actions or {}).items():
+        if name in algorithms:
+            raise ValueError(f'Extra action overlaps a reference action: {name}')
+        algorithms.append(name)
+        algorithm_types[name] = adapter
+        algorithm_params[name] = params
+
+    output_dir.mkdir(parents=True, exist_ok=True)
     raw_rows = []
     oracle_notes = []
     for jammer_type in JAMMERS:

@@ -9,7 +9,10 @@ from pathlib import Path
 
 import numpy as np
 
-from validate_action_crossover import paired_gap
+if __package__:
+    from .validate_action_crossover import paired_gap
+else:
+    from validate_action_crossover import paired_gap
 
 
 BASELINE = 'Identity'
