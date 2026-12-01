@@ -114,23 +114,34 @@ def configuration_fingerprint(config):
     return sha256(json.dumps(config, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions=None, audit_inputs=False):
-    algorithms = list(ALGORITHMS)
-    algorithm_types = dict(ALGORITHM_TYPES)
-    algorithm_params = dict(ALGORITHM_PARAMS)
+def matrix_action_specs(*, include_calibrated_fdc=False, extra_actions=None):
+    actions = {name: (ALGORITHM_TYPES.get(name), ALGORITHM_PARAMS.get(name, {})) for name in ALGORITHMS}
     if include_calibrated_fdc:
-        name = 'Calibrated FDC'
-        algorithms.append(name)
-        algorithm_types[name] = 'FrequencyDomainCancellerCalibrated'
         # Frozen Task 034 settings, applied to every scene and every split.
-        algorithm_params[name] = {'cancellation_strength': 1.0, 'regularization': 0.05}
+        actions['Calibrated FDC'] = (
+            'FrequencyDomainCancellerCalibrated', {'cancellation_strength': 1.0, 'regularization': 0.05},
+        )
 
-    for name, (adapter, params) in (extra_actions or {}).items():
-        if name in algorithms:
+    for name, spec in (extra_actions or {}).items():
+        if name in actions:
             raise ValueError(f'Extra action overlaps a reference action: {name}')
-        algorithms.append(name)
-        algorithm_types[name] = adapter
-        algorithm_params[name] = params
+        actions[name] = spec
+    return actions
+
+
+def process_matrix_action(name, spec, inputs, target_only_inputs):
+    if name == 'Identity':
+        return (inputs['Srt_matrix'][0], inputs['St_base'],
+                target_only_inputs['Srt_matrix'][0], target_only_inputs['St_base'])
+    adapter, params = spec
+    func = adapter if callable(adapter) else get_antijam_func(adapter)
+    processed, template = func(inputs, **params)
+    processed_clean, clean_template = func(target_only_inputs, **params)
+    return np.asarray(processed)[0], template, np.asarray(processed_clean)[0], clean_template
+
+
+def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions=None, audit_inputs=False):
+    actions = matrix_action_specs(include_calibrated_fdc=include_calibrated_fdc, extra_actions=extra_actions)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     raw_rows = []
@@ -161,7 +172,7 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions
                         'measured_jsr_db': contract['measured_jsr_db'],
                     }
                 case_input_keys = set()
-                for algorithm in algorithms:
+                for algorithm, spec in actions.items():
                     radar_par = _whitelist_radar_par(config, received.copy(), target_template)
                     target_only_par = _whitelist_radar_par(config, target.copy(), target_template)
                     input_keys = radar_par.keys() | target_only_par.keys()
@@ -195,22 +206,9 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions
                     tracemalloc.reset_peak()
                     started = time.perf_counter()
                     try:
-                        if algorithm == 'Identity':
-                            processed = radar_par['Srt_matrix'][0]
-                            processed_target = target_only_par['Srt_matrix'][0]
-                            processed_template = radar_par['St_base']
-                            clean_template = target_only_par['St_base']
-                        else:
-                            adapter = algorithm_types[algorithm]
-                            func = adapter if callable(adapter) else get_antijam_func(adapter)
-                            processed, processed_template = func(
-                                radar_par, **algorithm_params[algorithm]
-                            )
-                            processed = np.asarray(processed)[0]
-                            processed_target, clean_template = func(
-                                target_only_par, **algorithm_params[algorithm]
-                            )
-                            processed_target = np.asarray(processed_target)[0]
+                        processed, processed_template, processed_target, clean_template = process_matrix_action(
+                            algorithm, spec, radar_par, target_only_par,
+                        )
                         target_metrics = evaluate_target_preservation(
                             target, processed_target, config
                         )
@@ -245,7 +243,7 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions
                     oracle_notes.append({
                         'jammer': jammer_type,
                         'jsr_db': jsr_db,
-                        'algorithms': ','.join(algorithms),
+                        'algorithms': ','.join(actions),
                         'target_idx_in_radar_par': 'target_idx' in case_input_keys,
                         'jam_info_in_radar_par': 'jam_info' in case_input_keys,
                         'true_jammer_signal_in_radar_par': 'true_jammer_signal' in case_input_keys,
