@@ -1,0 +1,442 @@
+{
+  "actions": [
+    "Calibrated FDC",
+    "FDC",
+    "FDC strength=0.4",
+    "FDC strength=1.0",
+    "FrFT",
+    "Identity",
+    "STFTShrinkage light",
+    "STFTShrinkage strong",
+    "SpectralShrinkage light",
+    "SpectralShrinkage strong",
+    "WLN",
+    "WLN order=4",
+    "WLN par1=0.1",
+    "WLN par1=0.6",
+    "WLN par1=1.0",
+    "qpzh",
+    "qpzh 12 segments",
+    "qpzh 20 segments",
+    "qpzh 24 segments",
+    "qpzh 8 segments",
+    "qpzh half reconstruction"
+  ],
+  "choices": [
+    {
+      "candidate": "Calibrated FDC",
+      "scene": "AMNoiseGaiJam",
+      "scope": "all",
+      "source": "development"
+    },
+    {
+      "candidate": "Calibrated FDC",
+      "scene": "AMNoiseGaiJam",
+      "scope": 0.0,
+      "source": "development"
+    },
+    {
+      "candidate": "Calibrated FDC",
+      "scene": "AMNoiseGaiJam",
+      "scope": 10.0,
+      "source": "development"
+    },
+    {
+      "candidate": "Calibrated FDC",
+      "scene": "AMNoiseGaiJam",
+      "scope": 20.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "AMNoiseGaiJam",
+      "scope": 30.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh half reconstruction",
+      "scene": "FMNoiseAimedJam",
+      "scope": "all",
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 8 segments",
+      "scene": "FMNoiseAimedJam",
+      "scope": 0.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 24 segments",
+      "scene": "FMNoiseAimedJam",
+      "scope": 10.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "FMNoiseAimedJam",
+      "scope": 20.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "FMNoiseAimedJam",
+      "scope": 30.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "FMNoiseSaopin",
+      "scope": "all",
+      "source": "development"
+    },
+    {
+      "candidate": "WLN par1=1.0",
+      "scene": "FMNoiseSaopin",
+      "scope": 0.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "FMNoiseSaopin",
+      "scope": 10.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "FMNoiseSaopin",
+      "scope": 20.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "FMNoiseSaopin",
+      "scope": 30.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 24 segments",
+      "scene": "FMZuse",
+      "scope": "all",
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 8 segments",
+      "scene": "FMZuse",
+      "scope": 0.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 24 segments",
+      "scene": "FMZuse",
+      "scope": 10.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 8 segments",
+      "scene": "FMZuse",
+      "scope": 20.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN",
+      "scene": "FMZuse",
+      "scope": 30.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "NoiseConvolutionJamming",
+      "scope": "all",
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 8 segments",
+      "scene": "NoiseConvolutionJamming",
+      "scope": 0.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 12 segments",
+      "scene": "NoiseConvolutionJamming",
+      "scope": 10.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "NoiseConvolutionJamming",
+      "scope": 20.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN",
+      "scene": "NoiseConvolutionJamming",
+      "scope": 30.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh",
+      "scene": "NoiseProductJamming",
+      "scope": "all",
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 8 segments",
+      "scene": "NoiseProductJamming",
+      "scope": 0.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh",
+      "scene": "NoiseProductJamming",
+      "scope": 10.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN order=4",
+      "scene": "NoiseProductJamming",
+      "scope": 20.0,
+      "source": "development"
+    },
+    {
+      "candidate": "WLN",
+      "scene": "NoiseProductJamming",
+      "scope": 30.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 12 segments",
+      "scene": "SMSP",
+      "scope": "all",
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 12 segments",
+      "scene": "SMSP",
+      "scope": 0.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 12 segments",
+      "scene": "SMSP",
+      "scope": 10.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 12 segments",
+      "scene": "SMSP",
+      "scope": 20.0,
+      "source": "development"
+    },
+    {
+      "candidate": "qpzh 12 segments",
+      "scene": "SMSP",
+      "scope": 30.0,
+      "source": "development"
+    },
+    {
+      "candidate": "Calibrated FDC",
+      "scene": "AMNoiseGaiJam",
+      "scope": "all",
+      "source": "prior"
+    },
+    {
+      "candidate": "Calibrated FDC",
+      "scene": "AMNoiseGaiJam",
+      "scope": 10.0,
+      "source": "prior"
+    },
+    {
+      "candidate": "WLN",
+      "scene": "FMNoiseSaopin",
+      "scope": "all",
+      "source": "prior"
+    },
+    {
+      "candidate": "WLN",
+      "scene": "FMNoiseSaopin",
+      "scope": 10.0,
+      "source": "prior"
+    },
+    {
+      "candidate": "qpzh",
+      "scene": "NoiseProductJamming",
+      "scope": "all",
+      "source": "prior"
+    },
+    {
+      "candidate": "qpzh",
+      "scene": "NoiseProductJamming",
+      "scope": 10.0,
+      "source": "prior"
+    }
+  ],
+  "configurations": {
+    "0.0": {
+      "Bw": 5000000.0,
+      "C": 300000000.0,
+      "Fs": 50000000.0,
+      "JSR_dB": 0.0,
+      "M": 1,
+      "N": 5000,
+      "Pw": 2e-05,
+      "Tr": 0.0001,
+      "f0": 15000000.0,
+      "noise_var": 0.1,
+      "pulse_samples": 1000,
+      "target_amp": 1.0,
+      "target_delay_s": 4e-05,
+      "target_dist": 6000.0,
+      "target_idx": 1500,
+      "target_start_idx": 1000
+    },
+    "10.0": {
+      "Bw": 5000000.0,
+      "C": 300000000.0,
+      "Fs": 50000000.0,
+      "JSR_dB": 10.0,
+      "M": 1,
+      "N": 5000,
+      "Pw": 2e-05,
+      "Tr": 0.0001,
+      "f0": 15000000.0,
+      "noise_var": 0.1,
+      "pulse_samples": 1000,
+      "target_amp": 1.0,
+      "target_delay_s": 4e-05,
+      "target_dist": 6000.0,
+      "target_idx": 1500,
+      "target_start_idx": 1000
+    },
+    "20.0": {
+      "Bw": 5000000.0,
+      "C": 300000000.0,
+      "Fs": 50000000.0,
+      "JSR_dB": 20.0,
+      "M": 1,
+      "N": 5000,
+      "Pw": 2e-05,
+      "Tr": 0.0001,
+      "f0": 15000000.0,
+      "noise_var": 0.1,
+      "pulse_samples": 1000,
+      "target_amp": 1.0,
+      "target_delay_s": 4e-05,
+      "target_dist": 6000.0,
+      "target_idx": 1500,
+      "target_start_idx": 1000
+    },
+    "30.0": {
+      "Bw": 5000000.0,
+      "C": 300000000.0,
+      "Fs": 50000000.0,
+      "JSR_dB": 30.0,
+      "M": 1,
+      "N": 5000,
+      "Pw": 2e-05,
+      "Tr": 0.0001,
+      "f0": 15000000.0,
+      "noise_var": 0.1,
+      "pulse_samples": 1000,
+      "target_amp": 1.0,
+      "target_delay_s": 4e-05,
+      "target_dist": 6000.0,
+      "target_idx": 1500,
+      "target_start_idx": 1000
+    }
+  },
+  "development_seeds": [
+    73200,
+    73201,
+    73202,
+    73203,
+    73204,
+    73205,
+    73206,
+    73207,
+    73208,
+    73209,
+    73210,
+    73211,
+    73212,
+    73213,
+    73214,
+    73215,
+    73216,
+    73217,
+    73218,
+    73219,
+    73220,
+    73221,
+    73222,
+    73223
+  ],
+  "development_sha256": "0e336974b44ccba68a151ad8f6330ad075a7207084c15fb8232565e501a7d54b",
+  "holdout_seeds": [
+    73600,
+    73601,
+    73602,
+    73603,
+    73604,
+    73605,
+    73606,
+    73607,
+    73608,
+    73609,
+    73610,
+    73611,
+    73612,
+    73613,
+    73614,
+    73615,
+    73616,
+    73617,
+    73618,
+    73619,
+    73620,
+    73621,
+    73622,
+    73623,
+    73624,
+    73625,
+    73626,
+    73627,
+    73628,
+    73629,
+    73630,
+    73631,
+    73632,
+    73633,
+    73634,
+    73635,
+    73636,
+    73637,
+    73638,
+    73639,
+    73640,
+    73641,
+    73642,
+    73643,
+    73644,
+    73645,
+    73646,
+    73647
+  ],
+  "new_actions": {
+    "STFTShrinkage light": {
+      "method": "shrink_short_time_spectrum",
+      "strength": 0.1
+    },
+    "STFTShrinkage strong": {
+      "method": "shrink_short_time_spectrum",
+      "strength": 0.2
+    },
+    "SpectralShrinkage light": {
+      "method": "shrink_spectral_peaks",
+      "strength": 0.35
+    },
+    "SpectralShrinkage strong": {
+      "method": "shrink_spectral_peaks",
+      "strength": 0.7
+    }
+  }
+}
