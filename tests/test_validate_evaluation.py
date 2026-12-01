@@ -128,3 +128,30 @@ class EvaluationInputTests(unittest.TestCase):
         self.assertEqual(len(rows), 8)
         self.assertTrue(all(row['evaluation_status'] == 'PASS' for row in rows))
         self.assertEqual([row['algorithm'] for row in defaults], ['Identity'] * 4)
+
+    def test_audited_matrix_checks_actual_inputs_and_records_equivalent_outputs(self):
+        def passthrough(inputs):
+            return inputs['Srt_matrix'], inputs['St_base']
+
+        whitelist = evaluation._whitelist_radar_par
+
+        def changed_input(config, received, template):
+            inputs = whitelist(config, received, template)
+            inputs['Srt_matrix'][0, 0] += 1
+            return inputs
+
+        contract = {'jammer_comparable': True, 'measured_jsr_db': 0.0}
+        with (
+            patch.object(evaluation, 'ALGORITHMS', ['Identity']),
+            patch.object(evaluation, '_jammer_contract', return_value=contract),
+        ):
+            rows, _, _ = evaluation.run_matrix(
+                self.output_dir / 'paired', [7], extra_actions={'pass': (passthrough, {})}, audit_inputs=True,
+            )
+            for original, candidate in zip(rows[::2], rows[1::2], strict=True):
+                for field in ('config_sha256', 'trial_sha256', 'output_sha256'):
+                    self.assertEqual(len(original[field]), 64)
+                    self.assertEqual(original[field], candidate[field])
+            with patch.object(evaluation, '_whitelist_radar_par', side_effect=changed_input):
+                with self.assertRaisesRegex(ValueError, 'differs from common observation'):
+                    evaluation.run_matrix(self.output_dir / 'changed', [7], audit_inputs=True)

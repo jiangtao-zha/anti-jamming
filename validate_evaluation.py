@@ -3,6 +3,8 @@
 
 import argparse
 import csv
+from hashlib import sha256
+import json
 import time
 import tracemalloc
 from collections import defaultdict
@@ -14,7 +16,7 @@ from anti_jamming.adapters import get_antijam_func
 from configs.phase1_radar import get_phase1_radar_params
 from unified_framework import JammerLoader, RadarEnvironment
 from utils.evaluation import evaluate_algorithm_output, evaluate_target_preservation
-from utils.test_contract import _audit_algorithm_input, _whitelist_radar_par
+from utils.test_contract import _audit_algorithm_input, _jammer_contract, _whitelist_radar_par
 
 
 JAMMERS = [
@@ -44,7 +46,8 @@ def _write_csv(path, rows):
         path.write_text('')
         return
     with path.open('w', newline='') as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
+        fields = list(dict.fromkeys(field for row in rows for field in row))
+        writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
 
@@ -98,7 +101,20 @@ def _conclusion(rows, algorithm):
     return 'Harmful/Not demonstrated'
 
 
-def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions=None):
+def signal_fingerprint(*arrays):
+    digest = sha256()
+    for array in arrays:
+        values = np.ascontiguousarray(array)
+        digest.update(f'{values.shape}:{values.dtype}:'.encode())
+        digest.update(values.view(np.uint8))
+    return digest.hexdigest()
+
+
+def configuration_fingerprint(config):
+    return sha256(json.dumps(config, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions=None, audit_inputs=False):
     algorithms = list(ALGORITHMS)
     algorithm_types = dict(ALGORITHM_TYPES)
     algorithm_params = dict(ALGORITHM_PARAMS)
@@ -134,6 +150,16 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions
                 )
                 received = generated['received']
                 target = generated['target']
+                fingerprints = {}
+                if audit_inputs:
+                    contract = _jammer_contract(generated, jsr_db)
+                    if not contract['jammer_comparable']:
+                        raise ValueError(f'Inconsistent JSR for {jammer_type}, {jsr_db}, {seed}: {contract}')
+                    fingerprints = {
+                        'config_sha256': configuration_fingerprint(config),
+                        'trial_sha256': signal_fingerprint(received, target, target_template, target_template),
+                        'measured_jsr_db': contract['measured_jsr_db'],
+                    }
                 case_input_keys = set()
                 for algorithm in algorithms:
                     radar_par = _whitelist_radar_par(config, received.copy(), target_template)
@@ -143,6 +169,11 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions
                     audit = _audit_algorithm_input(input_keys)
                     if audit['oracle_input_status'] != 'PASS':
                         raise ValueError(f"Evaluation-only fields in algorithm input: {audit['forbidden_keys_present']}")
+                    if audit_inputs:
+                        packed = (radar_par['Srt_matrix'][0], target_only_par['Srt_matrix'][0],
+                                  radar_par['St_base'], target_only_par['St_base'])
+                        if signal_fingerprint(*packed) != fingerprints['trial_sha256']:
+                            raise ValueError(f'Algorithm input differs from common observation: {algorithm}')
 
                     base = {
                         'jammer': jammer_type,
@@ -153,6 +184,7 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions
                         'oracle_target_idx_passed': 'target_idx' in input_keys,
                         'oracle_jammer_info_passed': 'jam_info' in input_keys,
                         **audit,
+                        **fingerprints,
                     }
                     if algorithm == 'adapt_filter':
                         base['evaluation_status'] = 'BLOCKED_ORACLE'
@@ -166,13 +198,16 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions
                         if algorithm == 'Identity':
                             processed = radar_par['Srt_matrix'][0]
                             processed_target = target_only_par['Srt_matrix'][0]
+                            processed_template = radar_par['St_base']
+                            clean_template = target_only_par['St_base']
                         else:
-                            func = get_antijam_func(algorithm_types[algorithm])
-                            processed, _ = func(
+                            adapter = algorithm_types[algorithm]
+                            func = adapter if callable(adapter) else get_antijam_func(adapter)
+                            processed, processed_template = func(
                                 radar_par, **algorithm_params[algorithm]
                             )
                             processed = np.asarray(processed)[0]
-                            processed_target, _ = func(
+                            processed_target, clean_template = func(
                                 target_only_par, **algorithm_params[algorithm]
                             )
                             processed_target = np.asarray(processed_target)[0]
@@ -191,6 +226,10 @@ def run_matrix(output_dir, seeds, *, include_calibrated_fdc=False, extra_actions
                         )
                         base.update(metrics)
                         base.update(target_metrics)
+                        if audit_inputs:
+                            base['output_sha256'] = signal_fingerprint(
+                                processed, processed_target, processed_template, clean_template
+                            )
                         base['evaluation_status'] = 'PASS'
                     except Exception as exc:
                         base.update({
