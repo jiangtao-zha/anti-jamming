@@ -1,0 +1,12 @@
+All settings verified against offline records in 588 calls
+CPPO fitted on the offline development split, initialization 42
+CPPO fitted on the offline development split, initialization 43
+CPPO fitted on the offline development split, initialization 44
+Aligned replay verified on 1344 common trials
+cohort,policy,decisions,reward,delta_sinr_db,detected_after,false_peak_count_after,peak_error_after
+same-seed replay,Identity,1344,0.9970238095238095,0.0,0.49851190476190477,0.40848214285714285,156.92782738095238
+same-seed replay,Frozen expert,1344,4.469796142183314,3.1959866183737895,0.6369047619047619,0.5751488095238095,120.4389880952381
+same-seed replay,CPPO,4032,4.624354650308177,3.3679062376097644,0.6282242063492064,0.45337301587301587,105.09102182539682
+fresh online,Identity,672,1.0089285714285714,0.0,0.5044642857142857,0.34226190476190477,137.84375
+fresh online,Frozen expert,672,4.3902774743667905,3.122420331509648,0.6339285714285714,0.5,113.02380952380952
+fresh online,CPPO,2016,4.460141596797694,3.203197152353249,0.6284722222222222,0.41121031746031744,100.6061507936508

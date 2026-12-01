@@ -1,0 +1,67 @@
+{
+  "catalog_verified": {
+    "simulation_seed": 73600,
+    "verified_action_calls": 588,
+    "exact_output_fingerprints": 588
+  },
+  "replay": {
+    "common_trials": 1344,
+    "actual_action_calls": 4103,
+    "exact_output_fingerprints": 4103,
+    "max_delta_sinr_difference_db": 0.0
+  },
+  "fresh": {
+    "common_trials": 672,
+    "actual_action_calls": 2044
+  },
+  "actions": [
+    "Calibrated FDC",
+    "FDC",
+    "FDC strength=0.4",
+    "FDC strength=1.0",
+    "FrFT",
+    "Identity",
+    "STFTShrinkage light",
+    "STFTShrinkage strong",
+    "SpectralShrinkage light",
+    "SpectralShrinkage strong",
+    "WLN",
+    "WLN order=4",
+    "WLN par1=0.1",
+    "WLN par1=0.6",
+    "WLN par1=1.0",
+    "qpzh",
+    "qpzh 12 segments",
+    "qpzh 20 segments",
+    "qpzh 24 segments",
+    "qpzh 8 segments",
+    "qpzh half reconstruction"
+  ],
+  "fresh_simulation_seeds": [
+    74000,
+    74001,
+    74002,
+    74003,
+    74004,
+    74005,
+    74006,
+    74007,
+    74008,
+    74009,
+    74010,
+    74011,
+    74012,
+    74013,
+    74014,
+    74015,
+    74016,
+    74017,
+    74018,
+    74019,
+    74020,
+    74021,
+    74022,
+    74023
+  ],
+  "frozen_choices_sha256": "03185a87d0307667b09c7959951849a6796a53382910ec25482b713fd9f3fbfb"
+}
