@@ -122,14 +122,14 @@ def batch_actions(agent, split, indices, *, greedy):
     return action.numpy(), distribution.log_prob(action).numpy(), agent.critic(feature).squeeze(-1).numpy()
 
 
-def fit_policy(snapshot, train, mode, seed):
+def fit_policy(snapshot, train, mode, seed, *, on_rollout=None):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     agent = make_policy(snapshot, train, mode)
     reward = train.reward
     buffer = RolloutBuffer()
     unused_action = np.empty(0, dtype=np.float32)
-    for _ in range(UPDATES):
+    for round_number in range(1, UPDATES + 1):
         order = rng.permutation(len(train.signal))
         for start in range(0, len(order), BATCH_SIZE):
             indices = order[start:start + BATCH_SIZE]
@@ -137,6 +137,8 @@ def fit_policy(snapshot, train, mode, seed):
             for index, action, logprob, value in zip(indices, actions, logprobs, values, strict=True):
                 buffer.store(train.signal[index], train.onehot[index], action, unused_action, logprob,
                              reward[index, action], True, value)
+        if on_rollout is not None:
+            on_rollout(round_number, order, np.asarray(buffer.discrete_actions))
         agent.update(buffer)
     agent.feature_extractor.eval()
     return agent
