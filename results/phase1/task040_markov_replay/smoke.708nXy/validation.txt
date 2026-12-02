@@ -1,0 +1,5 @@
+Shared training sequence: 200 steps, 25 full episodes per policy
+Matched original development scores: 400/400
+Shared Markov holdout: 192 steps across 7 archived scenes
+CPPO: 9 Adam updates, Markov 1.7667 to 1.2870, balanced 1.9371 to 1.3349, Markov preferred hit rate 0.00%
+Standard PPO: 9 Adam updates, Markov 1.0090 to 0.6009, balanced 0.9960 to 0.8058, Markov preferred hit rate 0.00%

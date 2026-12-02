@@ -1,6 +1,6 @@
-# 工单马尔可夫训练记录
+# 单步与多步决策训练
 
-在独立的工单分派任务中，使用项目的 `PPOAgent` 比较 CPPO 和 Standard PPO。
+当前 600 回合对照在独立的工单分派任务中进行，直接调用项目 `PPOAgent` 的两种模型模式。Phase 1 的单步与多步雷达回放另有原实验记录。
 
 ## 当前多步训练
 
@@ -19,6 +19,12 @@
 每 8 步更新时，三次拟合的最终切换首步命中率均值分别为 CPPO 100%、Standard PPO 86.29%。每 16 步时分别为 52.30%、59.98%，每 32 步时分别为 87.41%、73.70%。[六组结果汇总](../results/decision_training/office_600ep/results/ticket-cppo-600ep-summary.csv)
 
 [实得奖励图](../results/decision_training/office_600ep/results/ticket-cppo-600ep-rewards-by-update-interval.png) · [切换首步命中率图](../results/decision_training/office_600ep/results/ticket-cppo-600ep-hit-rate-by-update-interval.png)
+
+## Phase 1 两个训练入口
+
+- 单步入口每轮打乱 672 条开发样本、逐步结算，使用固定的留出样本比较策略。500 轮基线及训练日志已归档。[单步训练入口](../scripts/trace_phase1_policy_training.py) · [500 轮报告](reports/033_fix11_training_500_result.md)
+- 多步回放入口按外生马尔可夫状态从相同的归档中取样，沿用单步的观测、动作集合和当步奖励。旧短测每回合 8 步，采集 200 步后做 1 次 PPO 更新。完整工作区的入口是 `scripts/train_phase1_markov_replay.py`，报告位于 `docs/reports/040_phase1_markov_replay_result.md`。[200 步留出结果](../results/phase1/task040_markov_replay/smoke.708nXy/evaluation/holdout_summary.csv)
+- 回放准确率审计以开发集每场景最高平均奖励为参考，距其不超过 0.05 分的动作都计入近优命中。单步与多步用同一留出轨迹复核，完整工作区的入口是 `scripts/summarize_archived_pairing.py`。[近优命中结果](../results/multistep_pairing_validation/near_optimal/by_position.csv)
 
 ## 复核工单试验
 

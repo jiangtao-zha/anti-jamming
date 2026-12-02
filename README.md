@@ -1,206 +1,109 @@
 # 雷达抗干扰仿真与强化学习框架
 
-基于 PPO 的雷达智能抗干扰决策系统。包含 **10 种干扰样式**、**8 种抗干扰算法**、统一的仿真评估框架，以及强化学习智能体自动选择抗干扰策略的训练流水线。
+本项目包含雷达信号仿真、干扰与抗干扰模块、统一的离线评测，以及基于 PPO 的决策试验。各模块通过统一适配器组合测试，生成的样本和评分用于后续的单步与多步决策对照。
 
 ## 项目结构
 
-```
-anti_jamming/
-├── jamming/                        # 干扰信号生成模块
-│   ├── __init__.py                 #   干扰类型注册表 (JAMMER_TYPES)
-│   ├── FMZuse.py                   #   FM 噪声调频阻塞干扰
-│   ├── FMNoiseAimedJam.py          #   FM 噪声调频瞄准式干扰
-│   ├── FMNoiseSaopin.py            #   扫频噪声干扰
-│   ├── AMNoiseGaiJam.py            #   AM 噪声调幅压制干扰
-│   ├── RGPO.py                     #   距离门拖引欺骗干扰
-│   ├── ISDJ.py                     #   间歇采样直接转发干扰 (DRFM)
-│   ├── SMSP.py                     #   频谱弥散干扰
-│   ├── NoiseProductJamming.py      #   噪声乘积干扰
-│   ├── NoiseConvolutionJamming.py  #   噪声卷积干扰
-│   └── SliceCombineJam.py          #   切片组合干扰
-│
-├── anti_jamming/                   # 抗干扰算法模块
-│   ├── __init__.py                 #   抗干扰适配器导出
-│   ├── adapters.py                 #   统一适配器注册表 (8 个适配器)
-│   ├── wln_filter.py               #   宽-限-窄滤波器
-│   ├── FrequencyDomainCanceller.py #   频域对消器
-│   ├── adapt_filter.py             #   自适应滤波器 (子空间投影)
-│   ├── frft_filter.py              #   分数阶傅里叶变换滤波器
-│   ├── FastSlowTimeProcessor.py    #   快慢时间联合处理器
-│   ├── Frequency_agile.py          #   频率捷变雷达 (Costas-LFM)
-│   ├── wave_agile.py               #   波形捷变雷达
-│   ├── qpzh.py                     #   切片重组抗干扰 (分段限幅)
-│   └── JamSuppressionEvaluator.py  #   抗干扰效果评估器
-│
-├── rl_framework/                   # 强化学习训练框架
-│   ├── config.py                   #   参数配置 (雷达 / PPO / 网络)
-│   ├── environment.py              #   MDP 环境 (AntiJamEnv)
-│   ├── ppo_agent.py                #   PPO 网络 (1D-CNN + 混合动作空间)
-│   ├── expert.py                   #   领域专家规则策略
-│   ├── agent_factory.py            #   智能体工厂 (CPPO / StdPPO / Expert)
-│   ├── train.py                    #   训练主循环
-│   ├── evaluate.py                 #   单策略评估
-│   ├── run_comparison.py           #   多策略综合对比
-│   ├── plot_training_curves.py     #   训练曲线对比绘图
-│   ├── utils.py                    #   工具函数
-│   └── checkpoints/                #   模型权重 & 训练历史
-│
-├── unified_framework.py            # 统一仿真框架 (RadarEnvironment + UnifiedEvaluator)
-├── validate_algorithms.py          # 干扰-抗干扰配对正确性测试
-├── validate_no_jammer.py           # 无干扰基准测试
-├── run_correctness_tests.py        # 批量正确性测试 (5 次独立试验)
-│
-├── algorithm_docs/                 # 算法技术文档
-│   ├── jam_*.md                    #   各干扰样式原理与参数说明
-│   └── antijam_*.md                #   各抗干扰算法原理与参数说明
-│
-├── docs/tasks/                     # 任务实施文档
-└── requirements.txt                #   依赖
-```
+| 路径 | 内容 |
+|---|---|
+| [jamming/](jamming/) | 干扰信号生成模块及样式注册表 |
+| [anti_jamming/](anti_jamming/) | 接收端处理、波形仿真及统一适配器 |
+| [unified_framework.py](unified_framework.py) | 统一仿真框架，负责信号生成、模块加载和处理调度 |
+| [configs/](configs/) | Phase 1 仿真配置 |
+| [utils/](utils/) 和 [validate_evaluation.py](validate_evaluation.py) | 评测指标实现、离线评分表生成及输入校验 |
+| [rl_framework/](rl_framework/) | PPO 策略网络、经验缓冲区和仿真环境 |
+| [scripts/](scripts/) | 单步训练曲线、多步回放及归档评测入口 |
+| [results/](results/) | 训练曲线、固定留出评测和实验配置 |
+| [docs/](docs/) 和 [tests/](tests/) | 设计记录、实验报告与自动化测试 |
 
-## 干扰样式 (10 种)
+## 干扰样式
 
-| 类型 | 名称 | 原理 |
-|------|------|------|
-| 压制干扰 | FMZuse (FM调频阻塞) | 宽带噪声调频遮蔽，带宽 6-10x 信号带宽 |
-| 压制干扰 | FMNoiseAimedJam (FM调频瞄准) | 窄带瞄准载频，集中功率高效压制 |
-| 压制干扰 | FMNoiseSaopin (扫频噪声) | 载频线性扫描叠加噪声调频，覆盖范围广 |
-| 压制干扰 | AMNoiseGaiJam (AM调幅) | 对载波幅度调制，频谱以载频对称 |
-| 压制干扰 | SMSP (频谱弥散) | 子脉冲增大调频斜率，匹配滤波后弥散为假目标群 |
-| 压制干扰 | NoiseProductJamming (噪声乘积) | LFM 与窄带噪声逐点相乘，随机分布假目标 |
-| 压制干扰 | NoiseConvolutionJamming (噪声卷积) | LFM 与白噪声频域循环卷积，宽带遮蔽 |
-| 压制/欺骗 | SliceCombineJam (切片组合) | 时域切片复制循环移位拼接 |
-| 欺骗干扰 | RGPO (距离门拖引) | 复制 LFM 并逐步增加转发延迟 |
-| 欺骗干扰 | ISDJ (间歇采样转发) | DRFM 式间歇采样转发，对称假目标群 |
+样式注册表列出 10 种干扰。大部分生成模块在 [jamming/](jamming/) 中，切片组合实现与切片处理代码放在同一文件中。Phase 1 离线评分表覆盖其中 7 个场景。[样式注册表](jamming/__init__.py) · [Phase 1 评测入口](validate_evaluation.py)
 
-## 抗干扰算法 (8 种)
+| 类型 | 名称 | 仿真用途 |
+|---|---|---|
+| 噪声压制 | [FMZuse](jamming/FMZuse.py) | 调频阻塞干扰场景 |
+| 噪声压制 | [FMNoiseAimedJam](jamming/FMNoiseAimedJam.py) | 调频瞄准式干扰场景 |
+| 噪声压制 | [FMNoiseSaopin](jamming/FMNoiseSaopin.py) | 扫频噪声干扰场景 |
+| 噪声压制 | [AMNoiseGaiJam](jamming/AMNoiseGaiJam.py) | 调幅噪声干扰场景 |
+| 噪声复合 | [NoiseProductJamming](jamming/NoiseProductJamming.py) | 乘积型噪声场景 |
+| 噪声复合 | [NoiseConvolutionJamming](jamming/NoiseConvolutionJamming.py) | 卷积型噪声场景 |
+| 频谱弥散 | [SMSP](jamming/SMSP.py) | 子脉冲频谱弥散场景 |
+| 切片组合 | [SliceCombineJam](anti_jamming/qpzh.py) | 切片组合场景 |
+| 欺骗干扰 | [RGPO](jamming/RGPO.py) | 距离门拖引场景 |
+| 欺骗干扰 | [ISDJ](jamming/ISDJ.py) | 间歇采样转发场景 |
 
-| 算法 | 类型 | 原理 | 典型适用场景 |
-|------|------|------|-------------|
-| WLN (宽-限-窄) | 滤波 | 宽带滤波 -> 非线性限幅 -> 窄带滤波 | 调频阻塞干扰 |
-| FrequencyDomainCanceller (频域对消) | 频域处理 | 利用 AM 干扰频谱共轭对称性对消 | 调幅干扰 |
-| adapt_filter (自适应滤波) | 子空间投影 | 接收信号投影到发射信号子空间 | 卷积/乘积干扰 |
-| frft_filter (FrFT 滤波) | 域变换 | 最优分数阶域掩膜提取目标 | 具有不同调频斜率的干扰 |
-| FastSlowTimeProcessor (快慢时间) | 多维处理 | 距离-多普勒矩阵中切除干扰通道 | 切片/弥散干扰 |
-| Frequency_agile (频率捷变) | 发射策略 | Costas 编码脉冲内跳频 | 瞄准式干扰 |
-| wave_agile (波形捷变) | 发射策略 | 脉冲间切换不同 LFM/NLFM 波形 | DRFM 干扰 |
-| qpzh (切片重组) | 滤波 | 分段限幅衰减突发干扰 | 脉冲切片类干扰 |
+## 抗干扰算法
 
-## 统一接口设计
+[适配器注册表](anti_jamming/adapters.py)将 8 类算法接入统一框架，其中频域对消有独立的校准适配项。Phase 1 的 21 个离散动作包含固定参数设置和不处理基线。
 
-所有干扰和抗干扰模块遵循标准化接口，便于组合测试。
+| 算法 | 类型 | 模块职责 |
+|---|---|---|
+| [WLN](anti_jamming/wln_filter.py) | 滤波 | 宽限窄滤波 |
+| [FrequencyDomainCanceller](anti_jamming/FrequencyDomainCanceller.py) | 频域处理 | 频域对消及其校准变体 |
+| [adapt_filter](anti_jamming/adapt_filter.py) | 自适应处理 | 子空间滤波研究基线 |
+| [frft_filter](anti_jamming/frft_filter.py) | 域变换 | 分数阶傅里叶域滤波 |
+| [FastSlowTimeProcessor](anti_jamming/FastSlowTimeProcessor.py) | 多维处理 | 快慢时间联合处理 |
+| [Frequency_agile](anti_jamming/Frequency_agile.py) | 发射策略仿真 | 频率捷变 |
+| [wave_agile](anti_jamming/wave_agile.py) | 发射策略仿真 | 波形捷变 |
+| [qpzh](anti_jamming/qpzh.py) | 分段处理 | 切片重组 |
 
-### 干扰标准接口
+## 统一接口与仿真评测
 
-```python
-jammer = JammerClass(C=3e8, f0=15e6, T=20e-6, Tr=100e-6, B=5e6)
-composite_signal, range_axis, info_dict = jammer.generate(R_target, JSR_dB=10, noise_var=0.1)
-```
+1. [统一配置](configs/phase1_radar.py)和[仿真框架](unified_framework.py)生成目标与接收信号。每条样本由场景、强度档和仿真种子确定。
+2. [离线评测](validate_evaluation.py)在同一输入上比较不同处理动作。评估记录包括 SINR 改善、检测结果、假峰、峰位误差和目标保真。[评分实现](utils/evaluation.py)
+3. [数据加载与策略评测](scripts/evaluate_pairing_policies.py)按归档重建观测，读取选中动作的当步评分。Phase 1 奖励为 `SINR 改善（dB） + 2 × 检测成功指示值`。
 
-### 抗干扰标准接口
+| Phase 1 项目 | 设置 |
+|---|---|
+| 样本范围 | 7 个场景、4 个强度档，按仿真种子划分开发与留出 |
+| 开发集 | 24 个种子，每种场景与强度组合都有覆盖，共 672 条样本 |
+| 等权留出集 | 48 个独立种子，共 1,344 条样本 |
+| 动作 | 21 个固定离散设置，含不处理基线 |
+| CPPO 观测 | 一维 CNN 提取双通道信号特征，再拼接 7 维类别标签。两通道为归一化幅度和相位，形状为 `(2, 1024)` |
+| Standard PPO 观测 | 7 维类别标签，经 MLP 提取特征 |
 
-```python
-processed_signal, processed_template = antijam_func(radar_par, par1=0.6, par2=6)
-```
+两个策略都直接使用仿真提供的类别标签。本实验衡量的是已知类别时的动作选择。干扰生成模块和接收端算法实现分别见 [jamming/](jamming/) 和 [anti_jamming/](anti_jamming/)，两种 PPO 模型共用 [PPOAgent](rl_framework/ppo_agent.py)。
 
-### 使用统一框架
+## 强化学习与决策
 
-```python
-from unified_framework import run_simulation
+Phase 1 的两条决策路径共用冻结的样本与评分。早期在线入口 [rl_framework/train.py](rl_framework/train.py) 使用 [AntiJamEnv](rl_framework/environment.py)，其接口和混合动作配置见 [强化学习框架说明](rl_framework/README.md)。
 
-results = run_simulation(
-    jammer_type='FMZuse',
-    antijam_type='WLN',
-    radar_params={'f0': 15e6, 'Bw': 5e6, 'Pw': 20e-6, 'Fs': 50e6, 'target_dist': 6000},
-    antijam_kwargs={'par1': 2.5, 'par2': 6}
-)
+### 单步决策
 
-print(f"抗干扰前: SINR={results['original']['evaluation']['sinr_db']:.2f} dB")
-print(f"抗干扰后: SINR={results['processed']['evaluation']['sinr_db']:.2f} dB")
+每轮打乱并遍历 672 条开发样本，每条样本独立结束。策略为当前样本选一个动作，从冻结评分表取得奖励，整轮采样完毕后更新一次 PPO。历史基线使用 3 个训练种子，每次更新包含 3 个 epoch 和大小为 96 的小批次。
+
+**500 轮对应每种模型、每个种子 336,000 个交互步和 500 次 PPO 更新。** 500 轮后的等权留出平均奖励为 CPPO **4.860**、Standard PPO **4.433**。[单步训练入口](scripts/trace_phase1_policy_training.py) · [500 轮报告](docs/reports/033_fix11_training_500_result.md)
+
+### 多步决策
+
+多步回放复用单步的观测、动作菜单和当步奖励。马尔可夫层分别推进场景类别和强度，六类状态映射到七个归档场景，回放入口再按当前场景和强度从归档取样。回合在末步结束，PPO 在回合内使用跨步回报。当前动作影响当步得分，场景与强度的后续转移由外生过程决定。完整工作区的回放入口为 `scripts/train_phase1_markov_replay.py`。[马尔可夫环境](rl_framework/discrete_markov.py)
+
+| 比较项 | 单步 | 多步回放 |
+|---|---|---|
+| 样本顺序 | 每轮独立打乱 | 由马尔可夫转移组织为连续轨迹 |
+| 回合边界 | 每步结束 | 回合末结束 |
+| 留出评测 | 原等权留出集 | 同一批固定马尔可夫轨迹，同时报告原等权留出结果 |
+
+已保存的多步短测收集了 **200 个交互步**，每回合 8 步，共 25 个回合，随后做了 **1 次 PPO 更新**。在 24 个固定留出回合的 192 步中，更新后平均奖励为 CPPO **1.287**、Standard PPO **0.601**。这份结果记录的是一次更新后的短测表现，和 500 轮单步基线的训练预算及留出分布不同。完整工作区的 `docs/reports/040_*` 报告记录了短测配置和回放审查。[200 步留出结果](results/phase1/task040_markov_replay/smoke.708nXy/evaluation/holdout_summary.csv)
+
+复核配对命中时，先用开发集为每个场景确定与最高平均奖励相差 **不超过 0.05 分** 的动作集合，再统计留出轨迹的整体命中率和切换首步命中率。在同一批 192 步轨迹上，有逐步决策记录的单步 CPPO 经 24 轮训练后平均命中 **13.72%**，多步 200 步短测中的两种策略均为 **0%**。[近优命中结果](results/multistep_pairing_validation/near_optimal/by_position.csv)
+
+### 独立工单对照
+
+仓库另有一个独立的工单马尔可夫任务，用于在同一批轨迹上检查项目 PPO 实现及更新间隔。CPPO 和 Standard PPO 都比较每 8、16、32 步更新，每次拟合运行 600 回合。配置、结果和复现命令见 [训练说明](docs/decision_training.md)。
+
+## 安装与复核
+
+依赖为 NumPy、SciPy、PyTorch 和 Matplotlib。可选安装 TensorBoard 查看早期在线训练日志。
+
+```sh
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s tests -v
 ```
 
-## 强化学习框架
+在包含 Phase 1 归档的工作区中，从仓库根目录运行以下命令复核单步和多步近优命中率。
 
-基于 PPO (Proximal Policy Optimization) 训练智能体，使其自主观察雷达信号、选择抗干扰算法并调优参数。
-
-### MDP 设计
-
-- **状态空间**: 原始 IQ 时域信号 (实部+虚部双通道, shape `(2, 1024)`) + 干扰类型 one-hot 向量
-- **动作空间**: 混合动作空间
-  - 离散动作: 选择抗干扰算法 (6 种可选)
-  - 连续动作: 算法参数 (最多 2 维，归一化到 [0,1])
-- **奖励函数**: `reward = w_sinr * (SINR_after - SINR_before) + w_detect * I(detection)`
-
-### 网络结构
-
+```sh
+python -B -m scripts.summarize_archived_pairing --output-dir "$(mktemp -d /tmp/phase1-hit-audit.XXXXXX)"
 ```
-输入信号 (B, 2, 1024) + one-hot (B, J)
-        |
-   1D-CNN 特征提取 (4 层 Conv1d + BN + ReLU + MaxPool)
-        |
-   全连接 -> 256 维特征
-        |
-   +---+---+
-   |       |
-Actor    Critic
-(离散+连续混合输出)  (标量 V(s))
-```
-
-### 三种智能体
-
-| 类型 | 输入 | 说明 |
-|------|------|------|
-| CPPO | 信号 CNN 特征 + one-hot | 利用原始信号信息，效果最好 |
-| Standard PPO | 仅 one-hot | 小 MLP，不使用信号信息，作为消融实验 |
-| Expert | - | 基于领域规则的固定策略，作为性能基线 |
-
-### 快速开始
-
-```bash
-# 安装依赖
-pip install -r requirements.txt
-
-# 训练 CPPO 智能体
-python -m rl_framework.train --agent_type cppo --episodes 300
-
-# 训练 Standard PPO
-python -m rl_framework.train --agent_type std_ppo --episodes 300
-
-# 评估模型
-python -m rl_framework.evaluate --model rl_framework/checkpoints/ppo_best.pt
-
-# 多策略对比
-python rl_framework/run_comparison.py
-
-# 绘制训练曲线
-python rl_framework/plot_training_curves.py \
-    --log_files rl_framework/checkpoints/training_history_cppo.npz \
-                   rl_framework/checkpoints/training_history_std_ppo.npz \
-    --labels CPPO "Standard PPO"
-```
-
-## 正确性测试结果
-
-详见 `ROADMAP.md` 第一节"当前基线"。最新结果（CA-CFAR 修复后，检测率有区分度）。
-
-## 依赖
-
-```
-numpy
-scipy
-torch
-matplotlib
-```
-
-可选: `tensorboard` (训练日志可视化)
-
-## 关键参数
-
-| 参数 | 默认值 | 说明 |
-|------|--------|------|
-| f0 | 15 MHz | 雷达中心频率 |
-| Bw | 5 MHz | 信号带宽 |
-| Pw | 20 us | 脉冲宽度 |
-| Fs | 50 MHz | 采样率 |
-| JSR_dB | 10 dB | 干信比 |
-| target_dist | 6000 m | 目标距离 |
