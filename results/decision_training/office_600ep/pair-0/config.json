@@ -1,0 +1,23 @@
+{
+  "task": "office ticket routing",
+  "implementation": "rl_framework.ppo_agent.PPOAgent",
+  "episodes": 600,
+  "steps_per_episode": 16,
+  "steps": 9600,
+  "stay_probability": 0.7,
+  "update_intervals": [
+    8,
+    16,
+    32
+  ],
+  "minibatch": 8,
+  "ppo_epochs": 3,
+  "signal_shape": [
+    2,
+    64
+  ],
+  "holdout_steps": 3072,
+  "holdout_switch_steps": 863,
+  "path_seed": 1701,
+  "initialization_seed": 42
+}
