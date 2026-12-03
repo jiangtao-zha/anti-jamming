@@ -1,0 +1,40 @@
+/Users/jiangtao/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/vp/7jm7nnsd5910cbd8pb9bw2880000gn/T/matplotlib-vnn278be because there was an issue with the default path (/Users/jiangtao/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/jiangtao/.cache/fontconfig
+	/Users/jiangtao/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/jiangtao/.cache/fontconfig
+	/Users/jiangtao/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+test_one_ticket_delay_fails_exactly_at_switches (test_benchmark_ticket_routing.TicketEvaluationTests.test_one_ticket_delay_fails_exactly_at_switches) ... ok
+test_returns_stop_at_the_end_of_each_ticket_episode (test_benchmark_ticket_routing.TicketEvaluationTests.test_returns_stop_at_the_end_of_each_ticket_episode) ... ok
+test_sampled_episode_probability_uses_each_decision (test_benchmark_ticket_routing.TicketEvaluationTests.test_sampled_episode_probability_uses_each_decision) ... ok
+test_first_frame_short_history_and_episode_reset (test_chapter4_ticket_observations.CausalityTests.test_first_frame_short_history_and_episode_reset) ... ok
+test_gru_does_not_alter_visible_features_and_zeros_unavailable_history (test_chapter4_ticket_observations.CausalityTests.test_gru_does_not_alter_visible_features_and_zeros_unavailable_history) ... ok
+test_hidden_targets_future_and_other_episodes_cannot_affect_history (test_chapter4_ticket_observations.CausalityTests.test_hidden_targets_future_and_other_episodes_cannot_affect_history) ... ok
+test_all_quotas_and_burst_lengths_are_exact_and_reproducible (test_chapter4_ticket_observations.OutageTests.test_all_quotas_and_burst_lengths_are_exact_and_reproducible) ... ok
+test_episode_split_is_disjoint_and_repeated_generation_is_exact (test_chapter4_ticket_observations.OutageTests.test_episode_split_is_disjoint_and_repeated_generation_is_exact) ... ok
+test_infeasible_quota_is_rejected (test_chapter4_ticket_observations.OutageTests.test_infeasible_quota_is_rejected) ... ok
+test_custom_configuration_and_variant_persistence (test_discrete_markov.DiscreteMarkovTests.test_custom_configuration_and_variant_persistence) ... ok
+test_default_joint_chain_is_reachable_and_uniform_at_stationarity (test_discrete_markov.DiscreteMarkovTests.test_default_joint_chain_is_reachable_and_uniform_at_stationarity) ... ok
+test_realized_transition_frequencies_and_variant_coverage (test_discrete_markov.DiscreteMarkovTests.test_realized_transition_frequencies_and_variant_coverage) ... ok
+test_seeds_reproduce_exogenous_paths_independently_of_actions (test_discrete_markov.DiscreteMarkovTests.test_seeds_reproduce_exogenous_paths_independently_of_actions) ... ok
+test_validation_rejects_invalid_probabilities_and_nonadjacent_levels (test_discrete_markov.DiscreteMarkovTests.test_validation_rejects_invalid_probabilities_and_nonadjacent_levels) ... ok
+test_audited_matrix_checks_actual_inputs_and_records_equivalent_outputs (test_validate_evaluation.EvaluationInputTests.test_audited_matrix_checks_actual_inputs_and_records_equivalent_outputs) ... ok
+test_candidate_inputs_and_identity_are_isolated (test_validate_evaluation.EvaluationInputTests.test_candidate_inputs_and_identity_are_isolated) ... ok
+test_extra_preset_uses_frozen_parameters_and_leaves_defaults_intact (test_validate_evaluation.EvaluationInputTests.test_extra_preset_uses_frozen_parameters_and_leaves_defaults_intact) ... ok
+test_reintroduced_truth_stops_before_dispatch (test_validate_evaluation.EvaluationInputTests.test_reintroduced_truth_stops_before_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.715s
+
+OK
+class: 64000 draws, max absolute frequency error 0.005747
+level: 64000 draws, max absolute frequency error 0.005057
+joint: 64000 draws, max absolute frequency error 0.026039
+variant entry: 2171 draws, max absolute frequency error 0.012206
