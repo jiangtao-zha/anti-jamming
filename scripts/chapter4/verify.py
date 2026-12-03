@@ -15,7 +15,7 @@ from scripts.chapter4.missing import VARIANTS, TicketGRU
 from scripts.chapter4.run import METHODS, PROFILES, SCENARIOS, SEEDS, SPLITS, build_banks
 
 
-def check_steps(file, banks, masks, metrics, pair):
+def check_steps(file, banks, masks, metrics, pair, *, methods=METHODS):
     categories = banks["test"]
     indices = np.indices(categories.shape)
     spots = categories.size
@@ -36,7 +36,7 @@ def check_steps(file, banks, masks, metrics, pair):
             target = column("correct_desk")
             np.testing.assert_array_equal(target, baseline.archive.CORRECT_DESK[categories].ravel())
             observed = ~mask.ravel()
-            for method in METHODS:
+            for method in methods:
                 expected = metrics[str(SEEDS[pair]), scenario.key, method]
                 action = column(f"{method}_choice")
                 error = column(f"{method}_mse", float)

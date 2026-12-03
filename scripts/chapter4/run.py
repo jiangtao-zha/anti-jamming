@@ -40,6 +40,13 @@ class Profile:
     batch_size: int
 
 
+@dataclass(frozen=True)
+class ValidationStop:
+    min_epochs: int
+    patience: int
+    relative_improvement: float
+
+
 PROFILES = {
     "smoke": Profile((0,), 40, (20, 10, 10), 1, 128),
     "formal": Profile((0, 1, 2), 600, (100, 80, 160), 8, 256),
@@ -96,7 +103,7 @@ def missing_examples(complete, masks, window):
     return torch.cat(inputs), torch.cat(availability), torch.cat(targets)
 
 
-def fit_gru(variant, training, validation, profile, pair, out):
+def fit_gru(variant, training, validation, profile, pair, out, *, stop=None):
     x, available, targets = training
     xv, av, tv = validation
     seed = SEEDS[pair]
@@ -107,6 +114,8 @@ def fit_gru(variant, training, validation, profile, pair, out):
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
     logs, best_state = [], None
     best_loss, best_epoch = float("inf"), 0
+    anchor, anchor_epoch = float("inf"), 0
+    stop_reason = "epoch_limit"
     for epoch in range(1, profile.epochs + 1):
         model.train()
         aggregate = 0.0
@@ -132,9 +141,17 @@ def fit_gru(variant, training, validation, profile, pair, out):
         logs.append({"seed": seed, "method": variant.key, "window": variant.window, "epoch": epoch,
                      "train_examples": len(targets), "validation_examples": len(tv),
                      "train_mse": aggregate / len(targets), "validation_mse": val})
+        if stop is not None:
+            if val < anchor * (1 - stop.relative_improvement):
+                anchor, anchor_epoch = val, epoch
+            if epoch >= stop.min_epochs and epoch - anchor_epoch >= stop.patience:
+                stop_reason = "validation_plateau"
+                break
 
     for row in logs:
         row["selected_epoch"] = best_epoch
+        if stop is not None:
+            row["stop_reason"] = stop_reason
     checkpoint = out / f"{variant.key}.pt"
     torch.save({"weights": best_state, "variant": asdict(variant), "hidden": HIDDEN,
                 "dimension": targets.shape[-1], "epoch": best_epoch}, checkpoint)
@@ -163,7 +180,7 @@ def collect_metrics(seed, scenario, method, truth, choices, probs, errors, mask,
             "missing_stay_reward": masked_mean(reward, mask & stay), "missing_mse": masked_mean(errors, mask)}
 
 
-def evaluate(agent, prototypes, categories, masks, models, seed, destination):
+def evaluate(agent, prototypes, categories, masks, models, seed, destination, *, variants=VARIANTS):
     complete = prototypes[categories]
     correct = CORRECT_DESK[categories]
     reference = baseline.probabilities(agent, complete, categories)
@@ -172,8 +189,9 @@ def evaluate(agent, prototypes, categories, masks, models, seed, destination):
     switch[:, 1:] = categories[:, 1:] != categories[:, :-1]
     stay[:, 1:] = ~switch[:, 1:]
     rows = []
+    methods = ("full", "zero", "locf", *(variant.key for variant in variants))
     fields = ("episode", "step", "category", "correct_desk", "missing", "age", "switch",
-              *(f"{method}_{metric}" for method in METHODS for metric in ("choice", "p_correct", "mse")))
+              *(f"{method}_{metric}" for method in methods for metric in ("choice", "p_correct", "mse")))
     e, t = np.indices(categories.shape)
     with gzip.open(destination / "test_steps.csv.gz", "wt", encoding="utf-8", newline="", compresslevel=4) as handle:
         writer = csv.writer(handle)
@@ -183,10 +201,10 @@ def evaluate(agent, prototypes, categories, masks, models, seed, destination):
                 raise RuntimeError("A test mask has the wrong realized rate")
             visible = observe(complete, missing)
             filled = {"full": complete, "zero": visible.values, "locf": last_observed(visible)}
-            for variant in VARIANTS:
+            for variant in variants:
                 filled[variant.key] = complete_with_gru(visible, models[variant.key], variant.window)
             columns = [e, t, categories, correct, missing.astype(np.int8), visible.age, switch.astype(np.int8)]
-            for method in METHODS:
+            for method in methods:
                 values = filled[method]
                 np.testing.assert_array_equal(values[~missing], complete[~missing])
                 probs = baseline.probabilities(agent, values, categories)
