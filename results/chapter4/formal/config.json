@@ -1,0 +1,203 @@
+{
+  "benchmark": "office ticket routing",
+  "profile": "formal",
+  "pairs": [
+    0,
+    1,
+    2
+  ],
+  "ppo_episodes": 600,
+  "split_episodes": [
+    100,
+    80,
+    160
+  ],
+  "epochs": 8,
+  "batch_size": 256,
+  "code_commit": "6bf094ca7e064119d3a1dca9bd515ca3480c1b96",
+  "python": "3.12.13",
+  "torch": "2.12.0",
+  "numpy": "2.4.5",
+  "machine": "arm64",
+  "threads": 1,
+  "stay_probability": 0.7,
+  "episode_length": 16,
+  "reward": "1 for the correct department, 0 otherwise",
+  "known_category": true,
+  "scenarios": [
+    {
+      "id": "complete_00_0",
+      "mode": "complete",
+      "rate": 0,
+      "block": 0
+    },
+    {
+      "id": "random_10_0",
+      "mode": "random",
+      "rate": 0.1,
+      "block": 0
+    },
+    {
+      "id": "random_20_0",
+      "mode": "random",
+      "rate": 0.2,
+      "block": 0
+    },
+    {
+      "id": "random_30_0",
+      "mode": "random",
+      "rate": 0.3,
+      "block": 0
+    },
+    {
+      "id": "random_50_0",
+      "mode": "random",
+      "rate": 0.5,
+      "block": 0
+    },
+    {
+      "id": "burst_10_1",
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 1
+    },
+    {
+      "id": "burst_10_2",
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 2
+    },
+    {
+      "id": "burst_10_4",
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 4
+    },
+    {
+      "id": "burst_10_8",
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 8
+    },
+    {
+      "id": "burst_20_1",
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 1
+    },
+    {
+      "id": "burst_20_2",
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 2
+    },
+    {
+      "id": "burst_20_4",
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 4
+    },
+    {
+      "id": "burst_20_8",
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 8
+    },
+    {
+      "id": "burst_30_1",
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 1
+    },
+    {
+      "id": "burst_30_2",
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 2
+    },
+    {
+      "id": "burst_30_4",
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 4
+    },
+    {
+      "id": "burst_30_8",
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 8
+    },
+    {
+      "id": "burst_50_1",
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 1
+    },
+    {
+      "id": "burst_50_2",
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 2
+    },
+    {
+      "id": "burst_50_4",
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 4
+    },
+    {
+      "id": "burst_50_8",
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 8
+    }
+  ],
+  "gru_variants": [
+    {
+      "key": "gru",
+      "window": 4,
+      "mask": false,
+      "gap": false
+    },
+    {
+      "key": "mask_only",
+      "window": 4,
+      "mask": true,
+      "gap": false
+    },
+    {
+      "key": "gap_only",
+      "window": 4,
+      "mask": false,
+      "gap": true
+    },
+    {
+      "key": "mask_gru",
+      "window": 4,
+      "mask": true,
+      "gap": true
+    },
+    {
+      "key": "mask_gru_w2",
+      "window": 2,
+      "mask": true,
+      "gap": true
+    },
+    {
+      "key": "mask_gru_w8",
+      "window": 8,
+      "mask": true,
+      "gap": true
+    }
+  ],
+  "hidden": 32,
+  "learning_rate": 0.002,
+  "split_excludes_exact_class_trajectories": true,
+  "seed_groups": {
+    "0": 41017,
+    "1": 41959,
+    "2": 42863
+  },
+  "decisions": "greedy",
+  "timing_scope": "prepared CPU inputs, single frame compensation plus frozen actor; excludes CNN and history construction"
+}
