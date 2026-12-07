@@ -1,0 +1,257 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "implementation_base": "5a982f5",
+  "producer": "executor/executor",
+  "plan_sha256": "9744ee91103c0d9cec44aaa22b58d9605d207f46e2c6695f870da9d12c941cfb",
+  "benchmark": "synthetic office ticket routing",
+  "profile": "formal",
+  "command": "../../../.venv/bin/python -B -m scripts.chapter4.gru_adaptation --profile formal --output-dir results/workflow/gru-adaptation-001/formal",
+  "seeds": [
+    41017,
+    41959,
+    42863
+  ],
+  "methods": [
+    "full",
+    "zero",
+    "locf",
+    "gru",
+    "task_gru",
+    "residual_gru"
+  ],
+  "diagnostics": [
+    "posterior_mean",
+    "posterior_map"
+  ],
+  "observations": [
+    "partial",
+    "complete"
+  ],
+  "scenarios": [
+    {
+      "mode": "complete",
+      "rate": 0,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.1,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.2,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.3,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.5,
+      "block": 0
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 8
+    },
+    {
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 8
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 8
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 8
+    }
+  ],
+  "split_episodes": {
+    "train": 100,
+    "validation": 80,
+    "test": 160
+  },
+  "missing_examples": {
+    "train": 8800,
+    "validation": 7040,
+    "test": 14080
+  },
+  "ppo_episodes": 1000,
+  "ppo_update_interval": 8,
+  "checkpoint_selection": "Earliest epoch with minimum validation MSE. Test data used for scoring only.",
+  "gru": {
+    "variant": {
+      "key": "residual_gru",
+      "window": 4,
+      "mask": false,
+      "gap": false
+    },
+    "hidden": 32,
+    "objective": "feature_mse",
+    "optimizer": "Adam",
+    "learning_rate": 0.002,
+    "batch_size": 256,
+    "max_epochs": 48,
+    "stop": {
+      "min_epochs": 16,
+      "patience": 8,
+      "relative_improvement": 0.001
+    }
+  },
+  "latency": {
+    "warmup": 64,
+    "repeats": 320,
+    "batch_size": 1,
+    "boundary": "Prepared feature or history through compensation, frozen Actor and argmax"
+  },
+  "raw_axes": {
+    "probabilities": [
+      "observation",
+      "scenario",
+      "method",
+      "episode",
+      "step",
+      "desk"
+    ],
+    "candidate_missing_features": [
+      "scenario-major missing position",
+      "feature"
+    ]
+  },
+  "categories": [
+    "expense",
+    "leave",
+    "building access",
+    "contract",
+    "account"
+  ],
+  "desks": [
+    "facilities",
+    "finance",
+    "IT",
+    "legal",
+    "people"
+  ],
+  "archived_inputs_sha256": {
+    "results/chapter4/supplement/formal/config.json": "4a4e74e96af26f86892a9a192ad0c1543d349fe9ffc236a62dbce5703b7ff84d",
+    "results/chapter4/supplement/formal/verification.json": "684a54dd8f8538f3a791e9ea1a6ff44875db464fce2390de17c865fbf2e54690",
+    "results/chapter4/observation_objective/formal/config.json": "b9b25c8d5dcbe952f2b49db1cbf25b669449bde74a982fb08ce19a6036c40bfd",
+    "results/chapter4/observation_objective/formal/verification.json": "b491e9514397232af54d0103860423ea102043161516ef2c061bca8f1fbcee04",
+    "results/chapter4/observation_objective/formal/metrics_by_seed.csv": "6b5f48a1df8268fb2fa0f741ad29f52c32e53fbc6de6aaf7a0311bafacaee17c",
+    "results/chapter4/formal/seed-41017/trajectories_and_masks.npz": "d41a832c3f3be524bac35b6193fab4660e2618785cf3b04301044ae20998ef94",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-41017/complete_cppo.pt": "30281dccd9a645b5386be30a5ac9f35663ada899075ee2665fdfb803e3ef3f02",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-41017/gru.pt": "31487e97113c81054edd30b38e7fc62d62d76e59711fbc4027fb50feb781c75f",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-41017/gru_training.csv": "81834887942757e86675067c0e4d29289d5ec95b47077a0e3c6a8716b9a46d79",
+    "results/chapter4/observation_objective/formal/partial/seed-41017/task_gru.pt": "42e99dbbb0623cf0cc5c0816fdbd7a819d73278c585f7e00ff62bb3bca379e00",
+    "results/chapter4/observation_objective/formal/complete/seed-41017/task_gru.pt": "1a194a36da56257fa4ede9e204ed01cb2a658c28832721c92a2e1362df775a04",
+    "results/chapter4/formal/seed-41959/trajectories_and_masks.npz": "30dc688e28b7acee135ee9ad0c8042c34c1166a41c118fff50ef896ea3023444",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-41959/complete_cppo.pt": "c87e5b1c38b1b19355cd6b8ffc5249a0473d8626deebcd0369b84ec2d3e4c506",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-41959/gru.pt": "7d3ee518c547a1729274d6fabb41f6e72edec79eb538704734dc6e9bade33df7",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-41959/gru_training.csv": "8cf8cc24754aa3b71bfcbcbe95c3d56043551d22765ed800c49fad0ac8341fb6",
+    "results/chapter4/observation_objective/formal/partial/seed-41959/task_gru.pt": "40cc23e99124a64ca2008aaea12dbc599d1609acf31dfb608cd6d835f6840c03",
+    "results/chapter4/observation_objective/formal/complete/seed-41959/task_gru.pt": "9537e6da4d9ff76e2899c57a8b7ad176ed951e4ce2de74a3965279c7a47d6e41",
+    "results/chapter4/formal/seed-42863/trajectories_and_masks.npz": "25b722c38986a0a06cecbddd6a067894b77e76278ef388062bb1cf2e451326b9",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-42863/complete_cppo.pt": "bdf8032e1d26fdc024e195155a4bc19e839ec83247855d47d339be7af51117fd",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-42863/gru.pt": "471d43466706d0722e76cd177a0c3be9d8e5cf34421591f5a7fbf5f37bc51720",
+    "results/chapter4/supplement/formal/ep-1000_update-08/seed-42863/gru_training.csv": "daa4307cae5a27cdf1d367d22edad7150f502b828bbfaf83e7c4666ac0003dc0",
+    "results/chapter4/observation_objective/formal/partial/seed-42863/task_gru.pt": "91cf18acc75afd12208088825e7aa97f79f94b847bec3f1e2613c499e276c1ba",
+    "results/chapter4/observation_objective/formal/complete/seed-42863/task_gru.pt": "e0c1bb6265cbe6ee6ee0d98f2e9e95be144963bbd386d4cb6affd7234f701b00"
+  },
+  "source_sha256": {
+    "scripts/chapter4/gru_adaptation.py": "fa5c7bc8abbe633e6dc66f39d09e1b418a4e6b1b7a7c374cf904985cdf721b6e",
+    "scripts/chapter4/gru_adaptation_metrics.py": "dde12070778ff118a109c9058d92c117f19ee6dc2704f0621f128872e9acdc95",
+    "scripts/chapter4/verify_gru_adaptation.py": "e2ddb0ba9eaee3c560165f536cd7a585e53d7a3a1c9bec847cb5d2e1853bf4bd",
+    "scripts/chapter4/run.py": "53a4275d2b501b2125d4f431403338d10e22cfdcf3d10d16da904b7581185b1c",
+    "scripts/chapter4/missing.py": "da9a9e5d28d7f9d9baa0257f09572335ad99995a2095e34ba74702420914ad2a",
+    "scripts/chapter4/baseline.py": "10f41316c9b5afa55024f2625a73c346bbb4b1d43115b18b5329d624cdae1b30",
+    "scripts/chapter4/observation_objective.py": "f662ec442d0973daafd811f6f7cdb1e1e39b7809eb4b54e4f7fbc3157eb938a1",
+    "scripts/chapter4/supplement.py": "494fb4fbe593944355101ae7ac78dd2c1fe7b409e34559dffda42dc54125dc0b",
+    "scripts/benchmark_ticket_routing.py": "7d924a66ae5263bdce99a47a8bda285686939b3ae17b93fe0585a814621e3807",
+    "results/decision_training/office_600ep/run_project_models.py": "7cd7b16b79b3d76d6626416cfe7dcf98787cbab4a171aafd38ce3107d2cd1a2a",
+    "tests/test_chapter4_gru_adaptation.py": "f2dbf39080d7dd4413389578715aeffbb94860e9cbb52b7946cc10484e0503dc"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "python_executable": "/Users/jiangtao/anti_jamming/.venv/bin/python",
+    "numpy": "2.4.5",
+    "torch": "2.12.0",
+    "os": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "torch_threads": 1,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "rss_peak_unit": "bytes"
+  }
+}

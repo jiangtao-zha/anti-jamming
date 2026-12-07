@@ -1,0 +1,110 @@
+[
+  {
+    "seed": 41017,
+    "frozen_before_sha256": "76be495461dacb70aeaf01537271279d24a5bf8a368aac28235fded60e4d438e",
+    "frozen_after_sha256": "76be495461dacb70aeaf01537271279d24a5bf8a368aac28235fded60e4d438e",
+    "frozen_eval_no_grad": true,
+    "control_epochs": {
+      "gru": 37,
+      "task_gru": {
+        "partial": 18,
+        "complete": 18
+      }
+    },
+    "archived_controls": {
+      "rows": 210,
+      "tolerance": 1e-09,
+      "maximum_absolute_difference": 0.0
+    },
+    "prototype_audit": {
+      "unique_prototypes": 5,
+      "minimum_l2_distance": 34.913917541503906,
+      "prototype_labels": [
+        "expense",
+        "leave",
+        "building access",
+        "contract",
+        "account"
+      ],
+      "diagnostic_history": "recent visible category labels"
+    },
+    "candidate_parameters": 36480,
+    "candidate_epoch": 18,
+    "candidate_sha256": "611e1342313af1ae5e3c8c92e0d96a3b475aea48e16a73c737cac409a6ba8668",
+    "time_rows": 107520,
+    "actions": 645120,
+    "missing_per_arm": 14080
+  },
+  {
+    "seed": 41959,
+    "frozen_before_sha256": "2f9bb3f6cfe60be13ed977af8137f007d053b69625538b0d79782e742285be34",
+    "frozen_after_sha256": "2f9bb3f6cfe60be13ed977af8137f007d053b69625538b0d79782e742285be34",
+    "frozen_eval_no_grad": true,
+    "control_epochs": {
+      "gru": 23,
+      "task_gru": {
+        "partial": 26,
+        "complete": 26
+      }
+    },
+    "archived_controls": {
+      "rows": 210,
+      "tolerance": 1e-09,
+      "maximum_absolute_difference": 0.0
+    },
+    "prototype_audit": {
+      "unique_prototypes": 5,
+      "minimum_l2_distance": 40.168487548828125,
+      "prototype_labels": [
+        "expense",
+        "leave",
+        "building access",
+        "contract",
+        "account"
+      ],
+      "diagnostic_history": "recent visible category labels"
+    },
+    "candidate_parameters": 36480,
+    "candidate_epoch": 16,
+    "candidate_sha256": "4ec8c73dc7de31f678b3244797475d8096b609d71a0ff080ee91c5e88c6145a4",
+    "time_rows": 107520,
+    "actions": 645120,
+    "missing_per_arm": 14080
+  },
+  {
+    "seed": 42863,
+    "frozen_before_sha256": "a5f6adc63482e11fc1088b766bb4ab68307e7d49d614bda1857192235c58a742",
+    "frozen_after_sha256": "a5f6adc63482e11fc1088b766bb4ab68307e7d49d614bda1857192235c58a742",
+    "frozen_eval_no_grad": true,
+    "control_epochs": {
+      "gru": 35,
+      "task_gru": {
+        "partial": 12,
+        "complete": 12
+      }
+    },
+    "archived_controls": {
+      "rows": 210,
+      "tolerance": 1e-09,
+      "maximum_absolute_difference": 0.0
+    },
+    "prototype_audit": {
+      "unique_prototypes": 5,
+      "minimum_l2_distance": 35.22425842285156,
+      "prototype_labels": [
+        "expense",
+        "leave",
+        "building access",
+        "contract",
+        "account"
+      ],
+      "diagnostic_history": "recent visible category labels"
+    },
+    "candidate_parameters": 36480,
+    "candidate_epoch": 16,
+    "candidate_sha256": "b2d613895d400b752191774f5bbddf71f3dd30528a57482542d0ac5aab0d519b",
+    "time_rows": 107520,
+    "actions": 645120,
+    "missing_per_arm": 14080
+  }
+]
