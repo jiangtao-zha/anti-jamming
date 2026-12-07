@@ -78,7 +78,7 @@
         "path": "results/workflow/gru-adaptation-001/smoke_probability_sum_failure.json",
         "sha256": "5b371364233a0d0b6d09ccedbdd94729cd1def03cc124e3d7f4120995a0d64bb"
       },
-      "status": "FIXING",
+      "status": "CLOSED",
       "history": [
         {
           "state": "OPEN",
@@ -94,6 +94,24 @@
           "actor": "executor/executor",
           "note": "仅修正验证器的累加精度，保存失败日志与产生时的原始产物。",
           "evidence": null
+        },
+        {
+          "state": "VERIFYING",
+          "actor": "executor/executor",
+          "note": "原阈值下使用 Float64 累加；固定配置和原始产物指纹一致，执行方全量复核通过。",
+          "evidence": {
+            "path": "results/workflow/gru-adaptation-001/smoke/logs/precision_repair.json",
+            "sha256": "de7b12251ee4bd0ac6e83a29036212bd26e47ac6ea9abc476b2c20a0bb68665c"
+          }
+        },
+        {
+          "state": "CLOSED",
+          "actor": "critic/critic",
+          "note": "修正后使用同一原始数据与阈值通过独立复验。保留初始失败，批准正式实验。",
+          "evidence": {
+            "path": "results/workflow/gru-adaptation-001/smoke_review.json",
+            "sha256": "448dab6cbc9b7c9c782a0275f337964a0bec44f19e70e9ebd37eab10f969586b"
+          }
         }
       ]
     }

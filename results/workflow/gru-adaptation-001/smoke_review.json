@@ -1,0 +1,32 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "stage": "run",
+  "feedback_id": "F-CH4-SMOKE-002",
+  "producer": "executor/executor",
+  "reviewer": "critic/critic",
+  "native_reviewer": "/root/critic",
+  "plan_sha256": "9744ee91103c0d9cec44aaa22b58d9605d207f46e2c6695f870da9d12c941cfb",
+  "verdict": "PASS",
+  "subjects": {
+    "results/workflow/gru-adaptation-001/smoke/manifest.json": "6973a40a41c663a57f23f92146757702c4a2b4bd487654cf7f3b4522b2b17eee",
+    "results/workflow/gru-adaptation-001/smoke/config.json": "19727abf86b1ed3d7ccd75ad32c3315bf15cfbe35de6e3b4d762b2ffab5ee4e4",
+    "results/workflow/gru-adaptation-001/smoke/runtime.json": "f397330ee59a3952c0946fbc9016dd4990e3bc501d3ce3a9a2139c9b8b32cfe4",
+    "results/workflow/gru-adaptation-001/smoke/audit.json": "912877381277771717e25a56499794eb4296fe4d10879b56077e04406af6fe5b",
+    "results/workflow/gru-adaptation-001/smoke/seed-41017/raw_steps.npz": "0b8e76e6ed6ffa44cd9ca8be65b99b029c2066cfcf491601d2515087a32f7790",
+    "results/workflow/gru-adaptation-001/smoke/seed-41017/residual_gru.pt": "56d27766b3eda3dad48d4070aa7c253929443678a73bb3512f2c610720455885",
+    "results/workflow/gru-adaptation-001/smoke/logs/precision_repair.json": "de7b12251ee4bd0ac6e83a29036212bd26e47ac6ea9abc476b2c20a0bb68665c",
+    "results/workflow/gru-adaptation-001/smoke/logs/evidence_manifest.json": "d0f12590d6784954bd8bae370de9abf121bffa3ba4334f2905ba67c0be883b57",
+    "results/workflow/gru-adaptation-001/smoke/logs/verify_repaired.stdout.log": "dc159fdeeddbd5b449e3162fb1dbfd811b6cd70adea3747a3ddb09367104d286",
+    "results/workflow/gru-adaptation-001/smoke/logs/verify_repaired.json": "0956daa55eb54db8e6dc588e2382bad48b593c1a893af0d5a402c276b734680a",
+    "results/workflow/gru-adaptation-001/smoke/logs/tests.stderr.log": "fc74a1aa40c2d18a4f34c63dfedfd2abcf7b4406939d77d655f13f159a5e29bc"
+  },
+  "checks": [
+    "Reproduced four Float32 false flags and zero in Float64 on 860,160 original vectors at 2e-7. A 1e-5 in-memory perturbation is rejected.",
+    "Bound the original verifier Git blob and corrected verifier hashes. All other producer source and manifest/log hashes match.",
+    "Independent checkpoint replay reproduced 14,080 candidate features and 107,520 actor vectors. Verified actual W4 perturbations, valid zero, LOCF boundaries and hidden category behavior.",
+    "Matched all 537,600 archived control choices and recomputed 336 case, 60 paired and 24 latency groups. Verified masks, selected checkpoint, observation pass-through and 15 regression tests.",
+    "Independent corrected verifier exited 0, with 107,520 rows, 645,120 primary choices and exactly matched 210 archived control metric rows. Projected formal core ~29.803 s at smoke speed, with remaining wall budget over 1,500 s."
+  ]
+}

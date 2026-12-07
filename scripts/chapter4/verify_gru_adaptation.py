@@ -13,6 +13,10 @@ from scripts.chapter4 import baseline, gru_adaptation as study, gru_adaptation_m
 from scripts.chapter4 import observation_objective as reference, run, supplement
 
 
+VERIFIER_SOURCE = "scripts/chapter4/verify_gru_adaptation.py"
+PROBABILITY_SUM_ATOL = 2e-7
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -44,7 +48,9 @@ def check_raw(raw, categories, archived):
     require(np.isfinite(raw["probabilities"]).all(), "A test probability is nonfinite")
     require((raw["probabilities"] >= 0).all() and (raw["probabilities"] <= 1).all(), "Invalid probabilities")
     require(np.isfinite(raw["feature_mse"]).all() and (raw["feature_mse"] >= 0).all(), "Invalid feature error")
-    np.testing.assert_allclose(raw["probabilities"].sum(axis=-1), 1, rtol=0, atol=2e-7)
+    # Sum the retained Float32 components without adding Float32 reduction error.
+    totals = raw["probabilities"].sum(axis=-1, dtype=np.float64)
+    np.testing.assert_allclose(totals, 1, rtol=0, atol=PROBABILITY_SUM_ATOL)
     np.testing.assert_array_equal(raw["choice"], raw["probabilities"].argmax(axis=-1))
     correct = np.broadcast_to(raw["correct_desk"], expected_shape)[..., None]
     np.testing.assert_array_equal(raw["p_correct"],
@@ -89,6 +95,7 @@ def check_raw(raw, categories, archived):
     require(predicted.shape == (expected_nonzero, 256), "Invalid candidate feature coverage")
     require(np.isfinite(predicted).all(), "Candidate features contain nonfinite values")
     np.testing.assert_array_equal(predicted[raw["anchor_step"][archived] < 0], 0)
+    return float(np.abs(totals - 1).max())
 
 
 @torch.inference_mode()
@@ -168,8 +175,11 @@ def verify(root):
             {"min_epochs": 16, "patience": 8, "relative_improvement": 0.001}, "Wrong fit schedule")
     banks, masks, archived, hashes = study.task_inputs(pairs)
     require(hashes == config["archived_inputs_sha256"], "Frozen archive bytes have changed")
+    recorded_verifier_sha = config["source_sha256"][VERIFIER_SOURCE]
+    verifier_sha = reference.file_sha(Path(VERIFIER_SOURCE))
     for filename, expected in config["source_sha256"].items():
-        require(reference.file_sha(Path(filename)) == expected, f"Producer source bytes differ for {filename}")
+        if filename != VERIFIER_SOURCE:
+            require(reference.file_sha(Path(filename)) == expected, f"Producer source bytes differ for {filename}")
     manifest = read_json(root / "manifest.json")
     for name, expected in manifest.items():
         path = (root / name).resolve()
@@ -179,13 +189,13 @@ def verify(root):
     require({int(row["seed"]) for row in epochs} == set(seeds), "Wrong fit trace seeds")
     audit = read_json(root / "audit.json")
     require([entry["seed"] for entry in audit] == seeds, "Wrong audit seed coverage")
-    cases, groups, flips, matched = [], [], [], []
+    cases, groups, flips, matched, probability_sum_errors = [], [], [], [], []
     for pair, seed, record in zip(pairs, seeds, audit, strict=True):
         destination = root / f"seed-{seed}"
         with np.load(destination / "raw_steps.npz", allow_pickle=False) as stored:
             raw = {key: stored[key] for key in stored.files}
         categories, test_mask = banks[pair]["test"], masks[pair]["test"]
-        check_raw(raw, categories, test_mask)
+        probability_sum_errors.append(check_raw(raw, categories, test_mask))
         agent, ordinary, task_aware, control_epochs = study.load_controls(pair, seed)
         digest = baseline.fingerprint(agent)
         require(digest == record["frozen_before_sha256"] == record["frozen_after_sha256"] ==
@@ -238,7 +248,10 @@ def verify(root):
     require(set(manifest) == expected_paths, "Manifest does not cover exactly the evaluated products")
     print(json.dumps({"status": "PASS", "role": "executor self-check", "seeds": seeds,
                       "time_rows": sum(r["time_rows"] for r in audit), "actions": sum(r["actions"] for r in audit),
-                      "matched_controls": matched, "elapsed_seconds": perf_counter() - started}), flush=True)
+                      "matched_controls": matched, "elapsed_seconds": perf_counter() - started,
+                      "probability_sums": {"accumulator": "float64", "absolute_tolerance": PROBABILITY_SUM_ATOL,
+                                           "maximum_absolute_error": max(probability_sum_errors)},
+                      "recorded_verifier_sha256": recorded_verifier_sha, "verifier_sha256": verifier_sha}), flush=True)
 
 
 if __name__ == "__main__":
