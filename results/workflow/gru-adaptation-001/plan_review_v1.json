@@ -1,0 +1,23 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "stage": "plan",
+  "producer": "planner/planner",
+  "reviewer": "critic/critic",
+  "verdict": "FAIL",
+  "subjects": {
+    "TASK.md": "6f6e355e93c65bd3d49f6967f5da965120fc08dac12c7f795c9fb0d63272331c",
+    "PLAN.md": "bc509a9552045748ee28bd75a88ba5005f114116f36677b4f8564bbbcb8f5e0b"
+  },
+  "checks": [
+    "frozen five controls and complete pairing",
+    "W4 causality and mask metadata counterexample",
+    "formal denominators and paired stable-claim rule",
+    "independent stage gates and budget"
+  ],
+  "findings": [
+    "t=6, W4. Changing visible slots {0,1,4} to {0,4} changes the raw, disabled gap channel from (.2,.4,0,.2,.4) to (.4,.6,0,.2,.4). Scope the invariant to consumed channels, anchor, output and complete-arm prediction. Episode-wide LOCF is separate.",
+    "14,080 test missing rows are per seed and arm, 42,240 per formal arm and 84,480 overall. The plan should make these denominators explicit."
+  ]
+}

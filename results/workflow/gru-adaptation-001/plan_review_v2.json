@@ -1,0 +1,20 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "stage": "plan",
+  "feedback_id": "F-CH4-PLAN-001",
+  "producer": "planner/planner",
+  "reviewer": "critic/critic",
+  "verdict": "PASS",
+  "subjects": {
+    "TASK.md": "6f6e355e93c65bd3d49f6967f5da965120fc08dac12c7f795c9fb0d63272331c",
+    "PLAN.md": "9744ee91103c0d9cec44aaa22b58d9605d207f46e2c6695f870da9d12c941cfb"
+  },
+  "checks": [
+    "t=6/W4 fixture changes raw, disabled gap values. Consumed channels and anchor t=4 match.",
+    "Separate LOCF fixture preserves legitimate older history, excludes future and other episodes, and covers zero fallback.",
+    "Three NPZ banks give per-seed 8800/7040/14080 missing train/validation/test positions, formal 42240 per arm and 84480 combined.",
+    "Five frozen controls, primary paired criterion, stage gates and fixed budgets remain in place."
+  ]
+}

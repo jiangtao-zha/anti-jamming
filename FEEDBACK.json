@@ -6,7 +6,63 @@
   "wall_budget_seconds": 3000,
   "started_at": 1796633693.551403,
   "block_reason": null,
-  "plan_review": null,
-  "feedback": [],
+  "plan_review": {
+    "path": "results/workflow/gru-adaptation-001/plan_review_v2.json",
+    "sha256": "ebb01d8ab752975331a186ec717f6189cb0491ad02dd3736f7ea43d24e13c909"
+  },
+  "feedback": [
+    {
+      "feedback_id": "F-CH4-PLAN-001",
+      "task_id": "CH4-GRU-001",
+      "run_id": "gru-adaptation-001",
+      "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+      "error_type": "model",
+      "description": "原方案的窗外扰动断言覆盖了未参与 GRU 计算的原始时间间隔，而且跨种子的分母表述不清。",
+      "root_cause_or_hypothesis": "原始历史结构携带早于窗的间隔信息。GRU 的该通道被关闭，最近锚点只使用可见窗内的位置。LOCF 的记忆范围为整个回合。",
+      "reverify": "独立 Critic 重放 t=6 的反例，核对参与模型的通道、锚点、输出及完整缺测预测的限定范围，并核对三份 NPZ 的缺测数。",
+      "owner": "planner",
+      "target": "PLAN.md",
+      "evidence": {
+        "path": "results/workflow/gru-adaptation-001/plan_review_v1.json",
+        "sha256": "eba42b8313e97198a0127e5fa6ef484b065fcb477f593715aad9037c6ec3a654"
+      },
+      "status": "CLOSED",
+      "history": [
+        {
+          "state": "OPEN",
+          "actor": "orchestrator/root",
+          "note": "原方案的窗外扰动断言覆盖了未参与 GRU 计算的原始时间间隔，而且跨种子的分母表述不清。",
+          "evidence": {
+            "path": "results/workflow/gru-adaptation-001/plan_review_v1.json",
+            "sha256": "eba42b8313e97198a0127e5fa6ef484b065fcb477f593715aad9037c6ec3a654"
+          }
+        },
+        {
+          "state": "FIXING",
+          "actor": "planner/planner",
+          "note": "修正验证范围与逐种子分母，保留窗口、候选及比较条件。",
+          "evidence": null
+        },
+        {
+          "state": "VERIFYING",
+          "actor": "planner/planner",
+          "note": "限定有效模型通道、锚点与输出，区分 LOCF 的全回合因果历史，写清缺测样本分母。",
+          "evidence": {
+            "path": "PLAN.md",
+            "sha256": "9744ee91103c0d9cec44aaa22b58d9605d207f46e2c6695f870da9d12c941cfb"
+          }
+        },
+        {
+          "state": "CLOSED",
+          "actor": "critic/critic",
+          "note": "原反例与分母独立复核通过，实际候选仍需烟测。",
+          "evidence": {
+            "path": "results/workflow/gru-adaptation-001/plan_review_v2.json",
+            "sha256": "ebb01d8ab752975331a186ec717f6189cb0491ad02dd3736f7ea43d24e13c909"
+          }
+        }
+      ]
+    }
+  ],
   "acceptance": null
 }

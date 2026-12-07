@@ -1,0 +1,30 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "reviewer": "critic/critic",
+  "office": {
+    "checkpoint_archives": 12,
+    "source_hashes_matched": 12,
+    "train_validation_test_episodes_per_seed": [
+      100,
+      80,
+      160
+    ],
+    "scenarios": 21,
+    "step_rows_verified": 322560,
+    "decisions_verified": 1612800,
+    "historical_metrics_rows": 630,
+    "maximum_absolute_metric_difference": 2.54e-11,
+    "matched_supplement_rows": 252,
+    "no_prior_switch_empty_scenarios": 15,
+    "no_prior_stay_empty_scenarios": 13,
+    "within_episode_lag_over_four_switch_empty_scenarios": 44
+  },
+  "radar": {
+    "status": "BLOCKED",
+    "replay_archive_files": 4,
+    "documented_historical_entry_commit_available": false,
+    "evidence": "results/workflow/gru-adaptation-001/baseline_audit.json"
+  }
+}
