@@ -1,0 +1,18 @@
+{
+  "task_id": "TOKEN-PILOT",
+  "run_id": "token-pilot-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "stage": "plan",
+  "producer": "orchestrator/root",
+  "reviewer": "critic/cost_critic_b",
+  "verdict": "PASS",
+  "feedback_id": null,
+  "checks": [
+    "Same seed, row coverage and baseline scoring",
+    "Same fixed fault, independent closure, regression and budgets"
+  ],
+  "subjects": {
+    "TASK.md": "20063d4f5ccc1ebae993046a7b4249f84a1e8bee97535e9c915d017c9cbba762",
+    "PLAN.md": "6b1651212c0f1ad3722e3f4ce2eec5a3cd397fd480353638fdf91114d73905b9"
+  }
+}

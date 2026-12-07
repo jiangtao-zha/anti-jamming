@@ -1,0 +1,113 @@
+{
+  "task_id": "TOKEN-PILOT",
+  "run_id": "token-pilot-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "stage": "run",
+  "feedback_id": "F-001",
+  "producer": "executor/cost_exec_a",
+  "reviewer": "critic/cost_critic_a",
+  "plan_sha256": "4b2e43d1043940ff8cf0757d3410d24677414b664c31daa6f4c01c96646a9191",
+  "subjects": {
+    "results/workflow/token-pilot-001/tickets.csv": "02495542f1d954bd94f39f5367fa07dbe6b69354c458373e9dcf773db240ffa3",
+    "results/workflow/token-pilot-001/summary.json": "0f567ff9e9d9c136b261c7376f155d3f84491a722172e088661a90187f1fc46e"
+  },
+  "checks": [
+    "seed and case coverage",
+    "independent route and lag by row",
+    "stratified hit and summary counts"
+  ],
+  "verdict": "FAIL",
+  "observed": {
+    "counts": {
+      "first": 8,
+      "stay": 90,
+      "switch": 30
+    },
+    "hits": {
+      "oracle": {
+        "first": 7,
+        "stay": 90,
+        "switch": 30,
+        "total": 127
+      },
+      "lagged": {
+        "first": 8,
+        "stay": 90,
+        "switch": 0,
+        "total": 98
+      }
+    },
+    "accuracy": {
+      "oracle": 0.9921875,
+      "lagged": 0.765625
+    }
+  },
+  "errors": [
+    {
+      "episode": 0,
+      "step": 0,
+      "field": "oracle_desk",
+      "expected": "facilities",
+      "actual": "finance"
+    },
+    {
+      "field": "hits",
+      "expected": {
+        "oracle": {
+          "first": 7,
+          "stay": 90,
+          "switch": 30,
+          "total": 127
+        },
+        "lagged": {
+          "first": 8,
+          "stay": 90,
+          "switch": 0,
+          "total": 98
+        }
+      },
+      "actual": {
+        "oracle": {
+          "first": 8,
+          "stay": 90,
+          "switch": 30,
+          "total": 128
+        },
+        "lagged": {
+          "first": 8,
+          "stay": 90,
+          "switch": 0,
+          "total": 98
+        }
+      }
+    },
+    {
+      "field": "accuracy",
+      "expected": {
+        "oracle": 0.9921875,
+        "lagged": 0.765625
+      },
+      "actual": {
+        "oracle": 1.0,
+        "lagged": 0.765625
+      }
+    },
+    {
+      "field": "policy invariants",
+      "actual": {
+        "oracle": {
+          "first": 7,
+          "stay": 90,
+          "switch": 30,
+          "total": 127
+        },
+        "lagged": {
+          "first": 8,
+          "stay": 90,
+          "switch": 0,
+          "total": 98
+        }
+      }
+    }
+  ]
+}

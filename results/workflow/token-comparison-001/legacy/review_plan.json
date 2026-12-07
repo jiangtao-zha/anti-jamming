@@ -1,0 +1,18 @@
+{
+  "task_id": "TOKEN-PILOT",
+  "run_id": "token-pilot-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "stage": "plan",
+  "producer": "planner/cost_planner",
+  "reviewer": "critic/cost_critic_a",
+  "verdict": "PASS",
+  "subjects": {
+    "TASK.md": "84c6857eec943de4405f3f7c991cbfabdff70c81a57b520cd554ab5b653016c2",
+    "PLAN.md": "4b2e43d1043940ff8cf0757d3410d24677414b664c31daa6f4c01c96646a9191"
+  },
+  "checks": [
+    "fixed seed, 128 rows, Markov transition and desk map",
+    "same deterministic fault and independent row/count validation",
+    "same tests and limits"
+  ]
+}

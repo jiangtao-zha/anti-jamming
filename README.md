@@ -14,7 +14,7 @@
 .venv/bin/python -B -m scripts.agent_workflow check --final
 ```
 
-新运行先归档旧账本，再填写 TASK.md 的身份与预算，运行 `agent_workflow init`。只在复跑已登记工单试点时在 TASK.md 增加 ``- Fixed recipe `ticket-pilot-v1` ``，然后运行 `agent_workflow prepare-fixed`。固定输入的任一文件变化即转回研究流程。用 `plan-record --help` 查看证据生成参数。文件状态和验证清单可通过程序查询。[协议](AGENTS.md) · [试点结果](RESULT.md)
+新运行先归档旧账本，再填写 TASK.md 的身份与预算，运行 `agent_workflow init`。只在复跑已登记工单试点时在 TASK.md 增加 ``- Fixed recipe `ticket-pilot-v1` ``，然后运行 `agent_workflow prepare-fixed`。固定输入的任一文件变化即转回研究流程。用 `plan-record --help` 查看证据生成参数。文件状态和验证清单可通过程序查询。[协议](AGENTS.md) · [试点结果](RESULT.md) · [流程开销对比](docs/reports/workflow_token_optimization.md)
 
 ## 项目结构
 

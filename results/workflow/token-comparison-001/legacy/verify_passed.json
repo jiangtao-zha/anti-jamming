@@ -1,0 +1,46 @@
+{
+  "task_id": "TOKEN-PILOT",
+  "run_id": "token-pilot-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "stage": "run",
+  "feedback_id": "F-001",
+  "producer": "executor/cost_exec_a",
+  "reviewer": "critic/cost_critic_a",
+  "plan_sha256": "4b2e43d1043940ff8cf0757d3410d24677414b664c31daa6f4c01c96646a9191",
+  "subjects": {
+    "results/workflow/token-pilot-001/tickets.csv": "ddfc33b48ae783c20911e795b63cefc5f8419f4aa4477c5c824e3b821c489423",
+    "results/workflow/token-pilot-001/summary.json": "0f567ff9e9d9c136b261c7376f155d3f84491a722172e088661a90187f1fc46e"
+  },
+  "checks": [
+    "seed and case coverage",
+    "independent route and lag by row",
+    "stratified hit and summary counts"
+  ],
+  "verdict": "PASS",
+  "observed": {
+    "counts": {
+      "first": 8,
+      "stay": 90,
+      "switch": 30
+    },
+    "hits": {
+      "oracle": {
+        "first": 8,
+        "stay": 90,
+        "switch": 30,
+        "total": 128
+      },
+      "lagged": {
+        "first": 8,
+        "stay": 90,
+        "switch": 0,
+        "total": 98
+      }
+    },
+    "accuracy": {
+      "oracle": 1.0,
+      "lagged": 0.765625
+    }
+  },
+  "errors": []
+}

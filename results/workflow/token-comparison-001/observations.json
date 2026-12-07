@@ -1,0 +1,210 @@
+{
+  "method": {
+    "document_measurement": "Count confirmed first full reads of checked-out role documents by native roles; exclude outer AGENTS, automatic context, code and tool outputs. Deduplicate by path and revision within an arm.",
+    "handoff_measurement": "Action-bearing Orchestrator to role messages including the baseline Planner fixture-parameter clarification. Progress acknowledgements and the tool transport are excluded.",
+    "time_measurement": "Wall time from workflow init to final acceptance, includes agent/infrastructure scheduling and interleaved setup.",
+    "token_measurement": "No task-attributable native-agent token export available. No conversions from bytes were applied."
+  },
+  "arms": {
+    "legacy": {
+      "framework_commit": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+      "observed_external_document_bytes": 0,
+      "regression_tests": 10,
+      "phases": [
+        {
+          "role": "planner",
+          "phase": "plan",
+          "handoffs": 2,
+          "documents": [
+            {
+              "path": "AGENTS.md",
+              "revision": "current",
+              "bytes": 4798
+            },
+            {
+              "path": "TASK.md",
+              "revision": "current",
+              "bytes": 1138
+            },
+            {
+              "path": "PLAN.md",
+              "revision": "archived-plan",
+              "bytes": 3755
+            },
+            {
+              "path": "LESSONS.md",
+              "revision": "current",
+              "bytes": 974
+            },
+            {
+              "path": "ROADMAP.md",
+              "revision": "current",
+              "bytes": 8881
+            },
+            {
+              "path": ".codex/agents/planner.toml",
+              "revision": "current",
+              "bytes": 687
+            }
+          ]
+        },
+        {
+          "role": "critic",
+          "phase": "approve",
+          "handoffs": 1,
+          "documents": [
+            {
+              "path": "AGENTS.md",
+              "revision": "current",
+              "bytes": 4798
+            },
+            {
+              "path": "TASK.md",
+              "revision": "current",
+              "bytes": 1138
+            },
+            {
+              "path": "PLAN.md",
+              "revision": "current",
+              "bytes": 3897
+            },
+            {
+              "path": "LESSONS.md",
+              "revision": "current",
+              "bytes": 974
+            },
+            {
+              "path": ".codex/agents/critic.toml",
+              "revision": "current",
+              "bytes": 763
+            }
+          ]
+        },
+        {
+          "role": "executor",
+          "phase": "produce_and_fault",
+          "handoffs": 1,
+          "documents": [
+            {
+              "path": "AGENTS.md",
+              "revision": "current",
+              "bytes": 4798
+            },
+            {
+              "path": "TASK.md",
+              "revision": "current",
+              "bytes": 1138
+            },
+            {
+              "path": "PLAN.md",
+              "revision": "current",
+              "bytes": 3897
+            },
+            {
+              "path": "LESSONS.md",
+              "revision": "current",
+              "bytes": 974
+            },
+            {
+              "path": ".codex/agents/executor.toml",
+              "revision": "current",
+              "bytes": 688
+            }
+          ]
+        },
+        {
+          "role": "critic",
+          "phase": "detect",
+          "handoffs": 1,
+          "documents": []
+        },
+        {
+          "role": "executor",
+          "phase": "regenerate",
+          "handoffs": 1,
+          "documents": []
+        },
+        {
+          "role": "critic",
+          "phase": "reverify",
+          "handoffs": 1,
+          "documents": []
+        }
+      ]
+    },
+    "lean": {
+      "framework_commit": "903d7be6d54870f1293cdec43f50080fb536ee7b",
+      "observed_external_document_bytes": 4798,
+      "regression_tests": 12,
+      "phases": [
+        {
+          "role": "critic",
+          "phase": "approve",
+          "handoffs": 1,
+          "documents": [
+            {
+              "path": "AGENTS.md",
+              "revision": "current",
+              "bytes": 1780
+            },
+            {
+              "path": "TASK.md",
+              "revision": "current",
+              "bytes": 1172
+            },
+            {
+              "path": "PLAN.md",
+              "revision": "current",
+              "bytes": 1088
+            },
+            {
+              "path": ".codex/agents/critic.toml",
+              "revision": "current",
+              "bytes": 252
+            }
+          ]
+        },
+        {
+          "role": "executor",
+          "phase": "produce_and_fault",
+          "handoffs": 1,
+          "documents": [
+            {
+              "path": "AGENTS.md",
+              "revision": "current",
+              "bytes": 1780
+            },
+            {
+              "path": "PLAN.md",
+              "revision": "current",
+              "bytes": 1088
+            },
+            {
+              "path": ".codex/agents/executor.toml",
+              "revision": "current",
+              "bytes": 282
+            }
+          ]
+        },
+        {
+          "role": "critic",
+          "phase": "detect",
+          "handoffs": 1,
+          "documents": []
+        },
+        {
+          "role": "executor",
+          "phase": "regenerate",
+          "handoffs": 1,
+          "documents": []
+        },
+        {
+          "role": "critic",
+          "phase": "reverify",
+          "handoffs": 1,
+          "documents": []
+        }
+      ]
+    }
+  }
+}

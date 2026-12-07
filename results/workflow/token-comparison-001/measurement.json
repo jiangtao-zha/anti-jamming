@@ -1,0 +1,63 @@
+{
+  "trials": {
+    "legacy": {
+      "role_activations": 6,
+      "role_handoffs": 7,
+      "document_bytes": 43298,
+      "duplicate_document_bytes": 17717,
+      "observed_external_document_bytes": 0,
+      "wall_seconds": 360.4113118648529,
+      "process_seconds": {
+        "run_initial": 0.74,
+        "run_restored": 0.62,
+        "verify_failed": 0.64,
+        "verify_passed": 0.47
+      },
+      "token_usage": null,
+      "regression_tests": 10
+    },
+    "lean": {
+      "role_activations": 5,
+      "role_handoffs": 5,
+      "document_bytes": 7442,
+      "duplicate_document_bytes": 2868,
+      "observed_external_document_bytes": 4798,
+      "wall_seconds": 263.97366976737976,
+      "process_seconds": {
+        "run_initial": 0.74,
+        "run_restored": 0.91,
+        "verify_failed": 0.61,
+        "verify_passed": 0.49
+      },
+      "token_usage": null,
+      "regression_tests": 12
+    }
+  },
+  "accepted_csv_sha256": "ddfc33b48ae783c20911e795b63cefc5f8419f4aa4477c5c824e3b821c489423",
+  "injected_csv_sha256": "02495542f1d954bd94f39f5367fa07dbe6b69354c458373e9dcf773db240ffa3",
+  "scientific_output": {
+    "counts": {
+      "first": 8,
+      "stay": 90,
+      "switch": 30
+    },
+    "hits": {
+      "oracle": {
+        "first": 8,
+        "stay": 90,
+        "switch": 30,
+        "total": 128
+      },
+      "lagged": {
+        "first": 8,
+        "stay": 90,
+        "switch": 0,
+        "total": 98
+      }
+    },
+    "accuracy": {
+      "oracle": 1.0,
+      "lagged": 0.765625
+    }
+  }
+}

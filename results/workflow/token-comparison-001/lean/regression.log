@@ -1,0 +1,20 @@
+test_closure_requires_independence_and_same_repair_digest (tests.test_agent_workflow.WorkflowTests.test_closure_requires_independence_and_same_repair_digest) ... ok
+test_failed_verification_routes_to_the_next_repair (tests.test_agent_workflow.WorkflowTests.test_failed_verification_routes_to_the_next_repair) ... ok
+test_fix_budget_is_shared_across_feedback (tests.test_agent_workflow.WorkflowTests.test_fix_budget_is_shared_across_feedback) ... ok
+test_fixed_recipe_requires_independent_review_and_pinned_inputs (tests.test_agent_workflow.WorkflowTests.test_fixed_recipe_requires_independent_review_and_pinned_inputs) ... ok
+test_pilot_catches_the_injected_policy_output (tests.test_agent_workflow.WorkflowTests.test_pilot_catches_the_injected_policy_output) ... ok
+test_plan_must_be_current (tests.test_agent_workflow.WorkflowTests.test_plan_must_be_current) ... ok
+test_plan_record_rejects_a_new_revision_after_read (tests.test_agent_workflow.WorkflowTests.test_plan_record_rejects_a_new_revision_after_read) ... ok
+test_retry_limit_blocks_next_repair_but_permits_review (tests.test_agent_workflow.WorkflowTests.test_retry_limit_blocks_next_repair_but_permits_review) ... ok
+test_wall_budget_and_unsubstantiated_pass (tests.test_agent_workflow.WorkflowTests.test_wall_budget_and_unsubstantiated_pass) ... ok
+test_one_ticket_delay_fails_exactly_at_switches (tests.test_benchmark_ticket_routing.TicketEvaluationTests.test_one_ticket_delay_fails_exactly_at_switches) ... ok
+test_returns_stop_at_the_end_of_each_ticket_episode (tests.test_benchmark_ticket_routing.TicketEvaluationTests.test_returns_stop_at_the_end_of_each_ticket_episode) ... ok
+test_sampled_episode_probability_uses_each_decision (tests.test_benchmark_ticket_routing.TicketEvaluationTests.test_sampled_episode_probability_uses_each_decision) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.065s
+
+OK
+real 0.55
+user 0.44
+sys 0.09

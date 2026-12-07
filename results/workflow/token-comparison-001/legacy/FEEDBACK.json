@@ -1,0 +1,71 @@
+{
+  "task_id": "TOKEN-PILOT",
+  "run_id": "token-pilot-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "max_fixes": 2,
+  "wall_budget_seconds": 1800,
+  "started_at": 1796651549.091022,
+  "block_reason": null,
+  "plan_review": {
+    "path": "results/workflow/token-pilot-001/review_plan.json",
+    "sha256": "1a5b92a821bb7a34c68998aa504ae9f4209ab571350039dbd56150c78b481bdd"
+  },
+  "feedback": [
+    {
+      "feedback_id": "F-001",
+      "task_id": "TOKEN-PILOT",
+      "run_id": "token-pilot-001",
+      "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+      "error_type": "implementation",
+      "description": "Controlled fault: wrong oracle desk at (0,0)",
+      "root_cause_or_hypothesis": "Shared fixture edited oracle_desk after generation",
+      "reverify": "Independently verify all rows after same seeded regeneration",
+      "owner": "executor",
+      "target": "scripts/workflow_ticket_pilot.py",
+      "evidence": {
+        "path": "results/workflow/token-pilot-001/verify_failed.json",
+        "sha256": "b554900d1a3f1db584b825c4159714d910e1b500a3e2fbe70798b9be4f0f035c"
+      },
+      "status": "CLOSED",
+      "history": [
+        {
+          "state": "OPEN",
+          "actor": "orchestrator/root",
+          "note": "Controlled fault: wrong oracle desk at (0,0)",
+          "evidence": {
+            "path": "results/workflow/token-pilot-001/verify_failed.json",
+            "sha256": "b554900d1a3f1db584b825c4159714d910e1b500a3e2fbe70798b9be4f0f035c"
+          }
+        },
+        {
+          "state": "FIXING",
+          "actor": "executor/cost_exec_a",
+          "note": "Regenerate from the approved original input.",
+          "evidence": null
+        },
+        {
+          "state": "VERIFYING",
+          "actor": "executor/cost_exec_a",
+          "note": "Same seed restored original CSV.",
+          "evidence": {
+            "path": "results/workflow/token-pilot-001/tickets.csv",
+            "sha256": "ddfc33b48ae783c20911e795b63cefc5f8419f4aa4477c5c824e3b821c489423"
+          }
+        },
+        {
+          "state": "CLOSED",
+          "actor": "critic/cost_critic_a",
+          "note": "Every row and restored fingerprint verified.",
+          "evidence": {
+            "path": "results/workflow/token-pilot-001/verify_passed.json",
+            "sha256": "55bd07e177eaa28734fbb40800c2a7c4c0d53b9c45d20ffe24c26cfe71cf4890"
+          }
+        }
+      ]
+    }
+  ],
+  "acceptance": {
+    "path": "results/workflow/token-pilot-001/verify_passed.json",
+    "sha256": "55bd07e177eaa28734fbb40800c2a7c4c0d53b9c45d20ffe24c26cfe71cf4890"
+  }
+}
