@@ -1,0 +1,25 @@
+{
+  "task_id": "WF-001",
+  "run_id": "ticket-loop-001",
+  "input_version": "696813ddcca57604c62258f05ab998e9b37e140f",
+  "stage": "plan",
+  "producer": "planner/planner",
+  "reviewer": "critic/critic",
+  "native_reviewer": "/root/critic",
+  "feedback_id": "F-PLAN-001",
+  "verdict": "FAIL",
+  "subjects": {
+    "TASK.md": "66a9da7ce1c5b2af2082ed6076c3d472151ac3174cfa89da272b7a121573b103",
+    "PLAN.md": "922c575edf793059f0e1814a5d789bc5b88607de39490523673b5cdbe0f51c27"
+  },
+  "checks": [
+    "现有工单生成器和部门映射",
+    "分层计数可证伪",
+    "错例隔离",
+    "复验命令关联和截止预算"
+  ],
+  "findings": [
+    "首次验证命令没有 F-001，产出的记录会丢失反馈关联。",
+    "墙钟预算到期的监督角色及动作需要明确。"
+  ]
+}

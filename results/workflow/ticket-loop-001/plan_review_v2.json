@@ -1,0 +1,24 @@
+{
+  "task_id": "WF-001",
+  "run_id": "ticket-loop-001",
+  "input_version": "696813ddcca57604c62258f05ab998e9b37e140f",
+  "stage": "plan",
+  "producer": "planner/planner",
+  "reviewer": "critic/critic",
+  "native_reviewer": "/root/critic",
+  "feedback_id": "F-PLAN-001",
+  "verdict": "PASS",
+  "subjects": {
+    "TASK.md": "66a9da7ce1c5b2af2082ed6076c3d472151ac3174cfa89da272b7a121573b103",
+    "PLAN.md": "1ad781a6b5966f1c744b0d64707b019d0902bc82b28069de3921c81c54cafbc2"
+  },
+  "checks": [
+    "两次验证均携带 F-001",
+    "运行与活动验证检查墙钟",
+    "复核基线、映射和逐行计数",
+    "错例隔离及交付指纹验收"
+  ],
+  "findings": [
+    "需跨反馈累计两次返工上限。实现已根据该建议加入全局计数。"
+  ]
+}

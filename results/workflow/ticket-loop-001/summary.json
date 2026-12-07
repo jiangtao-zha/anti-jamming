@@ -1,0 +1,37 @@
+{
+  "task_id": "WF-001",
+  "run_id": "ticket-loop-001",
+  "input_version": "696813ddcca57604c62258f05ab998e9b37e140f",
+  "producer": "executor/executor",
+  "plan_sha256": "1ad781a6b5966f1c744b0d64707b019d0902bc82b28069de3921c81c54cafbc2",
+  "run_version": "d18fa47ce976da2cde286c42e11f16e24e9a1801",
+  "generator_sha256": "7d924a66ae5263bdce99a47a8bda285686939b3ae17b93fe0585a814621e3807",
+  "seed": 9101,
+  "episodes": 8,
+  "episode_length": 16,
+  "python": "3.12.13",
+  "numpy": "2.4.5",
+  "counts": {
+    "first": 8,
+    "stay": 90,
+    "switch": 30
+  },
+  "hits": {
+    "oracle": {
+      "first": 8,
+      "stay": 90,
+      "switch": 30,
+      "total": 128
+    },
+    "lagged": {
+      "first": 8,
+      "stay": 90,
+      "switch": 0,
+      "total": 98
+    }
+  },
+  "accuracy": {
+    "oracle": 1.0,
+    "lagged": 0.765625
+  }
+}

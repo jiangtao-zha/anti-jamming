@@ -1,0 +1,46 @@
+{
+  "task_id": "WF-001",
+  "run_id": "ticket-loop-001",
+  "input_version": "696813ddcca57604c62258f05ab998e9b37e140f",
+  "stage": "run",
+  "feedback_id": "F-001",
+  "producer": "executor/executor",
+  "reviewer": "critic/critic",
+  "plan_sha256": "1ad781a6b5966f1c744b0d64707b019d0902bc82b28069de3921c81c54cafbc2",
+  "subjects": {
+    "results/workflow/ticket-loop-001/tickets.csv": "ddfc33b48ae783c20911e795b63cefc5f8419f4aa4477c5c824e3b821c489423",
+    "results/workflow/ticket-loop-001/summary.json": "0576da0314edd8e2e28a3204a1b0af4d9e693bfb3445f61a783f64e293f83075"
+  },
+  "checks": [
+    "seed and case coverage",
+    "independent route and lag by row",
+    "stratified hit and summary counts"
+  ],
+  "verdict": "PASS",
+  "observed": {
+    "counts": {
+      "first": 8,
+      "stay": 90,
+      "switch": 30
+    },
+    "hits": {
+      "oracle": {
+        "first": 8,
+        "stay": 90,
+        "switch": 30,
+        "total": 128
+      },
+      "lagged": {
+        "first": 8,
+        "stay": 90,
+        "switch": 0,
+        "total": 98
+      }
+    },
+    "accuracy": {
+      "oracle": 1.0,
+      "lagged": 0.765625
+    }
+  },
+  "errors": []
+}

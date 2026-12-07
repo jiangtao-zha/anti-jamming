@@ -1,0 +1,26 @@
+{
+  "task_id": "WF-001",
+  "run_id": "ticket-loop-001",
+  "input_version": "696813ddcca57604c62258f05ab998e9b37e140f",
+  "version": "codex-cli 0.174.0-alpha.17",
+  "schema_doc": "https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema",
+  "project_profiles": [
+    "planner",
+    "executor",
+    "critic"
+  ],
+  "required_fields": [
+    "name",
+    "description",
+    "developer_instructions"
+  ],
+  "toml_schema_check": "PASS",
+  "cli_strict_startup_exit_code": 0,
+  "cli_prompt_input_exit_code": 1,
+  "cli_prompt_input_operation_not_permitted": true,
+  "feature_lines": [
+    "multi_agent                              deprecated         true",
+    "multi_agent_v2                           stable             false"
+  ],
+  "live_test": "native session subagents read and apply the repository role files"
+}

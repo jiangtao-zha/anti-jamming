@@ -1,0 +1,48 @@
+{
+  "task_id": "WF-001",
+  "run_id": "ticket-loop-001",
+  "input_version": "696813ddcca57604c62258f05ab998e9b37e140f",
+  "native_roles": {
+    "planner": "/root/planner",
+    "executor": "/root/executor",
+    "critic": "/root/critic"
+  },
+  "plan_reviews": [
+    "plan_review_v1.json",
+    "plan_review_v2.json"
+  ],
+  "steps": [
+    {
+      "native_agent": "/root/executor",
+      "command": ".venv/bin/python -B -m scripts.workflow_ticket_pilot run --producer executor/executor",
+      "exit_code": 0,
+      "evidence": "summary.json"
+    },
+    {
+      "native_agent": "/root/critic",
+      "command": ".venv/bin/python -B -m scripts.workflow_ticket_pilot verify --reviewer critic/critic --feedback-id F-001",
+      "exit_code": 1,
+      "evidence": "verify_failed.json"
+    },
+    {
+      "native_agent": "/root/executor",
+      "command": ".venv/bin/python -B -m scripts.workflow_ticket_pilot run --producer executor/executor",
+      "exit_code": 0,
+      "evidence": "summary.json"
+    },
+    {
+      "native_agent": "/root/critic",
+      "command": ".venv/bin/python -B -m scripts.workflow_ticket_pilot verify --reviewer critic/critic --feedback-id F-001",
+      "exit_code": 0,
+      "evidence": "verify_passed.json"
+    }
+  ],
+  "original_and_restored_csv_sha256": "ddfc33b48ae783c20911e795b63cefc5f8419f4aa4477c5c824e3b821c489423",
+  "limits": {
+    "fixes_used": 2,
+    "max_fixes": 2,
+    "wall_budget_seconds": 1800,
+    "wall_seconds_to_accept": 558.67,
+    "critic_isolated_third_fix": "BLOCKED"
+  }
+}
