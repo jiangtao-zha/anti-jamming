@@ -1,0 +1,12 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+  "field": "q0_log_loss",
+  "manifest_subject": "results/workflow/office-markov-001/smoke/predictions/capped_age--exact--19101.npz",
+  "original_sha256": "d79b6731390d8088ffd015f07820ebbc53ffa86d948ed1dfb067412acfe2fb42",
+  "counterexample": "A forged integer score array and a recomputation that allocates with empty_like(forged) truncate the same values.",
+  "rows": 240,
+  "corrupt_rows_accepted_with_inherited_dtype": 240,
+  "corrupt_rows_rejected_with_float64": 240
+}

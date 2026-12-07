@@ -1,0 +1,22 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+  "stage": "run",
+  "feedback_id": "F-OFFICE-SMOKE-001",
+  "producer": "executor/markov_executor",
+  "reviewer": "critic/markov_critic",
+  "plan_sha256": "35562196857b0b14f74db27b7e459ce47b44e9cf08f72b50a92164862217d895",
+  "verdict": "PASS",
+  "subjects": {
+    "results/workflow/office-markov-001/score_precision_repair.json": "5328546bdeaf2f605e15ddb91fc427971fd622d9dcd6f0209b217df172431da0",
+    "results/workflow/office-markov-001/smoke-review.json": "6bed8e2548500b3fbfa1c349a21922b4fcd300321780272ca6b1015d2e8faec9",
+    "results/workflow/office-markov-001/smoke-counterexample.json": "662893c76b1b13e9111047c2bfcfb5dc492424f2d626eb864e461a5b4afa6998"
+  },
+  "checks": [
+    "Distinct native Critic ran the unit regression and independently corrupted all four loss/Brier arrays using the immutable source rows in scratch.",
+    "Expected log-loss 0.1823215567939546 and Brier 0.03472222222222221 rejected the truncated zero at (0,0) with probabilities untouched.",
+    "Original 240 rows and the intact smoke bundle passed. Stationary-clock test failed at q0 0.70 vs 5/6 without changing top-1."
+  ],
+  "verifier_sha256": "c4362f65546c97ae8cf1c0531aaf941b8786f84791637611e9c919d0550b94c1"
+}

@@ -1,0 +1,724 @@
+{
+  "levels": [
+    {
+      "flow": "symmetric",
+      "policy": "CPPO",
+      "holdout_seed": 19101,
+      "greedy_hit": {
+        "mean": 0.203125,
+        "min": 0.203125,
+        "max": 0.203125,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.125,
+        "min": 0.125,
+        "max": 0.125,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.19718309859154928,
+        "min": 0.19718309859154928,
+        "max": 0.19718309859154928,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.21301775147928995,
+        "min": 0.21301775147928995,
+        "max": 0.21301775147928995,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.2784213526174426,
+        "min": 0.2784213526174426,
+        "max": 0.2784213526174426,
+        "count": 1
+      }
+    },
+    {
+      "flow": "symmetric",
+      "policy": "Standard PPO",
+      "holdout_seed": 19101,
+      "greedy_hit": {
+        "mean": 0.203125,
+        "min": 0.203125,
+        "max": 0.203125,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.125,
+        "min": 0.125,
+        "max": 0.125,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.19718309859154928,
+        "min": 0.19718309859154928,
+        "max": 0.19718309859154928,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.21301775147928995,
+        "min": 0.21301775147928995,
+        "max": 0.21301775147928995,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.21533451502909884,
+        "min": 0.21533451502909884,
+        "max": 0.21533451502909884,
+        "count": 1
+      }
+    },
+    {
+      "flow": "directed",
+      "policy": "CPPO",
+      "holdout_seed": 19101,
+      "greedy_hit": {
+        "mean": 0.359375,
+        "min": 0.359375,
+        "max": 0.359375,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.4,
+        "min": 0.4,
+        "max": 0.4,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.125,
+        "min": 0.125,
+        "max": 0.125,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.4084507042253521,
+        "min": 0.4084507042253521,
+        "max": 0.4084507042253521,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.3609467455621302,
+        "min": 0.3609467455621302,
+        "max": 0.3609467455621302,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.370752217451809,
+        "min": 0.370752217451809,
+        "max": 0.370752217451809,
+        "count": 1
+      }
+    },
+    {
+      "flow": "directed",
+      "policy": "Standard PPO",
+      "holdout_seed": 19101,
+      "greedy_hit": {
+        "mean": 0.0859375,
+        "min": 0.0859375,
+        "max": 0.0859375,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.16901408450704225,
+        "min": 0.16901408450704225,
+        "max": 0.16901408450704225,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.05917159763313609,
+        "min": 0.05917159763313609,
+        "max": 0.05917159763313609,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.2055368563742377,
+        "min": 0.2055368563742377,
+        "max": 0.2055368563742377,
+        "count": 1
+      }
+    },
+    {
+      "flow": "capped_age",
+      "policy": "CPPO",
+      "holdout_seed": 19101,
+      "greedy_hit": {
+        "mean": 0.34765625,
+        "min": 0.34765625,
+        "max": 0.34765625,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.4,
+        "min": 0.4,
+        "max": 0.4,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.4375,
+        "min": 0.4375,
+        "max": 0.4375,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.3382352941176471,
+        "min": 0.3382352941176471,
+        "max": 0.3382352941176471,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.3430232558139535,
+        "min": 0.3430232558139535,
+        "max": 0.3430232558139535,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.281789133005077,
+        "min": 0.281789133005077,
+        "max": 0.281789133005077,
+        "count": 1
+      }
+    },
+    {
+      "flow": "capped_age",
+      "policy": "Standard PPO",
+      "holdout_seed": 19101,
+      "greedy_hit": {
+        "mean": 0.18359375,
+        "min": 0.18359375,
+        "max": 0.18359375,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.3125,
+        "min": 0.3125,
+        "max": 0.3125,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.16176470588235295,
+        "min": 0.16176470588235295,
+        "max": 0.16176470588235295,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.18023255813953487,
+        "min": 0.18023255813953487,
+        "max": 0.18023255813953487,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.20180471864296123,
+        "min": 0.20180471864296123,
+        "max": 0.20180471864296123,
+        "count": 1
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "flow": "symmetric",
+      "policy": "CPPO",
+      "path_seed": 11701,
+      "holdout_seed": 19101,
+      "contrast": "CPPO minus Standard PPO",
+      "greedy_hit": 0.0,
+      "macro_hit": 0.0,
+      "first_hit": 0.0,
+      "switch_hit": 0.0,
+      "stay_hit": 0.0,
+      "greedy_perfect_episode": 0.0,
+      "expected_sample_reward": 0.06308683758834377
+    },
+    {
+      "flow": "directed",
+      "policy": "CPPO",
+      "path_seed": 11701,
+      "holdout_seed": 19101,
+      "contrast": "directed minus symmetric",
+      "greedy_hit": 0.15625,
+      "macro_hit": 0.2,
+      "first_hit": 0.0,
+      "switch_hit": 0.21126760563380284,
+      "stay_hit": 0.14792899408284024,
+      "greedy_perfect_episode": 0.0,
+      "expected_sample_reward": 0.09233086483436637
+    },
+    {
+      "flow": "directed",
+      "policy": "CPPO",
+      "path_seed": 11701,
+      "holdout_seed": 19101,
+      "contrast": "CPPO minus Standard PPO",
+      "greedy_hit": 0.2734375,
+      "macro_hit": 0.2,
+      "first_hit": 0.125,
+      "switch_hit": 0.23943661971830987,
+      "stay_hit": 0.30177514792899407,
+      "greedy_perfect_episode": 0.0,
+      "expected_sample_reward": 0.1652153610775713
+    },
+    {
+      "flow": "directed",
+      "policy": "Standard PPO",
+      "path_seed": 11701,
+      "holdout_seed": 19101,
+      "contrast": "directed minus symmetric",
+      "greedy_hit": -0.1171875,
+      "macro_hit": 0.0,
+      "first_hit": -0.125,
+      "switch_hit": -0.028169014084507032,
+      "stay_hit": -0.15384615384615385,
+      "greedy_perfect_episode": 0.0,
+      "expected_sample_reward": -0.009797658654861152
+    },
+    {
+      "flow": "capped_age",
+      "policy": "CPPO",
+      "path_seed": 11701,
+      "holdout_seed": 19101,
+      "contrast": "capped_age minus symmetric",
+      "greedy_hit": 0.14453125,
+      "macro_hit": 0.2,
+      "first_hit": 0.3125,
+      "switch_hit": 0.1410521955260978,
+      "stay_hit": 0.13000550433466354,
+      "greedy_perfect_episode": 0.0,
+      "expected_sample_reward": 0.0033677803876344115
+    },
+    {
+      "flow": "capped_age",
+      "policy": "CPPO",
+      "path_seed": 11701,
+      "holdout_seed": 19101,
+      "contrast": "CPPO minus Standard PPO",
+      "greedy_hit": 0.1640625,
+      "macro_hit": 0.2,
+      "first_hit": 0.125,
+      "switch_hit": 0.17647058823529413,
+      "stay_hit": 0.16279069767441862,
+      "greedy_perfect_episode": 0.0,
+      "expected_sample_reward": 0.07998441436211579
+    },
+    {
+      "flow": "capped_age",
+      "policy": "Standard PPO",
+      "path_seed": 11701,
+      "holdout_seed": 19101,
+      "contrast": "capped_age minus symmetric",
+      "greedy_hit": -0.01953125,
+      "macro_hit": 0.0,
+      "first_hit": 0.1875,
+      "switch_hit": -0.035418392709196334,
+      "stay_hit": -0.032785193339755075,
+      "greedy_perfect_episode": 0.0,
+      "expected_sample_reward": -0.013529796386137605
+    }
+  ],
+  "contrast_stability": [
+    {
+      "flow": "symmetric",
+      "policy": "CPPO",
+      "holdout_seed": 19101,
+      "contrast": "CPPO minus Standard PPO",
+      "greedy_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.06308683758834377,
+        "min": 0.06308683758834377,
+        "max": 0.06308683758834377,
+        "count": 1
+      }
+    },
+    {
+      "flow": "directed",
+      "policy": "CPPO",
+      "holdout_seed": 19101,
+      "contrast": "directed minus symmetric",
+      "greedy_hit": {
+        "mean": 0.15625,
+        "min": 0.15625,
+        "max": 0.15625,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.21126760563380284,
+        "min": 0.21126760563380284,
+        "max": 0.21126760563380284,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.14792899408284024,
+        "min": 0.14792899408284024,
+        "max": 0.14792899408284024,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.09233086483436637,
+        "min": 0.09233086483436637,
+        "max": 0.09233086483436637,
+        "count": 1
+      }
+    },
+    {
+      "flow": "directed",
+      "policy": "CPPO",
+      "holdout_seed": 19101,
+      "contrast": "CPPO minus Standard PPO",
+      "greedy_hit": {
+        "mean": 0.2734375,
+        "min": 0.2734375,
+        "max": 0.2734375,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.125,
+        "min": 0.125,
+        "max": 0.125,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.23943661971830987,
+        "min": 0.23943661971830987,
+        "max": 0.23943661971830987,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.30177514792899407,
+        "min": 0.30177514792899407,
+        "max": 0.30177514792899407,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.1652153610775713,
+        "min": 0.1652153610775713,
+        "max": 0.1652153610775713,
+        "count": 1
+      }
+    },
+    {
+      "flow": "directed",
+      "policy": "Standard PPO",
+      "holdout_seed": 19101,
+      "contrast": "directed minus symmetric",
+      "greedy_hit": {
+        "mean": -0.1171875,
+        "min": -0.1171875,
+        "max": -0.1171875,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": -0.125,
+        "min": -0.125,
+        "max": -0.125,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": -0.028169014084507032,
+        "min": -0.028169014084507032,
+        "max": -0.028169014084507032,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": -0.15384615384615385,
+        "min": -0.15384615384615385,
+        "max": -0.15384615384615385,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": -0.009797658654861152,
+        "min": -0.009797658654861152,
+        "max": -0.009797658654861152,
+        "count": 1
+      }
+    },
+    {
+      "flow": "capped_age",
+      "policy": "CPPO",
+      "holdout_seed": 19101,
+      "contrast": "capped_age minus symmetric",
+      "greedy_hit": {
+        "mean": 0.14453125,
+        "min": 0.14453125,
+        "max": 0.14453125,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.3125,
+        "min": 0.3125,
+        "max": 0.3125,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.1410521955260978,
+        "min": 0.1410521955260978,
+        "max": 0.1410521955260978,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.13000550433466354,
+        "min": 0.13000550433466354,
+        "max": 0.13000550433466354,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.0033677803876344115,
+        "min": 0.0033677803876344115,
+        "max": 0.0033677803876344115,
+        "count": 1
+      }
+    },
+    {
+      "flow": "capped_age",
+      "policy": "CPPO",
+      "holdout_seed": 19101,
+      "contrast": "CPPO minus Standard PPO",
+      "greedy_hit": {
+        "mean": 0.1640625,
+        "min": 0.1640625,
+        "max": 0.1640625,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.125,
+        "min": 0.125,
+        "max": 0.125,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": 0.17647058823529413,
+        "min": 0.17647058823529413,
+        "max": 0.17647058823529413,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": 0.16279069767441862,
+        "min": 0.16279069767441862,
+        "max": 0.16279069767441862,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": 0.07998441436211579,
+        "min": 0.07998441436211579,
+        "max": 0.07998441436211579,
+        "count": 1
+      }
+    },
+    {
+      "flow": "capped_age",
+      "policy": "Standard PPO",
+      "holdout_seed": 19101,
+      "contrast": "capped_age minus symmetric",
+      "greedy_hit": {
+        "mean": -0.01953125,
+        "min": -0.01953125,
+        "max": -0.01953125,
+        "count": 1
+      },
+      "macro_hit": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "first_hit": {
+        "mean": 0.1875,
+        "min": 0.1875,
+        "max": 0.1875,
+        "count": 1
+      },
+      "switch_hit": {
+        "mean": -0.035418392709196334,
+        "min": -0.035418392709196334,
+        "max": -0.035418392709196334,
+        "count": 1
+      },
+      "stay_hit": {
+        "mean": -0.032785193339755075,
+        "min": -0.032785193339755075,
+        "max": -0.032785193339755075,
+        "count": 1
+      },
+      "greedy_perfect_episode": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "count": 1
+      },
+      "expected_sample_reward": {
+        "mean": -0.013529796386137605,
+        "min": -0.013529796386137605,
+        "max": -0.013529796386137605,
+        "count": 1
+      }
+    }
+  ]
+}

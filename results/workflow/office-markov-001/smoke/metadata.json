@@ -1,0 +1,131 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+  "stage": "smoke",
+  "producer": "executor/markov_executor",
+  "plan_sha256": "35562196857b0b14f74db27b7e459ce47b44e9cf08f72b50a92164862217d895",
+  "argv": "/Users/jiangtao/anti_jamming/.venv/bin/python -B -m scripts.office_markov_dynamics smoke --output-dir results/workflow/office-markov-001/smoke",
+  "flows": [
+    "symmetric",
+    "directed",
+    "capped_age"
+  ],
+  "policies": [
+    "CPPO",
+    "Standard PPO",
+    "Current category",
+    "One-ticket delay"
+  ],
+  "tickets": [
+    "expense",
+    "leave",
+    "building access",
+    "contract",
+    "account"
+  ],
+  "desks": [
+    "facilities",
+    "finance",
+    "IT",
+    "legal",
+    "people"
+  ],
+  "correct_desk_index": [
+    1,
+    4,
+    0,
+    3,
+    2
+  ],
+  "episode_length": 16,
+  "update_interval": 16,
+  "minibatch": 8,
+  "ppo_epochs": 3,
+  "device": "cpu",
+  "torch_threads": 1,
+  "modes": {
+    "CPPO": "signal_and_jammer",
+    "Standard PPO": "jammer_only"
+  },
+  "continuous_action": false,
+  "ppo_parameters": {
+    "lr": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "eps_clip": 0.2,
+    "entropy_coef": 0.01,
+    "value_clip": true,
+    "value_clip_eps": 0.2,
+    "max_grad_norm": 0.5,
+    "conv_out_dim": 256,
+    "fc_hidden_dim": 128
+  },
+  "train_episodes": 16,
+  "train_pairs": [
+    [
+      142,
+      11701
+    ]
+  ],
+  "heldout_episodes": 16,
+  "heldout_seeds": [
+    19101
+  ],
+  "rng": {
+    "train": [
+      "path_seed",
+      16,
+      1
+    ],
+    "action": [
+      "init_seed",
+      "path_seed",
+      16,
+      2
+    ],
+    "holdout": "bare holdout seed",
+    "action_draw_dtype": "float32"
+  },
+  "axes": {
+    "tracks": [
+      "episode",
+      "position"
+    ],
+    "rollout": [
+      "episode",
+      "position",
+      "desk for probability"
+    ],
+    "routes": [
+      "episode",
+      "position",
+      "desk for probability"
+    ],
+    "predictions": [
+      "episode",
+      "source position 1–15",
+      "next category for q0/qH"
+    ],
+    "frequency_counts": [
+      "source position 1–15",
+      "age 1–3",
+      "offset 0–4"
+    ]
+  },
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.4.5",
+    "torch": "2.12.0",
+    "matplotlib": "3.10.9"
+  },
+  "sources": {
+    "scripts/office_markov_dynamics.py": "5be1a7351fdc69022dce3432397fafa2377f36d86688a81696c9fcd71003afad",
+    "scripts/plot_office_markov_dynamics.py": "fb33a4acfdb0ddabcd1eb820c9b36235deb964e7e0892f2d5e91dc3f0fdd7768",
+    "scripts/benchmark_ticket_routing.py": "7d924a66ae5263bdce99a47a8bda285686939b3ae17b93fe0585a814621e3807",
+    "results/decision_training/office_600ep/run_project_models.py": "7cd7b16b79b3d76d6626416cfe7dcf98787cbab4a171aafd38ce3107d2cd1a2a",
+    "rl_framework/config.py": "72683f38d2a377fbffb6706de7e9ae056ce31a9cd2c446f355b41ca9e15851d5",
+    "rl_framework/ppo_agent.py": "8e2315333aa33b6dfdb20a4d7cc156b967500fd71b7a22271d359d1455f48a3d",
+    "rl_framework/utils.py": "7ad2d617155bc76d80db47e204b11f2011a0af2a46b787580a0865318da381b3"
+  }
+}

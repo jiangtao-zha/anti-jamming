@@ -1,0 +1,22 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+  "feedback_id": "F-OFFICE-SMOKE-001",
+  "verifier": {
+    "path": "scripts/verify_office_markov_dynamics.py",
+    "sha256": "c4362f65546c97ae8cf1c0531aaf941b8786f84791637611e9c919d0550b94c1"
+  },
+  "regression": {
+    "path": "tests/test_office_markov_dynamics.py",
+    "sha256": "a34965d198ade876bce041b21559694dc83e74d8a54c8f2b205e11b7bccca02f",
+    "root_rerun_passed": 3
+  },
+  "executor_check": {
+    "path": "results/workflow/office-markov-001/executor-smoke-check.log",
+    "sha256": "f27a203298a086e6145619d229e07795baeb90490465d10d28a2aa5c2d561343"
+  },
+  "repair": "Allocate rescored numeric rows from target shape with Float64 and correctness with Boolean storage.",
+  "other_draft_fix": "Digest the actual registered projection state rather than assuming bare fc.weight and fc.bias keys.",
+  "smoke_manifest_sha256": "99e8bf202d6235a8be2dc57e6255f1436c575e2fd62cddd91c2751a550b719ca"
+}

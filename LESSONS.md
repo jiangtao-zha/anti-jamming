@@ -10,3 +10,7 @@
 ## 固定复跑的角色分工
 
 同一种子工单对照可复用登记的方案。指纹匹配、独立方案审批、故障复验仍是必要条件。上下文字节只能说明阅读开销，真实 Token 需要角色级计量。[配对记录](docs/reports/workflow_token_optimization.md)
+
+## 预测评分复算
+
+F-OFFICE-SMOKE-001 源于校验程序按被审数据的类型分配复算缓冲区。独立复算从目标形状和明确的浮点、布尔类型分配结果。故障样本要同时覆盖概率不正确但最高概率类别相同，以及损失数组被截成整数这两种情况。[核验记录](results/workflow/office-markov-001/score_precision_review.json)

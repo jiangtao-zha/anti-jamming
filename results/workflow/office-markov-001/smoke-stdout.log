@@ -1,0 +1,23 @@
+/Users/jiangtao/anti_jamming/.venv/bin/python -B -m scripts.office_markov_dynamics smoke --output-dir results/workflow/office-markov-001/smoke
+smoke office evidence. 6 planned fits.
+symmetric / CPPO / 11701 completed 96 Adam updates in 0.631 seconds. Rollout reward 0.2383.
+symmetric / Standard PPO / 11701 completed 96 Adam updates in 0.069 seconds. Rollout reward 0.1406.
+directed / CPPO / 11701 completed 96 Adam updates in 0.138 seconds. Rollout reward 0.2539.
+directed / Standard PPO / 11701 completed 96 Adam updates in 0.067 seconds. Rollout reward 0.1680.
+capped_age / CPPO / 11701 completed 96 Adam updates in 0.137 seconds. Rollout reward 0.3125.
+capped_age / Standard PPO / 11701 completed 96 Adam updates in 0.067 seconds. Rollout reward 0.1836.
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/jiangtao/.cache/fontconfig
+	/Users/jiangtao/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/jiangtao/.cache/fontconfig
+	/Users/jiangtao/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+smoke complete in 9.657 seconds, with 1.110 seconds of fitting.
+real 11.21
+user 9.63
+sys 0.63

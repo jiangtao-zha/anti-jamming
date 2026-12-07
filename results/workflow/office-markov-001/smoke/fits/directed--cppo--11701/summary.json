@@ -1,0 +1,20 @@
+{
+  "flow": "directed",
+  "policy": "CPPO",
+  "init_seed": 142,
+  "path_seed": 11701,
+  "steps": 256,
+  "episodes": 16,
+  "ppo_updates": 16,
+  "adam_updates": 96,
+  "run_reward": 0.25390625,
+  "last_1600_reward": 0.25390625,
+  "truncated_rollouts": 0,
+  "seconds": 0.1378832079935819,
+  "projection_adam_steps": [
+    96,
+    96
+  ],
+  "projection_initial_sha256": "3156d7373638c4a0a7e893cd6a12605d779f3bd44dffdf4c2daa441951ab23f9",
+  "projection_final_sha256": "e53a45ca46bdfffdd1e7be087c0ef62a6e47c815f659b81a6cd81db40f3b7146"
+}
