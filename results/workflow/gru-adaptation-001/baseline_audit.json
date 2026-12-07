@@ -1,0 +1,58 @@
+{
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "radar_dynamic": {
+    "status": "BLOCKED",
+    "replay_evidence": [
+      "results/phase1/task040_markov_replay/smoke.708nXy/evaluation/holdout_summary.csv",
+      "results/phase1/task040_markov_replay/smoke.708nXy/evaluation/markov-training-rewards-200.png",
+      "results/phase1/task040_markov_replay/smoke.708nXy/evaluation/training_checkpoints.csv",
+      "results/phase1/task040_markov_replay/smoke.708nXy/validation.txt"
+    ],
+    "expected_entry": "scripts/train_phase1_markov_replay.py",
+    "entry_in_tree": false,
+    "phase1_weight_files_in_tree": [],
+    "historical_audit": "docs/chapter4/baseline_audit.md",
+    "not_runtime_verified": [
+      "observation interface",
+      "transition",
+      "action space",
+      "reward",
+      "evaluation and frozen policy parity"
+    ],
+    "recovery_requires": [
+      "matching dynamic simulator entry and frozen full-observation checkpoint",
+      "reference configuration, held-out split and evaluation manifest"
+    ]
+  },
+  "office_ticket": {
+    "status": "reference_inputs_located",
+    "seeds": [
+      41017,
+      41959,
+      42863
+    ],
+    "ppo_episodes": 1000,
+    "ppo_update_interval": 8,
+    "historical_rows": 10,
+    "reference_sha256": {
+      "results/chapter4/observation_objective/formal/summary.csv": "930c91b49a6864029d87bd6b8d5ac53a3c1d0df9338a79785c85182066c9d4ba",
+      "results/chapter4/observation_objective/formal/verification.json": "b491e9514397232af54d0103860423ea102043161516ef2c061bca8f1fbcee04",
+      "results/chapter4/supplement/formal/config.json": "4a4e74e96af26f86892a9a192ad0c1543d349fe9ffc236a62dbce5703b7ff84d",
+      "results/chapter4/formal/seed-41017/trajectories_and_masks.npz": "d41a832c3f3be524bac35b6193fab4660e2618785cf3b04301044ae20998ef94",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41017/complete_cppo.pt": "30281dccd9a645b5386be30a5ac9f35663ada899075ee2665fdfb803e3ef3f02",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41017/gru.pt": "31487e97113c81054edd30b38e7fc62d62d76e59711fbc4027fb50feb781c75f",
+      "results/chapter4/observation_objective/formal/partial/seed-41017/task_gru.pt": "42e99dbbb0623cf0cc5c0816fdbd7a819d73278c585f7e00ff62bb3bca379e00",
+      "results/chapter4/observation_objective/formal/complete/seed-41017/task_gru.pt": "1a194a36da56257fa4ede9e204ed01cb2a658c28832721c92a2e1362df775a04",
+      "results/chapter4/formal/seed-41959/trajectories_and_masks.npz": "30dc688e28b7acee135ee9ad0c8042c34c1166a41c118fff50ef896ea3023444",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41959/complete_cppo.pt": "c87e5b1c38b1b19355cd6b8ffc5249a0473d8626deebcd0369b84ec2d3e4c506",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41959/gru.pt": "7d3ee518c547a1729274d6fabb41f6e72edec79eb538704734dc6e9bade33df7",
+      "results/chapter4/observation_objective/formal/partial/seed-41959/task_gru.pt": "40cc23e99124a64ca2008aaea12dbc599d1609acf31dfb608cd6d835f6840c03",
+      "results/chapter4/observation_objective/formal/complete/seed-41959/task_gru.pt": "9537e6da4d9ff76e2899c57a8b7ad176ed951e4ce2de74a3965279c7a47d6e41",
+      "results/chapter4/formal/seed-42863/trajectories_and_masks.npz": "25b722c38986a0a06cecbddd6a067894b77e76278ef388062bb1cf2e451326b9",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-42863/complete_cppo.pt": "bdf8032e1d26fdc024e195155a4bc19e839ec83247855d47d339be7af51117fd",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-42863/gru.pt": "471d43466706d0722e76cd177a0c3be9d8e5cf34421591f5a7fbf5f37bc51720",
+      "results/chapter4/observation_objective/formal/partial/seed-42863/task_gru.pt": "91cf18acc75afd12208088825e7aa97f79f94b847bec3f1e2613c499e276c1ba",
+      "results/chapter4/observation_objective/formal/complete/seed-42863/task_gru.pt": "e0c1bb6265cbe6ee6ee0d98f2e9e95be144963bbd386d4cb6affd7234f701b00"
+    }
+  }
+}
