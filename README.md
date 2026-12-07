@@ -4,22 +4,17 @@
 
 ## 多 Agent 工作流
 
-在本分支的检出目录打开 Codex，提交一条任务即可启动。
+> 按 AGENTS.md 选择研究或固定复跑流程。保留独立方案审查、结果验收、异常与复验记录。任务是……
 
-> 按 AGENTS.md 用原生 Planner、Executor 和 Critic 完成接下来的仿真任务。运行独立验收并记录结果。任务是……
-
-主线程负责调度。角色定义位于 `.codex/agents/`。进度分别写入 TASK.md、PLAN.md、FEEDBACK.json、LESSONS.md 和 RESULT.md。工具使用项目已有的 Python 环境，启动入口要求 Python 3.11 以上。
+新科学问题、算法、数据或指标使用 Planner、Executor 和 Critic。已登记的固定工单复跑由 Orchestrator 准备方案，仍由独立 Critic 审阅与验收。
 
 ```sh
-.venv/bin/python -B -m scripts.agent_workflow --help
+.venv/bin/python -B -m scripts.agent_workflow packet plan
+.venv/bin/python -B -m scripts.agent_workflow status
 .venv/bin/python -B -m scripts.agent_workflow check --final
-.venv/bin/python -B -m scripts.workflow_ticket_pilot verify --reviewer critic/replay --feedback-id F-001
-.venv/bin/python -B -m unittest discover -s tests -v
 ```
 
-对新任务，Orchestrator 在 TASK.md 写入新的 Task ID、Run ID、输入提交与预算，然后运行 `agent_workflow init`。Planner 起草后，独立审查者给出包含 TASK.md 与 PLAN.md 指纹的证据，Orchestrator 用 `approve-plan` 登记。Executor 执行计划中的固定命令。Orchestrator 用 `open`、`transition` 路由反馈，复验通过后以 `accept` 登记最终证据。运行证据保存在 `results/workflow/<run-id>/`。[协议](AGENTS.md) · [试点结果](RESULT.md)
-
-本次试点沿用原有独立工单仿真。各阶段的记录和验证数据可由上述命令复核。
+新运行先归档旧账本，再填写 TASK.md 的身份与预算，运行 `agent_workflow init`。只在复跑已登记工单试点时在 TASK.md 增加 ``- Fixed recipe `ticket-pilot-v1` ``，然后运行 `agent_workflow prepare-fixed`。固定输入的任一文件变化即转回研究流程。用 `plan-record --help` 查看证据生成参数。文件状态和验证清单可通过程序查询。[协议](AGENTS.md) · [试点结果](RESULT.md)
 
 ## 项目结构
 

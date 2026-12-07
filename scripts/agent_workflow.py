@@ -24,6 +24,12 @@ FINAL_HEADINGS = (
 )
 IDENT = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 CONTEXT_KEYS = ("task_id", "run_id", "input_version")
+FIXED_RECIPE = "ticket-pilot-v1"
+FIXED_INPUTS = {
+    "scripts/benchmark_ticket_routing.py": "7d924a66ae5263bdce99a47a8bda285686939b3ae17b93fe0585a814621e3807",
+    "scripts/workflow_ticket_pilot.py": "be6acfc82e2f59e33e0f9ceaa85b7450080885e86190c290accc421af2bff3b6",
+    "tests/test_benchmark_ticket_routing.py": "48225220acde87c1d25b500ef1bdf4029a600fe0b7f3afe2de755a3e3a78b327",
+}
 TRANSITIONS = {("OPEN", "FIXING"): "owner", ("FIXING", "VERIFYING"): "owner",
                ("VERIFYING", "FIXING"): "critic", ("VERIFYING", "CLOSED"): "critic"}
 
@@ -140,6 +146,66 @@ class Workflow:
     def fixes_started(self):
         return sum(event["state"] == "FIXING" for item in self.state["feedback"] for event in item["history"])
 
+    def mode(self):
+        task = (self.root / "TASK.md").read_text(encoding="utf-8")
+        tags = re.findall(r"(?m)^- Fixed recipe[^\n]*$", task)
+        if not tags:
+            return "research"
+        require(tags == [f"- Fixed recipe `{FIXED_RECIPE}`"], "Unknown fixed recipe")
+        return "fixed"
+
+    def fixed_plan(self):
+        require(self.mode() == "fixed", "TASK.md must select the fixed recipe explicitly")
+        require(all(self.artifact(file)["sha256"] == sha for file, sha in FIXED_INPUTS.items()),
+                "Fixed recipe inputs changed. Use the research route.")
+        return f"""# 固定办公工单试验
+
+任务 {self.state['task_id']}，运行 {self.state['run_id']}。采用已验收的 {FIXED_RECIPE}。
+
+用原工单生成器在种子 9101 下生成 8 个 16 步回合。完整观测使用当前类别的部门。延迟策略首步使用当前类别，此后使用同回合前一类别。
+
+Critic 先审阅本方案和 TASK.md，再由 Executor 执行。生成后在独立结果目录仅修改 (0, 0) 的 oracle_desk。若原值为 finance 则改为 people，否则改为 finance。Critic 独立验出非零退出、准确行键和摘要差异，Executor 用原命令重新生成，Critic 按相同规则复验。
+
+- 生成 `.venv/bin/python -B -m scripts.workflow_ticket_pilot run --producer executor/<id>`。
+- 校验 `.venv/bin/python -B -m scripts.workflow_ticket_pilot verify --reviewer critic/<id> --feedback-id F-001`。逐行核对 128 个键、部门、回合边界、切换和持续计数。完整观测全对，延迟策略只在切换时错。保留失败及通过指纹。
+- 执行工单和工作流单元测试。按 TASK.md 的共同预算管理验收和返工。
+"""
+
+    def prepare_fixed(self):
+        self.settled()
+        self.require_budget(record=True)
+        require(not self.state["plan_review"], "Plan already approved")
+        (self.root / "PLAN.md").write_text(self.fixed_plan(), encoding="utf-8")
+
+    def packet(self, stage, issue=None):
+        context = {**self.context(), "mode": self.mode(), "stage": stage,
+                   "evidence_dir": self.run_dir.as_posix()}
+        if stage == "plan":
+            context["read"] = ["TASK.md", "PLAN.md"]
+            context["subjects"] = {name: self.artifact(name)["sha256"] for name in context["read"]}
+        else:
+            context["plan_sha256"] = self.approved()
+            context["read"] = ["PLAN.md"]
+        if issue:
+            feedback = next((item for item in self.state["feedback"] if item["feedback_id"] == issue), None)
+            require(feedback is not None, "Unknown feedback ID")
+            context["feedback"] = {key: feedback[key] for key in
+                                   ("feedback_id", "target", "reverify", "status")}
+        return context
+
+    def plan_record(self, producer, reviewer, verdict, checks, subjects, issue=None):
+        require(subjects == self.packet("plan")["subjects"], "Reviewed task or plan bytes have changed")
+        return {**self.context(), "stage": "plan", "producer": producer, "reviewer": reviewer,
+                "verdict": verdict, "feedback_id": issue, "checks": checks, "subjects": subjects}
+
+    def status(self):
+        return {**self.context(), "mode": self.mode(), "status": self.check(),
+                "plan_approved": bool(self.state["plan_review"]),
+                "fixes": [self.fixes_started(), self.state["max_fixes"]],
+                "wall_seconds_remaining": max(0, round(self.state["started_at"] +
+                                                       self.state["wall_budget_seconds"] - time.time())),
+                "feedback": {item["feedback_id"]: item["status"] for item in self.state["feedback"]}}
+
     def review(self, filename, stage, *, verdict="PASS", current=True):
         artifact = self.artifact(filename, in_run=True)
         record = read_json(self.root / artifact["path"])
@@ -153,7 +219,13 @@ class Workflow:
         subjects = record["subjects"]
         require(isinstance(subjects, dict) and subjects, "A review needs content hashes for its subjects")
         if stage == "plan":
-            require(producer == "planner" and subjects.keys() == {"TASK.md", "PLAN.md"}, "Plan review must cover task and plan")
+            require(subjects.keys() == {"TASK.md", "PLAN.md"}, "Plan review must cover task and plan")
+            if self.mode() == "fixed":
+                require(record["producer"] == "orchestrator/root" and
+                        (self.root / "PLAN.md").read_text(encoding="utf-8") == self.fixed_plan(),
+                        "Orchestrator may submit only the exact registered fixed plan")
+            else:
+                require(producer == "planner", "Research plans require a Planner")
         else:
             require(all(Path(path).is_relative_to(self.run_dir) for path in subjects),
                     "Run review must cite artifacts in this run")
@@ -320,6 +392,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init")
+    commands.add_parser("prepare-fixed")
+    commands.add_parser("status")
+    packet = commands.add_parser("packet")
+    packet.add_argument("stage", choices=("plan", "run"))
+    packet.add_argument("--feedback-id")
+    review = commands.add_parser("plan-record")
+    review.add_argument("--producer", required=True)
+    review.add_argument("--reviewer", required=True)
+    review.add_argument("--verdict", choices=("PASS", "FAIL"), required=True)
+    review.add_argument("--check", action="append", required=True)
+    review.add_argument("--feedback-id")
+    review.add_argument("--task-sha256", required=True)
+    review.add_argument("--plan-sha256", required=True)
     for name in ("approve-plan", "accept"):
         commands.add_parser(name).add_argument("evidence")
     commands.add_parser("open").add_argument("record", help="Feedback JSON path, or - for stdin")
@@ -340,7 +425,18 @@ def main():
             Workflow.initialize(root)
             return
         workflow = Workflow(root)
-        if args.command == "approve-plan":
+        if args.command == "status":
+            print(json.dumps(workflow.status(), ensure_ascii=False, indent=2))
+        elif args.command == "packet":
+            print(json.dumps(workflow.packet(args.stage, args.feedback_id), ensure_ascii=False, indent=2))
+        elif args.command == "plan-record":
+            subjects = {"TASK.md": args.task_sha256, "PLAN.md": args.plan_sha256}
+            result = workflow.plan_record(args.producer, args.reviewer, args.verdict, args.check,
+                                          subjects, args.feedback_id)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        elif args.command == "prepare-fixed":
+            workflow.prepare_fixed()
+        elif args.command == "approve-plan":
             workflow.approve_plan(args.evidence)
         elif args.command == "open":
             workflow.open(json.load(sys.stdin) if args.record == "-" else read_json(Path(args.record)))

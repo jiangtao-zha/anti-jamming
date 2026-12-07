@@ -1,10 +1,11 @@
 from pathlib import Path
+from shutil import copyfile
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
 
-from scripts.agent_workflow import FINAL_HEADINGS, Workflow, WorkflowError, write_json
+from scripts.agent_workflow import FINAL_HEADINGS, FIXED_INPUTS, Workflow, WorkflowError, write_json
 from scripts import workflow_ticket_pilot as pilot
 
 
@@ -57,6 +58,31 @@ class WorkflowTests(unittest.TestCase):
         sections = [f"## {i}. {h}\n\n" + (verdict if i == 10 else "Evidence checked.")
                     for i, h in enumerate(FINAL_HEADINGS, 1)]
         (self.root / "RESULT.md").write_text("\n\n".join(sections) + "\n", encoding="utf-8")
+
+    def test_fixed_recipe_requires_independent_review_and_pinned_inputs(self):
+        task = self.root / "TASK.md"
+        task.write_text(task.read_text() + "- Fixed recipe `ticket-pilot-v1`\n", encoding="utf-8")
+        checkout = Path(__file__).resolve().parents[1]
+        for name in FIXED_INPUTS:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(checkout / name, path)
+        self.wf.prepare_fixed()
+        with self.assertRaisesRegex(WorkflowError, "review"):
+            self.wf.packet("run")
+        record = self.review("fixed.json", stage="plan", producer="orchestrator/root")
+        self.wf.approve_plan(record)
+        self.assertEqual(self.wf.status()["mode"], "fixed")
+        self.assertEqual(self.wf.packet("run")["read"], ["PLAN.md"])
+        (self.root / next(iter(FIXED_INPUTS))).write_text("changed", encoding="utf-8")
+        with self.assertRaisesRegex(WorkflowError, "inputs changed"):
+            self.wf.approved()
+
+    def test_plan_record_rejects_a_new_revision_after_read(self):
+        old_subjects = self.wf.packet("plan")["subjects"]
+        (self.root / "PLAN.md").write_text("changed", encoding="utf-8")
+        with self.assertRaisesRegex(WorkflowError, "bytes have changed"):
+            self.wf.plan_record("planner/P", "critic/C", "PASS", ["verified"], old_subjects)
 
     def test_plan_must_be_current(self):
         with self.assertRaisesRegex(WorkflowError, "review"):
@@ -133,7 +159,6 @@ class WorkflowTests(unittest.TestCase):
 
     def test_pilot_catches_the_injected_policy_output(self):
         self.plan()
-        from shutil import copyfile
         source = self.root / "scripts" / "benchmark_ticket_routing.py"
         source.parent.mkdir()
         copyfile(Path(pilot.tickets.__file__), source)
