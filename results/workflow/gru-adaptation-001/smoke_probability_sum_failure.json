@@ -1,0 +1,18 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "provenance": "Executor verifier failure; Orchestrator independently replayed both accumulation types on archived probabilities.",
+  "raw": "results/workflow/gru-adaptation-001/smoke/seed-41017/raw_steps.npz",
+  "raw_sha256": "0b8e76e6ed6ffa44cd9ca8be65b99b029c2066cfcf491601d2515087a32f7790",
+  "vectors": 860160,
+  "absolute_tolerance": 2e-07,
+  "float32_accumulation": {
+    "max_deviation": 2.384185791015625e-07,
+    "failures": 4
+  },
+  "float64_accumulation": {
+    "max_deviation": 1.7390993889421225e-07,
+    "failures": 0
+  }
+}

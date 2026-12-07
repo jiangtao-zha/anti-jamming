@@ -22,7 +22,16 @@
     "recovery_requires": [
       "matching dynamic simulator entry and frozen full-observation checkpoint",
       "reference configuration, held-out split and evaluation manifest"
-    ]
+    ],
+    "local_archive_metadata": {
+      "local_ref": "task/033-fix11-training-500",
+      "entry_candidate_commit": "cb1f970e7f76fa20771da56ec623b5e9514cfe2d",
+      "entry_path": "scripts/train_phase1_markov_replay.py",
+      "entry_in_local_archive_tree": true,
+      "phase1_weight_files_in_local_archive_tree": [],
+      "phase1_weight_files_on_disk": [],
+      "note": "Candidate found in local history by path metadata. The published input version lacks this entry, and the candidate had no matched weights or runtime verification."
+    }
   },
   "office_ticket": {
     "status": "reference_inputs_located",

@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jiangtao/anti_jamming/results/local_git/chapter4-gru-adaptation/scripts/chapter4/verify_gru_adaptation.py", line 247, in <module>
+    verify(parser.parse_args().run_dir)
+  File "/Users/jiangtao/anti_jamming/results/local_git/chapter4-gru-adaptation/scripts/chapter4/verify_gru_adaptation.py", line 188, in verify
+    check_raw(raw, categories, test_mask)
+  File "/Users/jiangtao/anti_jamming/results/local_git/chapter4-gru-adaptation/scripts/chapter4/verify_gru_adaptation.py", line 47, in check_raw
+    np.testing.assert_allclose(raw["probabilities"].sum(axis=-1), 1, rtol=0, atol=2e-7)
+  File "/Users/jiangtao/anti_jamming/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Users/jiangtao/anti_jamming/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=2e-07
+
+Mismatched elements: 4 / 860160 (0.000465%)
+Mismatch at indices:
+ [0, 3, 5, 127, 15]: 1.000000238418579 (ACTUAL), 1 (DESIRED)
+ [0, 4, 5, 78, 14]: 1.000000238418579 (ACTUAL), 1 (DESIRED)
+ [0, 5, 5, 60, 14]: 0.9999997615814209 (ACTUAL), 1 (DESIRED)
+ [0, 14, 5, 109, 9]: 0.9999997615814209 (ACTUAL), 1 (DESIRED)
+Max absolute difference among violations: 2.38418579e-07
+Max relative difference among violations: 2.38418579e-07
+ ACTUAL: array([[[[[1., 1., 1., ..., 1., 1., 1.],
+          [1., 1., 1., ..., 1., 1., 1.],
+          [1., 1., 1., ..., 1., 1., 1.],...
+ DESIRED: array(1)

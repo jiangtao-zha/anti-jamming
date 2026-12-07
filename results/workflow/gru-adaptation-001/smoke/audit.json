@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 41017,
+    "frozen_before_sha256": "76be495461dacb70aeaf01537271279d24a5bf8a368aac28235fded60e4d438e",
+    "frozen_after_sha256": "76be495461dacb70aeaf01537271279d24a5bf8a368aac28235fded60e4d438e",
+    "frozen_eval_no_grad": true,
+    "control_epochs": {
+      "gru": 37,
+      "task_gru": {
+        "partial": 18,
+        "complete": 18
+      }
+    },
+    "archived_controls": {
+      "rows": 210,
+      "tolerance": 1e-09,
+      "maximum_absolute_difference": 0.0
+    },
+    "prototype_audit": {
+      "unique_prototypes": 5,
+      "minimum_l2_distance": 34.913917541503906,
+      "prototype_labels": [
+        "expense",
+        "leave",
+        "building access",
+        "contract",
+        "account"
+      ],
+      "diagnostic_history": "recent visible category labels"
+    },
+    "candidate_parameters": 36480,
+    "candidate_epoch": 1,
+    "candidate_sha256": "56d27766b3eda3dad48d4070aa7c253929443678a73bb3512f2c610720455885",
+    "time_rows": 107520,
+    "actions": 645120,
+    "missing_per_arm": 14080
+  }
+]

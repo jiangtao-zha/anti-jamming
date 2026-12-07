@@ -1,0 +1,15 @@
+seed=41017 preparing archived office-ticket training and validation data
+seed=41017 method=residual_gru epoch=1 examples=8800/7040 train_mse=3.14565134 validation_mse=2.86998767 best_epoch=1
+seed=41017 observation=partial method=full accuracy=1.000000 missing_accuracy=1.000000
+seed=41017 observation=partial method=zero accuracy=0.886836 missing_accuracy=0.594570
+seed=41017 observation=partial method=locf accuracy=0.877344 missing_accuracy=0.557513
+seed=41017 observation=partial method=gru accuracy=0.885684 missing_accuracy=0.588626
+seed=41017 observation=partial method=task_gru accuracy=0.886465 missing_accuracy=0.591510
+seed=41017 observation=partial method=residual_gru accuracy=0.886367 missing_accuracy=0.591322
+seed=41017 observation=complete method=full accuracy=1.000000 missing_accuracy=1.000000
+seed=41017 observation=complete method=zero accuracy=0.777246 missing_accuracy=0.192552
+seed=41017 observation=complete method=locf accuracy=0.865332 missing_accuracy=0.515033
+seed=41017 observation=complete method=gru accuracy=0.863184 missing_accuracy=0.509557
+seed=41017 observation=complete method=task_gru accuracy=0.864141 missing_accuracy=0.512721
+seed=41017 observation=complete method=residual_gru accuracy=0.864609 missing_accuracy=0.514395
+smoke office-ticket evaluation complete in 2.805 s

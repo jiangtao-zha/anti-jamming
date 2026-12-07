@@ -103,14 +103,15 @@ def missing_examples(complete, masks, window):
     return torch.cat(inputs), torch.cat(availability), torch.cat(targets)
 
 
-def fit_gru(variant, training, validation, profile, pair, out, *, stop=None, task_losses=None):
+def fit_gru(variant, training, validation, profile, pair, out, *, stop=None, task_losses=None,
+            model_class=TicketGRU, on_epoch=None):
     x, available, targets = training
     xv, av, tv = validation
     seed = SEEDS[pair]
     # Share initialization and the sample order across paired configurations.
     torch.manual_seed(seed)
     shuffle = torch.Generator().manual_seed(seed + 1)
-    model = TicketGRU(targets.shape[-1], variant, HIDDEN)
+    model = model_class(targets.shape[-1], variant, HIDDEN)
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
     logs, best_state = [], None
     best_loss, best_epoch = float("inf"), 0
@@ -158,6 +159,8 @@ def fit_gru(variant, training, validation, profile, pair, out, *, stop=None, tas
             logs[-1].update({"train_task_loss": training_task_sum / len(targets),
                              "validation_task_loss": validation_task_sum / len(tv),
                              "train_loss": train_loss, "validation_loss": val})
+        if on_epoch is not None:
+            on_epoch({**logs[-1], "selected_epoch": best_epoch})
         if stop is not None:
             if val < anchor * (1 - stop.relative_improvement):
                 anchor, anchor_epoch = val, epoch

@@ -1,0 +1,50 @@
+{
+  "float32": {
+    "maximum_absolute_error": 2.384185791015625e-07,
+    "failures": 4,
+    "worst_index": [
+      0,
+      3,
+      5,
+      127,
+      15
+    ],
+    "probabilities": [
+      0.9829794764518738,
+      0.006169967353343964,
+      8.747152605792508e-05,
+      0.009216425009071827,
+      0.0015468198107555509
+    ]
+  },
+  "float64": {
+    "maximum_absolute_error": 1.7390993889421225e-07,
+    "failures": 0,
+    "worst_index": [
+      0,
+      13,
+      5,
+      147,
+      7
+    ],
+    "probabilities": [
+      0.9831116795539856,
+      0.006120119243860245,
+      8.515735680703074e-05,
+      0.009176489897072315,
+      0.0015063800383359194
+    ]
+  },
+  "threshold": 2e-07,
+  "vectors": 860160,
+  "stored_dtype": "float32",
+  "python": "3.12.13",
+  "numpy": "2.4.5",
+  "torch": "2.12.0",
+  "inputs_sha256": {
+    "seed-41017/raw_steps.npz": "0b8e76e6ed6ffa44cd9ca8be65b99b029c2066cfcf491601d2515087a32f7790",
+    "seed-41017/residual_gru.pt": "56d27766b3eda3dad48d4070aa7c253929443678a73bb3512f2c610720455885",
+    "manifest.json": "6973a40a41c663a57f23f92146757702c4a2b4bd487654cf7f3b4522b2b17eee"
+  },
+  "command": "np.abs(probs.sum(axis=-1, dtype=dtype) - 1) for dtype in (np.float32, np.float64)"
+}

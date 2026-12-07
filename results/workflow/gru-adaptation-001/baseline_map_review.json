@@ -1,0 +1,50 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "reviewer": "critic/critic",
+  "scope": "archived office test, current category hidden, missing steps only",
+  "sources": [
+    "results/chapter4/formal/seed-*/trajectories_and_masks.npz",
+    "results/chapter4/observation_objective/formal/complete/seed-*/test_steps.csv.gz"
+  ],
+  "rule": "Use latest observed category in the episode, uniform posterior without prior and class-index 0 as the tie.",
+  "p_correct_model_given_last_observed_age": "0.2 + 0.8*(5/8)**d",
+  "paired_missing_rows": 42240,
+  "action_mismatches_vs_locf": 0,
+  "prior_rows": 37762,
+  "no_prior_rows": 4478,
+  "prior_outside_w4_rows": 3901,
+  "aggregation": "Twenty nonzero scenarios equally weighted within a seed; sample SD across three seed means.",
+  "unit": "percent and percentage points",
+  "seeds": {
+    "41017": {
+      "empirical_episode_map_pct": 51.5033,
+      "theory_episode_map_pct": 52.4387,
+      "theory_w4_map_pct": 52.0576
+    },
+    "41959": {
+      "empirical_episode_map_pct": 51.9837,
+      "theory_episode_map_pct": 52.5436,
+      "theory_w4_map_pct": 52.138
+    },
+    "42863": {
+      "empirical_episode_map_pct": 51.1107,
+      "theory_episode_map_pct": 52.3322,
+      "theory_w4_map_pct": 51.9358
+    }
+  },
+  "mean_pct": {
+    "empirical_episode_map": 51.5326,
+    "theory_episode_map": 52.4382,
+    "theory_w4_map": 52.0438,
+    "empirical_w4_map": 51.1573
+  },
+  "sample_sd_pp": {
+    "empirical_episode_map": 0.4373,
+    "theory_episode_map": 0.1057,
+    "theory_w4_map": 0.1018,
+    "empirical_w4_map": 0.4607
+  },
+  "bounds": "Archive path de-duplication and finite samples can shift empirical performance from the generating-chain expectation."
+}
