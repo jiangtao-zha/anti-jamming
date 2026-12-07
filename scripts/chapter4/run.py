@@ -103,7 +103,7 @@ def missing_examples(complete, masks, window):
     return torch.cat(inputs), torch.cat(availability), torch.cat(targets)
 
 
-def fit_gru(variant, training, validation, profile, pair, out, *, stop=None):
+def fit_gru(variant, training, validation, profile, pair, out, *, stop=None, task_losses=None):
     x, available, targets = training
     xv, av, tv = validation
     seed = SEEDS[pair]
@@ -119,28 +119,45 @@ def fit_gru(variant, training, validation, profile, pair, out, *, stop=None):
     for epoch in range(1, profile.epochs + 1):
         model.train()
         aggregate = 0.0
+        training_task_sum = 0.0
         for batch in torch.randperm(len(targets), generator=shuffle).split(profile.batch_size):
-            error = (model(x[batch], available[batch]) - targets[batch]).square().mean()
+            predicted = model(x[batch], available[batch])
+            reconstruction = (predicted - targets[batch]).square().mean()
+            loss = reconstruction
+            if task_losses is not None:
+                decision = task_losses[0](predicted, batch)
+                training_task_sum += decision.item() * len(batch)
+                loss = reconstruction + decision
             optimizer.zero_grad(set_to_none=True)
-            error.backward()
+            loss.backward()
             optimizer.step()
-            aggregate += error.item() * len(batch)
+            aggregate += reconstruction.item() * len(batch)
         model.eval()
         with torch.no_grad():
             validation_error = 0.0
+            validation_task_sum = 0.0
             for i in range(0, len(tv), profile.batch_size):
                 batch = slice(i, i + profile.batch_size)
-                error = (model(xv[batch], av[batch]) - tv[batch]).square().mean()
-                validation_error += error.item() * len(xv[batch])
-        val = validation_error / len(tv)
-        if not np.isfinite(val) or not np.isfinite(aggregate):
+                predicted = model(xv[batch], av[batch])
+                reconstruction = (predicted - tv[batch]).square().mean()
+                validation_error += reconstruction.item() * len(xv[batch])
+                if task_losses is not None:
+                    validation_task_sum += task_losses[1](predicted, batch).item() * len(xv[batch])
+        validation_mse = validation_error / len(tv)
+        val = validation_mse + validation_task_sum / len(tv)
+        train_loss = (aggregate + training_task_sum) / len(targets)
+        if not np.isfinite(val) or not np.isfinite(train_loss):
             raise RuntimeError(f"Nonfinite GRU loss for {variant.key}, seed {seed}, epoch {epoch}")
         if val < best_loss:
             best_loss, best_epoch = val, epoch
             best_state = copy.deepcopy(model.state_dict())
         logs.append({"seed": seed, "method": variant.key, "window": variant.window, "epoch": epoch,
                      "train_examples": len(targets), "validation_examples": len(tv),
-                     "train_mse": aggregate / len(targets), "validation_mse": val})
+                     "train_mse": aggregate / len(targets), "validation_mse": validation_mse})
+        if task_losses is not None:
+            logs[-1].update({"train_task_loss": training_task_sum / len(targets),
+                             "validation_task_loss": validation_task_sum / len(tv),
+                             "train_loss": train_loss, "validation_loss": val})
         if stop is not None:
             if val < anchor * (1 - stop.relative_improvement):
                 anchor, anchor_epoch = val, epoch
@@ -180,7 +197,8 @@ def collect_metrics(seed, scenario, method, truth, choices, probs, errors, mask,
             "missing_stay_reward": masked_mean(reward, mask & stay), "missing_mse": masked_mean(errors, mask)}
 
 
-def evaluate(agent, prototypes, categories, masks, models, seed, destination, *, variants=VARIANTS):
+def evaluate(agent, prototypes, categories, masks, models, seed, destination, *, variants=VARIANTS,
+             hide_category=False):
     complete = prototypes[categories]
     correct = CORRECT_DESK[categories]
     reference = baseline.probabilities(agent, complete, categories)
@@ -199,6 +217,7 @@ def evaluate(agent, prototypes, categories, masks, models, seed, destination, *,
         for scenario, missing in zip(SCENARIOS, masks, strict=True):
             if not np.isclose(missing.mean(), scenario.rate, atol=1e-12):
                 raise RuntimeError("A test mask has the wrong realized rate")
+            visible_categories = np.where(missing, -1, categories) if hide_category else categories
             visible = observe(complete, missing)
             filled = {"full": complete, "zero": visible.values, "locf": last_observed(visible)}
             for variant in variants:
@@ -207,7 +226,7 @@ def evaluate(agent, prototypes, categories, masks, models, seed, destination, *,
             for method in methods:
                 values = filled[method]
                 np.testing.assert_array_equal(values[~missing], complete[~missing])
-                probs = baseline.probabilities(agent, values, categories)
+                probs = reference if method == "full" else baseline.probabilities(agent, values, visible_categories)
                 np.testing.assert_array_equal(probs[~missing], reference[~missing])
                 decisions = probs.argmax(axis=-1)
                 p_correct = np.take_along_axis(probs, correct[..., None], axis=-1)[..., 0]

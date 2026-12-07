@@ -49,9 +49,17 @@ def complete_prototypes(agent):
     return agent.feature_extractor(torch.from_numpy(signals)).numpy()
 
 
+def category_codes(categories):
+    """A redacted office-ticket category (-1) supplies an all-zero input."""
+    indices = torch.as_tensor(categories.reshape(-1), dtype=torch.long)
+    known = indices != -1
+    codes = torch.nn.functional.one_hot(indices.masked_fill(~known, 0), num_classes=archive.N_TICKETS)
+    return codes.to(torch.float32) * known[:, None]
+
+
 @torch.no_grad()
 def probabilities(agent, features, categories):
-    onehot = torch.eye(archive.N_TICKETS, dtype=torch.float32)[categories.reshape(-1)]
+    onehot = category_codes(categories)
     body = torch.from_numpy(features.reshape(len(onehot), -1))
     distribution, _, _ = agent.actor(torch.cat((body, onehot), dim=1))
     return distribution.probs.numpy().reshape(categories.shape + (len(archive.DESKS),))
