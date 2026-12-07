@@ -69,6 +69,61 @@
       "results/decision_training/office_600ep/pair-0/config.json": "9a6b43d0abdd7dd85a6bf745f861a8331ccca251d98f8c8320d5e1d8c14f6323",
       "results/decision_training/office_600ep/pair-1/config.json": "fc796983204850b7b2e47c37ddb82d17a3d42d54580400e68285b66b462aceef",
       "results/decision_training/office_600ep/pair-2/config.json": "21d512cdfa626768c0fd750839428148ca97d732467f96c073b37829c6543403"
+    },
+    "matched_cadence_historical_rows": [
+      {
+        "model": "CPPO",
+        "update_interval": "16",
+        "runs": "3",
+        "episodes": "600",
+        "interactions": "9600",
+        "ppo_updates": "600",
+        "adam_updates": "3600",
+        "actual_reward_mean": "0.44208333333333333",
+        "last_1600_actual_reward_mean": "0.45958333333333334",
+        "final_switch_hit_mean": "0.5229818462726922",
+        "final_switch_hit_min": "0.39165701042873696",
+        "final_switch_hit_max": "0.5886442641946698",
+        "final_expected_sample_reward_mean": "0.5018390220459675"
+      },
+      {
+        "model": "Standard PPO",
+        "update_interval": "16",
+        "runs": "3",
+        "episodes": "600",
+        "interactions": "9600",
+        "ppo_updates": "600",
+        "adam_updates": "3600",
+        "actual_reward_mean": "0.4177430555555556",
+        "last_1600_actual_reward_mean": "0.5570833333333334",
+        "final_switch_hit_mean": "0.5998455001931248",
+        "final_switch_hit_min": "0.5851680185399768",
+        "final_switch_hit_max": "0.608342989571263",
+        "final_expected_sample_reward_mean": "0.6308535194362372"
+      }
+    ],
+    "matched_cadence": {
+      "episodes": 600,
+      "interval_steps": 16,
+      "pair_init_seeds": [
+        42,
+        43,
+        44
+      ],
+      "evaluation_seeds_also_in_archive": [
+        9101,
+        9102,
+        9103
+      ],
+      "reason": "whole-episode updates, predeclared in approved plan"
     }
+  },
+  "analytic_cross_check": {
+    "symmetric_entropy_nats": 1.0267526103908606,
+    "directed_entropy_nats": 0.8929986986514913,
+    "capped_age_clock_loss_nats": 0.9980114588033467,
+    "capped_age_history_loss_nats": 0.9722773009076355,
+    "capped_age_history_gain_nats": 0.025734157895711207,
+    "capped_age_first15_mean_switch_probability": 0.2889333280454553
   }
 }
