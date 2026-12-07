@@ -1,0 +1,158 @@
+[
+  {
+    "pair": 0,
+    "archive_interval": 16,
+    "sources": {
+      "results/decision_training/office_600ep/pair-0/config.json": "9a6b43d0abdd7dd85a6bf745f861a8331ccca251d98f8c8320d5e1d8c14f6323",
+      "results/decision_training/office_600ep/pair-0/final.csv": "067ee9ed3c1b3877bc70bc0c232dac51b893302407f859c040d98a7a8e4ca841",
+      "results/decision_training/office_600ep/pair-0/checkpoints.csv": "6239db448120f246b726b5a6b4da89ccb991dc211e6c95c1fa493cce815ce861",
+      "results/decision_training/office_600ep/pair-0/actual-rewards.npz": "5f91291837ed3ccc9829d5f08c7a9bbf3cc074649dee10fa397968ee2ff20de8"
+    },
+    "archived_rows": [
+      {
+        "model": "CPPO",
+        "update_interval": "16",
+        "initialization_seed": "42",
+        "path_seed": "1701",
+        "steps": "9600",
+        "ppo_updates": "600",
+        "adam_updates": "3600",
+        "greedy_hit": "0.5804036458333334",
+        "macro_hit": "0.6",
+        "switch_hit": "0.5886442641946698",
+        "stay_hit": "0.572136836886465",
+        "greedy_perfect_episode": "0.041666666666666664",
+        "expected_sample_reward": "0.5482939402703929",
+        "rollout_mean_reward": "0.4146875",
+        "last_1600_mean_reward": "0.43625",
+        "truncated_rollouts": "0",
+        "seconds": "6.263692709151655",
+        "episodes": "600"
+      },
+      {
+        "model": "Standard PPO",
+        "update_interval": "16",
+        "initialization_seed": "42",
+        "path_seed": "1701",
+        "steps": "9600",
+        "ppo_updates": "600",
+        "adam_updates": "3600",
+        "greedy_hit": "0.5836588541666666",
+        "macro_hit": "0.6",
+        "switch_hit": "0.5851680185399768",
+        "stay_hit": "0.5820525532969757",
+        "greedy_perfect_episode": "0.041666666666666664",
+        "expected_sample_reward": "0.615511144278571",
+        "rollout_mean_reward": "0.39239583333333333",
+        "last_1600_mean_reward": "0.555",
+        "truncated_rollouts": "0",
+        "seconds": "2.8873262498527765",
+        "episodes": "600"
+      }
+    ]
+  },
+  {
+    "pair": 1,
+    "archive_interval": 16,
+    "sources": {
+      "results/decision_training/office_600ep/pair-1/config.json": "fc796983204850b7b2e47c37ddb82d17a3d42d54580400e68285b66b462aceef",
+      "results/decision_training/office_600ep/pair-1/final.csv": "224c94db2d5cc310ebdc2a08408328a730c4ea09b8f35df3a6f585d58a37f495",
+      "results/decision_training/office_600ep/pair-1/checkpoints.csv": "72934ba1051f628bb2f21ab41a9f636a15c53948377dbbf04d09a97ea7d3effd",
+      "results/decision_training/office_600ep/pair-1/actual-rewards.npz": "3577be507a6ceaca7752f37ed6c36fce7630bfa551617d6b3548c51a09de096a"
+    },
+    "archived_rows": [
+      {
+        "model": "CPPO",
+        "update_interval": "16",
+        "initialization_seed": "43",
+        "path_seed": "1702",
+        "steps": "9600",
+        "ppo_updates": "600",
+        "adam_updates": "3600",
+        "greedy_hit": "0.3916015625",
+        "macro_hit": "0.4",
+        "switch_hit": "0.39165701042873696",
+        "stay_hit": "0.3886960832920178",
+        "greedy_perfect_episode": "0.010416666666666666",
+        "expected_sample_reward": "0.3827824127214778",
+        "rollout_mean_reward": "0.3753125",
+        "last_1600_mean_reward": "0.325625",
+        "truncated_rollouts": "0",
+        "seconds": "6.392560417065397",
+        "episodes": "600"
+      },
+      {
+        "model": "Standard PPO",
+        "update_interval": "16",
+        "initialization_seed": "43",
+        "path_seed": "1702",
+        "steps": "9600",
+        "ppo_updates": "600",
+        "adam_updates": "3600",
+        "greedy_hit": "0.61328125",
+        "macro_hit": "0.6",
+        "switch_hit": "0.6060254924681344",
+        "stay_hit": "0.6202280614774417",
+        "greedy_perfect_episode": "0.057291666666666664",
+        "expected_sample_reward": "0.6545181511076711",
+        "rollout_mean_reward": "0.4373958333333333",
+        "last_1600_mean_reward": "0.5875",
+        "truncated_rollouts": "0",
+        "seconds": "2.892626707907766",
+        "episodes": "600"
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "archive_interval": 16,
+    "sources": {
+      "results/decision_training/office_600ep/pair-2/config.json": "21d512cdfa626768c0fd750839428148ca97d732467f96c073b37829c6543403",
+      "results/decision_training/office_600ep/pair-2/final.csv": "20cca7bcddd426e6a4e74a90f19265d55dd67194695a30f4435bc7b5ac86c43e",
+      "results/decision_training/office_600ep/pair-2/checkpoints.csv": "3681ba021e4591ba13a4759fe2e2ce401e67835ab5fa3aa75c138f131999f395",
+      "results/decision_training/office_600ep/pair-2/actual-rewards.npz": "46bf5efc13254a5267fc60e97786cad5647783e5ddfc5b7b3301a63bb47b8745"
+    },
+    "archived_rows": [
+      {
+        "model": "CPPO",
+        "update_interval": "16",
+        "initialization_seed": "44",
+        "path_seed": "1703",
+        "steps": "9600",
+        "ppo_updates": "600",
+        "adam_updates": "3600",
+        "greedy_hit": "0.5804036458333334",
+        "macro_hit": "0.6",
+        "switch_hit": "0.5886442641946698",
+        "stay_hit": "0.572136836886465",
+        "greedy_perfect_episode": "0.041666666666666664",
+        "expected_sample_reward": "0.5744407131460321",
+        "rollout_mean_reward": "0.53625",
+        "last_1600_mean_reward": "0.616875",
+        "truncated_rollouts": "0",
+        "seconds": "6.351423957850784",
+        "episodes": "600"
+      },
+      {
+        "model": "Standard PPO",
+        "update_interval": "16",
+        "initialization_seed": "44",
+        "path_seed": "1703",
+        "steps": "9600",
+        "ppo_updates": "600",
+        "adam_updates": "3600",
+        "greedy_hit": "0.6083984375",
+        "macro_hit": "0.6",
+        "switch_hit": "0.608342989571263",
+        "stay_hit": "0.6113039167079821",
+        "greedy_perfect_episode": "0.052083333333333336",
+        "expected_sample_reward": "0.6225312629224694",
+        "rollout_mean_reward": "0.4234375",
+        "last_1600_mean_reward": "0.52875",
+        "truncated_rollouts": "0",
+        "seconds": "2.8783885000739247",
+        "episodes": "600"
+      }
+    ]
+  }
+]

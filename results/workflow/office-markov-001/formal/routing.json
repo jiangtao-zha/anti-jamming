@@ -1,0 +1,6932 @@
+[
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 185,
+    "category_counts_and_hits": [
+      [
+        185,
+        185
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        0
+      ],
+      [
+        208,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        11
+      ],
+      "stay": [
+        652,
+        115
+      ],
+      "switch": [
+        308,
+        59
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1806640625,
+    "macro_hit": 0.2,
+    "first_hit": 0.171875,
+    "switch_hit": 0.19155844155844157,
+    "stay_hit": 0.17638036809815952,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19873817420739215
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 183,
+    "category_counts_and_hits": [
+      [
+        183,
+        183
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        0
+      ],
+      [
+        248,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        669,
+        113
+      ],
+      "switch": [
+        291,
+        55
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1787109375,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.18900343642611683,
+    "stay_hit": 0.16890881913303438,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1989511448336998
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 191,
+    "category_counts_and_hits": [
+      [
+        191,
+        191
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        0
+      ],
+      [
+        194,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        16
+      ],
+      "stay": [
+        696,
+        125
+      ],
+      "switch": [
+        264,
+        50
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1865234375,
+    "macro_hit": 0.2,
+    "first_hit": 0.25,
+    "switch_hit": 0.1893939393939394,
+    "stay_hit": 0.17959770114942528,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1988151047989959
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 581,
+    "category_counts_and_hits": [
+      [
+        185,
+        185
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        188
+      ],
+      [
+        208,
+        208
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        35
+      ],
+      "stay": [
+        652,
+        362
+      ],
+      "switch": [
+        308,
+        184
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.5673828125,
+    "macro_hit": 0.6,
+    "first_hit": 0.546875,
+    "switch_hit": 0.5974025974025974,
+    "stay_hit": 0.5552147239263804,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.5356932568668071
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 634,
+    "category_counts_and_hits": [
+      [
+        183,
+        183
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        203
+      ],
+      [
+        248,
+        248
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        44
+      ],
+      "stay": [
+        669,
+        411
+      ],
+      "switch": [
+        291,
+        179
+      ]
+    },
+    "perfect_episodes": 2,
+    "episodes": 64,
+    "greedy_hit": 0.619140625,
+    "macro_hit": 0.6,
+    "first_hit": 0.6875,
+    "switch_hit": 0.6151202749140894,
+    "stay_hit": 0.6143497757847534,
+    "greedy_perfect_episode": 0.03125,
+    "expected_sample_reward": 0.5865611623621589
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 568,
+    "category_counts_and_hits": [
+      [
+        191,
+        191
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        183
+      ],
+      [
+        194,
+        194
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        42
+      ],
+      "stay": [
+        696,
+        381
+      ],
+      "switch": [
+        264,
+        145
+      ]
+    },
+    "perfect_episodes": 6,
+    "episodes": 64,
+    "greedy_hit": 0.5546875,
+    "macro_hit": 0.6,
+    "first_hit": 0.65625,
+    "switch_hit": 0.5492424242424242,
+    "stay_hit": 0.5474137931034483,
+    "greedy_perfect_episode": 0.09375,
+    "expected_sample_reward": 0.5226274015822128
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 208,
+    "category_counts_and_hits": [
+      [
+        185,
+        0
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        0
+      ],
+      [
+        208,
+        208
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        652,
+        133
+      ],
+      "switch": [
+        308,
+        65
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.203125,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.21103896103896103,
+    "stay_hit": 0.20398773006134968,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1997931578225689
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 248,
+    "category_counts_and_hits": [
+      [
+        183,
+        0
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        0
+      ],
+      [
+        248,
+        248
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        669,
+        168
+      ],
+      "switch": [
+        291,
+        67
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2421875,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.23024054982817868,
+    "stay_hit": 0.25112107623318386,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20097987104963977
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 194,
+    "category_counts_and_hits": [
+      [
+        191,
+        0
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        0
+      ],
+      [
+        194,
+        194
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        696,
+        129
+      ],
+      "switch": [
+        264,
+        50
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.189453125,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.1893939393939394,
+    "stay_hit": 0.1853448275862069,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1994716663757572
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 595,
+    "category_counts_and_hits": [
+      [
+        185,
+        185
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        222
+      ],
+      [
+        188,
+        188
+      ],
+      [
+        208,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        39
+      ],
+      "stay": [
+        652,
+        381
+      ],
+      "switch": [
+        308,
+        175
+      ]
+    },
+    "perfect_episodes": 2,
+    "episodes": 64,
+    "greedy_hit": 0.5810546875,
+    "macro_hit": 0.6,
+    "first_hit": 0.609375,
+    "switch_hit": 0.5681818181818182,
+    "stay_hit": 0.5843558282208589,
+    "greedy_perfect_episode": 0.03125,
+    "expected_sample_reward": 0.6142835436476162
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 600,
+    "category_counts_and_hits": [
+      [
+        183,
+        183
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        214
+      ],
+      [
+        203,
+        203
+      ],
+      [
+        248,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        41
+      ],
+      "stay": [
+        669,
+        387
+      ],
+      "switch": [
+        291,
+        172
+      ]
+    },
+    "perfect_episodes": 3,
+    "episodes": 64,
+    "greedy_hit": 0.5859375,
+    "macro_hit": 0.6,
+    "first_hit": 0.640625,
+    "switch_hit": 0.5910652920962199,
+    "stay_hit": 0.57847533632287,
+    "greedy_perfect_episode": 0.046875,
+    "expected_sample_reward": 0.6146663339459337
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 598,
+    "category_counts_and_hits": [
+      [
+        191,
+        191
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        224
+      ],
+      [
+        183,
+        183
+      ],
+      [
+        194,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        34
+      ],
+      "stay": [
+        696,
+        406
+      ],
+      "switch": [
+        264,
+        158
+      ]
+    },
+    "perfect_episodes": 3,
+    "episodes": 64,
+    "greedy_hit": 0.583984375,
+    "macro_hit": 0.6,
+    "first_hit": 0.53125,
+    "switch_hit": 0.5984848484848485,
+    "stay_hit": 0.5833333333333334,
+    "greedy_perfect_episode": 0.046875,
+    "expected_sample_reward": 0.6175835552421631
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 208,
+    "category_counts_and_hits": [
+      [
+        185,
+        0
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        0
+      ],
+      [
+        208,
+        208
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        652,
+        133
+      ],
+      "switch": [
+        308,
+        65
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.203125,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.21103896103896103,
+    "stay_hit": 0.20398773006134968,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19961014878936112
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 248,
+    "category_counts_and_hits": [
+      [
+        183,
+        0
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        0
+      ],
+      [
+        248,
+        248
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        669,
+        168
+      ],
+      "switch": [
+        291,
+        67
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2421875,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.23024054982817868,
+    "stay_hit": 0.25112107623318386,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20114919921616092
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 194,
+    "category_counts_and_hits": [
+      [
+        191,
+        0
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        0
+      ],
+      [
+        194,
+        194
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        696,
+        129
+      ],
+      "switch": [
+        264,
+        50
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.189453125,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.1893939393939394,
+    "stay_hit": 0.1853448275862069,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1991161289915908
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 409,
+    "category_counts_and_hits": [
+      [
+        185,
+        0
+      ],
+      [
+        221,
+        221
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        188
+      ],
+      [
+        208,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        29
+      ],
+      "stay": [
+        652,
+        252
+      ],
+      "switch": [
+        308,
+        128
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.3994140625,
+    "macro_hit": 0.4,
+    "first_hit": 0.453125,
+    "switch_hit": 0.4155844155844156,
+    "stay_hit": 0.38650306748466257,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.39023298014353713
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 379,
+    "category_counts_and_hits": [
+      [
+        183,
+        0
+      ],
+      [
+        176,
+        176
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        203
+      ],
+      [
+        248,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        26
+      ],
+      "stay": [
+        669,
+        244
+      ],
+      "switch": [
+        291,
+        109
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.3701171875,
+    "macro_hit": 0.4,
+    "first_hit": 0.40625,
+    "switch_hit": 0.3745704467353952,
+    "stay_hit": 0.36472346786248133,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.36233271277933454
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 415,
+    "category_counts_and_hits": [
+      [
+        191,
+        0
+      ],
+      [
+        232,
+        232
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        183
+      ],
+      [
+        194,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        26
+      ],
+      "stay": [
+        696,
+        288
+      ],
+      "switch": [
+        264,
+        101
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.4052734375,
+    "macro_hit": 0.4,
+    "first_hit": 0.40625,
+    "switch_hit": 0.38257575757575757,
+    "stay_hit": 0.41379310344827586,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.3957815452415616
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 208,
+    "category_counts_and_hits": [
+      [
+        185,
+        0
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        0
+      ],
+      [
+        208,
+        208
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        652,
+        133
+      ],
+      "switch": [
+        308,
+        65
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.203125,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.21103896103896103,
+    "stay_hit": 0.20398773006134968,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19950289554253686
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 248,
+    "category_counts_and_hits": [
+      [
+        183,
+        0
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        0
+      ],
+      [
+        248,
+        248
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        669,
+        168
+      ],
+      "switch": [
+        291,
+        67
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2421875,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.23024054982817868,
+    "stay_hit": 0.25112107623318386,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19972937778220512
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 194,
+    "category_counts_and_hits": [
+      [
+        191,
+        0
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        0
+      ],
+      [
+        194,
+        194
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        696,
+        129
+      ],
+      "switch": [
+        264,
+        50
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.189453125,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.1893939393939394,
+    "stay_hit": 0.1853448275862069,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19943644650629722
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 618,
+    "category_counts_and_hits": [
+      [
+        185,
+        0
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        222
+      ],
+      [
+        188,
+        188
+      ],
+      [
+        208,
+        208
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        38
+      ],
+      "stay": [
+        652,
+        399
+      ],
+      "switch": [
+        308,
+        181
+      ]
+    },
+    "perfect_episodes": 4,
+    "episodes": 64,
+    "greedy_hit": 0.603515625,
+    "macro_hit": 0.6,
+    "first_hit": 0.59375,
+    "switch_hit": 0.5876623376623377,
+    "stay_hit": 0.6119631901840491,
+    "greedy_perfect_episode": 0.0625,
+    "expected_sample_reward": 0.6477220928209135
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 665,
+    "category_counts_and_hits": [
+      [
+        183,
+        0
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        214
+      ],
+      [
+        203,
+        203
+      ],
+      [
+        248,
+        248
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        39
+      ],
+      "stay": [
+        669,
+        442
+      ],
+      "switch": [
+        291,
+        184
+      ]
+    },
+    "perfect_episodes": 6,
+    "episodes": 64,
+    "greedy_hit": 0.6494140625,
+    "macro_hit": 0.6,
+    "first_hit": 0.609375,
+    "switch_hit": 0.6323024054982818,
+    "stay_hit": 0.6606875934230194,
+    "greedy_perfect_episode": 0.09375,
+    "expected_sample_reward": 0.6812579711986473
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 601,
+    "category_counts_and_hits": [
+      [
+        191,
+        0
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        224
+      ],
+      [
+        183,
+        183
+      ],
+      [
+        194,
+        194
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        33
+      ],
+      "stay": [
+        696,
+        410
+      ],
+      "switch": [
+        264,
+        158
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.5869140625,
+    "macro_hit": 0.6,
+    "first_hit": 0.515625,
+    "switch_hit": 0.5984848484848485,
+    "stay_hit": 0.5890804597701149,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.6345743893034523
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 185,
+    "category_counts_and_hits": [
+      [
+        185,
+        185
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        0
+      ],
+      [
+        208,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        11
+      ],
+      "stay": [
+        652,
+        115
+      ],
+      "switch": [
+        308,
+        59
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1806640625,
+    "macro_hit": 0.2,
+    "first_hit": 0.171875,
+    "switch_hit": 0.19155844155844157,
+    "stay_hit": 0.17638036809815952,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19872629702149425
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 183,
+    "category_counts_and_hits": [
+      [
+        183,
+        183
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        0
+      ],
+      [
+        248,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        669,
+        113
+      ],
+      "switch": [
+        291,
+        55
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1787109375,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.18900343642611683,
+    "stay_hit": 0.16890881913303438,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19948737225786317
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 191,
+    "category_counts_and_hits": [
+      [
+        191,
+        191
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        0
+      ],
+      [
+        194,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        16
+      ],
+      "stay": [
+        696,
+        125
+      ],
+      "switch": [
+        264,
+        50
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1865234375,
+    "macro_hit": 0.2,
+    "first_hit": 0.25,
+    "switch_hit": 0.1893939393939394,
+    "stay_hit": 0.17959770114942528,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1986261611309601
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 581,
+    "category_counts_and_hits": [
+      [
+        185,
+        185
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        188
+      ],
+      [
+        208,
+        208
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        35
+      ],
+      "stay": [
+        652,
+        362
+      ],
+      "switch": [
+        308,
+        184
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.5673828125,
+    "macro_hit": 0.6,
+    "first_hit": 0.546875,
+    "switch_hit": 0.5974025974025974,
+    "stay_hit": 0.5552147239263804,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.5623274913341447
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 634,
+    "category_counts_and_hits": [
+      [
+        183,
+        183
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        203
+      ],
+      [
+        248,
+        248
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        44
+      ],
+      "stay": [
+        669,
+        411
+      ],
+      "switch": [
+        291,
+        179
+      ]
+    },
+    "perfect_episodes": 2,
+    "episodes": 64,
+    "greedy_hit": 0.619140625,
+    "macro_hit": 0.6,
+    "first_hit": 0.6875,
+    "switch_hit": 0.6151202749140894,
+    "stay_hit": 0.6143497757847534,
+    "greedy_perfect_episode": 0.03125,
+    "expected_sample_reward": 0.6101502745441394
+  },
+  {
+    "flow": "symmetric",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 568,
+    "category_counts_and_hits": [
+      [
+        191,
+        191
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        183
+      ],
+      [
+        194,
+        194
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        42
+      ],
+      "stay": [
+        696,
+        381
+      ],
+      "switch": [
+        264,
+        145
+      ]
+    },
+    "perfect_episodes": 6,
+    "episodes": 64,
+    "greedy_hit": 0.5546875,
+    "macro_hit": 0.6,
+    "first_hit": 0.65625,
+    "switch_hit": 0.5492424242424242,
+    "stay_hit": 0.5474137931034483,
+    "greedy_perfect_episode": 0.09375,
+    "expected_sample_reward": 0.5508443735598121
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        185,
+        0
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        0
+      ],
+      [
+        188,
+        0
+      ],
+      [
+        208,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        652,
+        0
+      ],
+      "switch": [
+        308,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19973488889809232
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        183,
+        0
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        0
+      ],
+      [
+        203,
+        0
+      ],
+      [
+        248,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        669,
+        0
+      ],
+      "switch": [
+        291,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19948369523626752
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        191,
+        0
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        183,
+        0
+      ],
+      [
+        194,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        696,
+        0
+      ],
+      "switch": [
+        264,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19971143678412773
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 615,
+    "category_counts_and_hits": [
+      [
+        185,
+        185
+      ],
+      [
+        221,
+        0
+      ],
+      [
+        222,
+        222
+      ],
+      [
+        188,
+        0
+      ],
+      [
+        208,
+        208
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        35
+      ],
+      "stay": [
+        652,
+        400
+      ],
+      "switch": [
+        308,
+        180
+      ]
+    },
+    "perfect_episodes": 3,
+    "episodes": 64,
+    "greedy_hit": 0.6005859375,
+    "macro_hit": 0.6,
+    "first_hit": 0.546875,
+    "switch_hit": 0.5844155844155844,
+    "stay_hit": 0.6134969325153374,
+    "greedy_perfect_episode": 0.046875,
+    "expected_sample_reward": 0.6155534442295902
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 645,
+    "category_counts_and_hits": [
+      [
+        183,
+        183
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        214,
+        214
+      ],
+      [
+        203,
+        0
+      ],
+      [
+        248,
+        248
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        38
+      ],
+      "stay": [
+        669,
+        425
+      ],
+      "switch": [
+        291,
+        182
+      ]
+    },
+    "perfect_episodes": 2,
+    "episodes": 64,
+    "greedy_hit": 0.6298828125,
+    "macro_hit": 0.6,
+    "first_hit": 0.59375,
+    "switch_hit": 0.6254295532646048,
+    "stay_hit": 0.6352765321375187,
+    "greedy_perfect_episode": 0.03125,
+    "expected_sample_reward": 0.6419805784753407
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 609,
+    "category_counts_and_hits": [
+      [
+        191,
+        191
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        224,
+        224
+      ],
+      [
+        183,
+        0
+      ],
+      [
+        194,
+        194
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        38
+      ],
+      "stay": [
+        696,
+        408
+      ],
+      "switch": [
+        264,
+        163
+      ]
+    },
+    "perfect_episodes": 5,
+    "episodes": 64,
+    "greedy_hit": 0.5947265625,
+    "macro_hit": 0.6,
+    "first_hit": 0.59375,
+    "switch_hit": 0.6174242424242424,
+    "stay_hit": 0.5862068965517241,
+    "greedy_perfect_episode": 0.078125,
+    "expected_sample_reward": 0.6100597660624771
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9101,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        185,
+        185
+      ],
+      [
+        221,
+        221
+      ],
+      [
+        222,
+        222
+      ],
+      [
+        188,
+        188
+      ],
+      [
+        208,
+        208
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        652,
+        652
+      ],
+      "switch": [
+        308,
+        308
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9102,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        183,
+        183
+      ],
+      [
+        176,
+        176
+      ],
+      [
+        214,
+        214
+      ],
+      [
+        203,
+        203
+      ],
+      [
+        248,
+        248
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        669,
+        669
+      ],
+      "switch": [
+        291,
+        291
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "symmetric",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9103,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        191,
+        191
+      ],
+      [
+        232,
+        232
+      ],
+      [
+        224,
+        224
+      ],
+      [
+        183,
+        183
+      ],
+      [
+        194,
+        194
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        696,
+        696
+      ],
+      "switch": [
+        264,
+        264
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "symmetric",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9101,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 716,
+    "category_counts_and_hits": [
+      [
+        185,
+        126
+      ],
+      [
+        221,
+        153
+      ],
+      [
+        222,
+        166
+      ],
+      [
+        188,
+        128
+      ],
+      [
+        208,
+        143
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        652,
+        652
+      ],
+      "switch": [
+        308,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.69921875,
+    "macro_hit": 0.6978975169932616,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.69921875
+  },
+  {
+    "flow": "symmetric",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9102,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 733,
+    "category_counts_and_hits": [
+      [
+        183,
+        128
+      ],
+      [
+        176,
+        124
+      ],
+      [
+        214,
+        154
+      ],
+      [
+        203,
+        146
+      ],
+      [
+        248,
+        181
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        669,
+        669
+      ],
+      "switch": [
+        291,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.7158203125,
+    "macro_hit": 0.714535141403968,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.7158203125
+  },
+  {
+    "flow": "symmetric",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9103,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 760,
+    "category_counts_and_hits": [
+      [
+        191,
+        141
+      ],
+      [
+        232,
+        176
+      ],
+      [
+        224,
+        161
+      ],
+      [
+        183,
+        138
+      ],
+      [
+        194,
+        144
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        696,
+        696
+      ],
+      "switch": [
+        264,
+        0
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.7421875,
+    "macro_hit": 0.7423913973671963,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.7421875
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 199,
+    "category_counts_and_hits": [
+      [
+        199,
+        199
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        11
+      ],
+      "stay": [
+        652,
+        120
+      ],
+      "switch": [
+        308,
+        68
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1943359375,
+    "macro_hit": 0.2,
+    "first_hit": 0.171875,
+    "switch_hit": 0.22077922077922077,
+    "stay_hit": 0.18404907975460122,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19874019203416537
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 182,
+    "category_counts_and_hits": [
+      [
+        182,
+        182
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        230,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        669,
+        112
+      ],
+      "switch": [
+        291,
+        55
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.177734375,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.18900343642611683,
+    "stay_hit": 0.16741405082212257,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1982722507964354
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 192,
+    "category_counts_and_hits": [
+      [
+        192,
+        192
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        0
+      ],
+      [
+        226,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        16
+      ],
+      "stay": [
+        696,
+        124
+      ],
+      "switch": [
+        264,
+        52
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1875,
+    "macro_hit": 0.2,
+    "first_hit": 0.25,
+    "switch_hit": 0.19696969696969696,
+    "stay_hit": 0.1781609195402299,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19838725771114696
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 839,
+    "category_counts_and_hits": [
+      [
+        199,
+        199
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        197,
+        197
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        54
+      ],
+      "stay": [
+        652,
+        535
+      ],
+      "switch": [
+        308,
+        250
+      ]
+    },
+    "perfect_episodes": 13,
+    "episodes": 64,
+    "greedy_hit": 0.8193359375,
+    "macro_hit": 0.8,
+    "first_hit": 0.84375,
+    "switch_hit": 0.8116883116883117,
+    "stay_hit": 0.8205521472392638,
+    "greedy_perfect_episode": 0.203125,
+    "expected_sample_reward": 0.7301860575043975
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 794,
+    "category_counts_and_hits": [
+      [
+        182,
+        182
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        190,
+        190
+      ],
+      [
+        204,
+        204
+      ],
+      [
+        230,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        51
+      ],
+      "stay": [
+        669,
+        518
+      ],
+      "switch": [
+        291,
+        225
+      ]
+    },
+    "perfect_episodes": 8,
+    "episodes": 64,
+    "greedy_hit": 0.775390625,
+    "macro_hit": 0.8,
+    "first_hit": 0.796875,
+    "switch_hit": 0.7731958762886598,
+    "stay_hit": 0.7742899850523169,
+    "greedy_perfect_episode": 0.125,
+    "expected_sample_reward": 0.6889073280581215
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 798,
+    "category_counts_and_hits": [
+      [
+        192,
+        192
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        196,
+        196
+      ],
+      [
+        226,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        49
+      ],
+      "stay": [
+        696,
+        542
+      ],
+      "switch": [
+        264,
+        207
+      ]
+    },
+    "perfect_episodes": 13,
+    "episodes": 64,
+    "greedy_hit": 0.779296875,
+    "macro_hit": 0.8,
+    "first_hit": 0.765625,
+    "switch_hit": 0.7840909090909091,
+    "stay_hit": 0.7787356321839081,
+    "greedy_perfect_episode": 0.203125,
+    "expected_sample_reward": 0.6935126747303002
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 185,
+    "category_counts_and_hits": [
+      [
+        199,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        185
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        652,
+        117
+      ],
+      "switch": [
+        308,
+        58
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1806640625,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.18831168831168832,
+    "stay_hit": 0.1794478527607362,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1995738793775672
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 230,
+    "category_counts_and_hits": [
+      [
+        182,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        230,
+        230
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        669,
+        151
+      ],
+      "switch": [
+        291,
+        66
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.224609375,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.2268041237113402,
+    "stay_hit": 0.2257100149476831,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20031118820770644
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 226,
+    "category_counts_and_hits": [
+      [
+        192,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        0
+      ],
+      [
+        226,
+        226
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        696,
+        154
+      ],
+      "switch": [
+        264,
+        57
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.220703125,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.2159090909090909,
+    "stay_hit": 0.22126436781609196,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20027670652780216
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 417,
+    "category_counts_and_hits": [
+      [
+        199,
+        199
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        26
+      ],
+      "stay": [
+        652,
+        257
+      ],
+      "switch": [
+        308,
+        134
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.4072265625,
+    "macro_hit": 0.4,
+    "first_hit": 0.40625,
+    "switch_hit": 0.43506493506493504,
+    "stay_hit": 0.3941717791411043,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.49190986744361
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 400,
+    "category_counts_and_hits": [
+      [
+        182,
+        182
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        230,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        25
+      ],
+      "stay": [
+        669,
+        260
+      ],
+      "switch": [
+        291,
+        115
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.390625,
+    "macro_hit": 0.4,
+    "first_hit": 0.390625,
+    "switch_hit": 0.3951890034364261,
+    "stay_hit": 0.38863976083707025,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.48597675579367206
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 417,
+    "category_counts_and_hits": [
+      [
+        192,
+        192
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        0
+      ],
+      [
+        226,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        31
+      ],
+      "stay": [
+        696,
+        286
+      ],
+      "switch": [
+        264,
+        100
+      ]
+    },
+    "perfect_episodes": 2,
+    "episodes": 64,
+    "greedy_hit": 0.4072265625,
+    "macro_hit": 0.4,
+    "first_hit": 0.484375,
+    "switch_hit": 0.3787878787878788,
+    "stay_hit": 0.4109195402298851,
+    "greedy_perfect_episode": 0.03125,
+    "expected_sample_reward": 0.4982669284509029
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 185,
+    "category_counts_and_hits": [
+      [
+        199,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        185
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        652,
+        117
+      ],
+      "switch": [
+        308,
+        58
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1806640625,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.18831168831168832,
+    "stay_hit": 0.1794478527607362,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19939004101615865
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 230,
+    "category_counts_and_hits": [
+      [
+        182,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        230,
+        230
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        669,
+        151
+      ],
+      "switch": [
+        291,
+        66
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.224609375,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.2268041237113402,
+    "stay_hit": 0.2257100149476831,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.2006152773683425
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 226,
+    "category_counts_and_hits": [
+      [
+        192,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        0
+      ],
+      [
+        226,
+        226
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        696,
+        154
+      ],
+      "switch": [
+        264,
+        57
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.220703125,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.2159090909090909,
+    "stay_hit": 0.22126436781609196,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20048682113701943
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 628,
+    "category_counts_and_hits": [
+      [
+        199,
+        0
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        185
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        39
+      ],
+      "stay": [
+        652,
+        404
+      ],
+      "switch": [
+        308,
+        185
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.61328125,
+    "macro_hit": 0.6,
+    "first_hit": 0.609375,
+    "switch_hit": 0.6006493506493507,
+    "stay_hit": 0.6196319018404908,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.6107097811391782
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 652,
+    "category_counts_and_hits": [
+      [
+        182,
+        0
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        204
+      ],
+      [
+        230,
+        230
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        39
+      ],
+      "stay": [
+        669,
+        430
+      ],
+      "switch": [
+        291,
+        183
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.63671875,
+    "macro_hit": 0.6,
+    "first_hit": 0.609375,
+    "switch_hit": 0.6288659793814433,
+    "stay_hit": 0.6427503736920778,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.6341668909277587
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 647,
+    "category_counts_and_hits": [
+      [
+        192,
+        0
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        196
+      ],
+      [
+        226,
+        226
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        41
+      ],
+      "stay": [
+        696,
+        445
+      ],
+      "switch": [
+        264,
+        161
+      ]
+    },
+    "perfect_episodes": 3,
+    "episodes": 64,
+    "greedy_hit": 0.6318359375,
+    "macro_hit": 0.6,
+    "first_hit": 0.640625,
+    "switch_hit": 0.6098484848484849,
+    "stay_hit": 0.639367816091954,
+    "greedy_perfect_episode": 0.046875,
+    "expected_sample_reward": 0.6293321033558641
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 185,
+    "category_counts_and_hits": [
+      [
+        199,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        185
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        652,
+        117
+      ],
+      "switch": [
+        308,
+        58
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1806640625,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.18831168831168832,
+    "stay_hit": 0.1794478527607362,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19984820432728156
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 230,
+    "category_counts_and_hits": [
+      [
+        182,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        230,
+        230
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        669,
+        151
+      ],
+      "switch": [
+        291,
+        66
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.224609375,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.2268041237113402,
+    "stay_hit": 0.2257100149476831,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20007970780716278
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 226,
+    "category_counts_and_hits": [
+      [
+        192,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        0
+      ],
+      [
+        226,
+        226
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        696,
+        154
+      ],
+      "switch": [
+        264,
+        57
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.220703125,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.2159090909090909,
+    "stay_hit": 0.22126436781609196,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20015345246065408
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 640,
+    "category_counts_and_hits": [
+      [
+        199,
+        0
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        197,
+        197
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        43
+      ],
+      "stay": [
+        652,
+        415
+      ],
+      "switch": [
+        308,
+        182
+      ]
+    },
+    "perfect_episodes": 3,
+    "episodes": 64,
+    "greedy_hit": 0.625,
+    "macro_hit": 0.6,
+    "first_hit": 0.671875,
+    "switch_hit": 0.5909090909090909,
+    "stay_hit": 0.6365030674846626,
+    "greedy_perfect_episode": 0.046875,
+    "expected_sample_reward": 0.6193126950350347
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 612,
+    "category_counts_and_hits": [
+      [
+        182,
+        0
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        190,
+        190
+      ],
+      [
+        204,
+        204
+      ],
+      [
+        230,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        36
+      ],
+      "stay": [
+        669,
+        406
+      ],
+      "switch": [
+        291,
+        170
+      ]
+    },
+    "perfect_episodes": 4,
+    "episodes": 64,
+    "greedy_hit": 0.59765625,
+    "macro_hit": 0.6,
+    "first_hit": 0.5625,
+    "switch_hit": 0.584192439862543,
+    "stay_hit": 0.6068759342301944,
+    "greedy_perfect_episode": 0.0625,
+    "expected_sample_reward": 0.5918897688524112
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 606,
+    "category_counts_and_hits": [
+      [
+        192,
+        0
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        196,
+        196
+      ],
+      [
+        226,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        33
+      ],
+      "stay": [
+        696,
+        418
+      ],
+      "switch": [
+        264,
+        155
+      ]
+    },
+    "perfect_episodes": 6,
+    "episodes": 64,
+    "greedy_hit": 0.591796875,
+    "macro_hit": 0.6,
+    "first_hit": 0.515625,
+    "switch_hit": 0.5871212121212122,
+    "stay_hit": 0.6005747126436781,
+    "greedy_perfect_episode": 0.09375,
+    "expected_sample_reward": 0.5866290805385006
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 199,
+    "category_counts_and_hits": [
+      [
+        199,
+        199
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        11
+      ],
+      "stay": [
+        652,
+        120
+      ],
+      "switch": [
+        308,
+        68
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1943359375,
+    "macro_hit": 0.2,
+    "first_hit": 0.171875,
+    "switch_hit": 0.22077922077922077,
+    "stay_hit": 0.18404907975460122,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1986158908403013
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 182,
+    "category_counts_and_hits": [
+      [
+        182,
+        182
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        230,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        669,
+        112
+      ],
+      "switch": [
+        291,
+        55
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.177734375,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.18900343642611683,
+    "stay_hit": 0.16741405082212257,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19926817418308929
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 192,
+    "category_counts_and_hits": [
+      [
+        192,
+        192
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        0
+      ],
+      [
+        226,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        16
+      ],
+      "stay": [
+        696,
+        124
+      ],
+      "switch": [
+        264,
+        52
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1875,
+    "macro_hit": 0.2,
+    "first_hit": 0.25,
+    "switch_hit": 0.19696969696969696,
+    "stay_hit": 0.1781609195402299,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1995842687174445
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 628,
+    "category_counts_and_hits": [
+      [
+        199,
+        0
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        185
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        39
+      ],
+      "stay": [
+        652,
+        404
+      ],
+      "switch": [
+        308,
+        185
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.61328125,
+    "macro_hit": 0.6,
+    "first_hit": 0.609375,
+    "switch_hit": 0.6006493506493507,
+    "stay_hit": 0.6196319018404908,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.6684614373161821
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 652,
+    "category_counts_and_hits": [
+      [
+        182,
+        0
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        204
+      ],
+      [
+        230,
+        230
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        39
+      ],
+      "stay": [
+        669,
+        430
+      ],
+      "switch": [
+        291,
+        183
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.63671875,
+    "macro_hit": 0.6,
+    "first_hit": 0.609375,
+    "switch_hit": 0.6288659793814433,
+    "stay_hit": 0.6427503736920778,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.6813993962914537
+  },
+  {
+    "flow": "directed",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 647,
+    "category_counts_and_hits": [
+      [
+        192,
+        0
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        196
+      ],
+      [
+        226,
+        226
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        41
+      ],
+      "stay": [
+        696,
+        445
+      ],
+      "switch": [
+        264,
+        161
+      ]
+    },
+    "perfect_episodes": 3,
+    "episodes": 64,
+    "greedy_hit": 0.6318359375,
+    "macro_hit": 0.6,
+    "first_hit": 0.640625,
+    "switch_hit": 0.6098484848484849,
+    "stay_hit": 0.639367816091954,
+    "greedy_perfect_episode": 0.046875,
+    "expected_sample_reward": 0.6807700983017639
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        199,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        197,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        652,
+        0
+      ],
+      "switch": [
+        308,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20000787955359556
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        182,
+        0
+      ],
+      [
+        218,
+        0
+      ],
+      [
+        190,
+        0
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        230,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        669,
+        0
+      ],
+      "switch": [
+        291,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19996815620106645
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        192,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        196,
+        0
+      ],
+      [
+        226,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        696,
+        0
+      ],
+      "switch": [
+        264,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19982339075068012
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 600,
+    "category_counts_and_hits": [
+      [
+        199,
+        0
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        197,
+        197
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        185,
+        185
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        39
+      ],
+      "stay": [
+        652,
+        382
+      ],
+      "switch": [
+        308,
+        179
+      ]
+    },
+    "perfect_episodes": 2,
+    "episodes": 64,
+    "greedy_hit": 0.5859375,
+    "macro_hit": 0.6,
+    "first_hit": 0.609375,
+    "switch_hit": 0.5811688311688312,
+    "stay_hit": 0.5858895705521472,
+    "greedy_perfect_episode": 0.03125,
+    "expected_sample_reward": 0.5377795954264002
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 638,
+    "category_counts_and_hits": [
+      [
+        182,
+        0
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        190,
+        190
+      ],
+      [
+        204,
+        0
+      ],
+      [
+        230,
+        230
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        33
+      ],
+      "stay": [
+        669,
+        426
+      ],
+      "switch": [
+        291,
+        179
+      ]
+    },
+    "perfect_episodes": 5,
+    "episodes": 64,
+    "greedy_hit": 0.623046875,
+    "macro_hit": 0.6,
+    "first_hit": 0.515625,
+    "switch_hit": 0.6151202749140894,
+    "stay_hit": 0.6367713004484304,
+    "greedy_perfect_episode": 0.078125,
+    "expected_sample_reward": 0.5531281995063182
+  },
+  {
+    "flow": "directed",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 636,
+    "category_counts_and_hits": [
+      [
+        192,
+        0
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        196,
+        0
+      ],
+      [
+        226,
+        226
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        37
+      ],
+      "stay": [
+        696,
+        443
+      ],
+      "switch": [
+        264,
+        156
+      ]
+    },
+    "perfect_episodes": 4,
+    "episodes": 64,
+    "greedy_hit": 0.62109375,
+    "macro_hit": 0.6,
+    "first_hit": 0.578125,
+    "switch_hit": 0.5909090909090909,
+    "stay_hit": 0.6364942528735632,
+    "greedy_perfect_episode": 0.0625,
+    "expected_sample_reward": 0.5530308813322335
+  },
+  {
+    "flow": "directed",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9101,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        199,
+        199
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        197,
+        197
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        185
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        652,
+        652
+      ],
+      "switch": [
+        308,
+        308
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "directed",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9102,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        182,
+        182
+      ],
+      [
+        218,
+        218
+      ],
+      [
+        190,
+        190
+      ],
+      [
+        204,
+        204
+      ],
+      [
+        230,
+        230
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        669,
+        669
+      ],
+      "switch": [
+        291,
+        291
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "directed",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9103,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        192,
+        192
+      ],
+      [
+        225,
+        225
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        196,
+        196
+      ],
+      [
+        226,
+        226
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        696,
+        696
+      ],
+      "switch": [
+        264,
+        264
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "directed",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9101,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 716,
+    "category_counts_and_hits": [
+      [
+        199,
+        131
+      ],
+      [
+        218,
+        152
+      ],
+      [
+        197,
+        142
+      ],
+      [
+        225,
+        164
+      ],
+      [
+        185,
+        127
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        652,
+        652
+      ],
+      "switch": [
+        308,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.69921875,
+    "macro_hit": 0.6983453443649886,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.69921875
+  },
+  {
+    "flow": "directed",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9102,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 733,
+    "category_counts_and_hits": [
+      [
+        182,
+        127
+      ],
+      [
+        218,
+        158
+      ],
+      [
+        190,
+        137
+      ],
+      [
+        204,
+        147
+      ],
+      [
+        230,
+        164
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        669,
+        669
+      ],
+      "switch": [
+        291,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.7158203125,
+    "macro_hit": 0.7154514370275934,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.7158203125
+  },
+  {
+    "flow": "directed",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9103,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 760,
+    "category_counts_and_hits": [
+      [
+        192,
+        140
+      ],
+      [
+        225,
+        177
+      ],
+      [
+        185,
+        134
+      ],
+      [
+        196,
+        140
+      ],
+      [
+        226,
+        169
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        696,
+        696
+      ],
+      "switch": [
+        264,
+        0
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.7421875,
+    "macro_hit": 0.7404461965125682,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.7421875
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 205,
+    "category_counts_and_hits": [
+      [
+        205,
+        205
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        206,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        11
+      ],
+      "stay": [
+        667,
+        131
+      ],
+      "switch": [
+        293,
+        63
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2001953125,
+    "macro_hit": 0.2,
+    "first_hit": 0.171875,
+    "switch_hit": 0.2150170648464164,
+    "stay_hit": 0.19640179910044978,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19853008505015168
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 229,
+    "category_counts_and_hits": [
+      [
+        229,
+        229
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        0
+      ],
+      [
+        241,
+        0
+      ],
+      [
+        209,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        687,
+        154
+      ],
+      "switch": [
+        273,
+        60
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2236328125,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.21978021978021978,
+    "stay_hit": 0.22416302765647744,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19943263684399426
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 227,
+    "category_counts_and_hits": [
+      [
+        227,
+        227
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        179,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        16
+      ],
+      "stay": [
+        688,
+        151
+      ],
+      "switch": [
+        272,
+        60
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2216796875,
+    "macro_hit": 0.2,
+    "first_hit": 0.25,
+    "switch_hit": 0.22058823529411764,
+    "stay_hit": 0.2194767441860465,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19907480683468748
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 819,
+    "category_counts_and_hits": [
+      [
+        205,
+        0
+      ],
+      [
+        247,
+        247
+      ],
+      [
+        186,
+        186
+      ],
+      [
+        180,
+        180
+      ],
+      [
+        206,
+        206
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        53
+      ],
+      "stay": [
+        667,
+        536
+      ],
+      "switch": [
+        293,
+        230
+      ]
+    },
+    "perfect_episodes": 18,
+    "episodes": 64,
+    "greedy_hit": 0.7998046875,
+    "macro_hit": 0.8,
+    "first_hit": 0.828125,
+    "switch_hit": 0.7849829351535836,
+    "stay_hit": 0.8035982008995503,
+    "greedy_perfect_episode": 0.28125,
+    "expected_sample_reward": 0.6920935165253468
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 795,
+    "category_counts_and_hits": [
+      [
+        229,
+        0
+      ],
+      [
+        175,
+        175
+      ],
+      [
+        170,
+        170
+      ],
+      [
+        241,
+        241
+      ],
+      [
+        209,
+        209
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        49
+      ],
+      "stay": [
+        687,
+        533
+      ],
+      "switch": [
+        273,
+        213
+      ]
+    },
+    "perfect_episodes": 14,
+    "episodes": 64,
+    "greedy_hit": 0.7763671875,
+    "macro_hit": 0.8,
+    "first_hit": 0.765625,
+    "switch_hit": 0.7802197802197802,
+    "stay_hit": 0.7758369723435226,
+    "greedy_perfect_episode": 0.21875,
+    "expected_sample_reward": 0.6908810721943155
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 797,
+    "category_counts_and_hits": [
+      [
+        227,
+        0
+      ],
+      [
+        240,
+        240
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        193,
+        193
+      ],
+      [
+        179,
+        179
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        48
+      ],
+      "stay": [
+        688,
+        537
+      ],
+      "switch": [
+        272,
+        212
+      ]
+    },
+    "perfect_episodes": 14,
+    "episodes": 64,
+    "greedy_hit": 0.7783203125,
+    "macro_hit": 0.8,
+    "first_hit": 0.75,
+    "switch_hit": 0.7794117647058824,
+    "stay_hit": 0.7805232558139535,
+    "greedy_perfect_episode": 0.21875,
+    "expected_sample_reward": 0.6843528728350066
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 206,
+    "category_counts_and_hits": [
+      [
+        205,
+        0
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        206,
+        206
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        667,
+        137
+      ],
+      "switch": [
+        293,
+        59
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.201171875,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.20136518771331058,
+    "stay_hit": 0.20539730134932535,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19980681808374356
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 209,
+    "category_counts_and_hits": [
+      [
+        229,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        0
+      ],
+      [
+        241,
+        0
+      ],
+      [
+        209,
+        209
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        687,
+        146
+      ],
+      "switch": [
+        273,
+        50
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2041015625,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.18315018315018314,
+    "stay_hit": 0.21251819505094613,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.2007805850589648
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 179,
+    "category_counts_and_hits": [
+      [
+        227,
+        0
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        179,
+        179
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        688,
+        119
+      ],
+      "switch": [
+        272,
+        45
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1748046875,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.16544117647058823,
+    "stay_hit": 0.17296511627906977,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19955094046599697
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 572,
+    "category_counts_and_hits": [
+      [
+        205,
+        0
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        186
+      ],
+      [
+        180,
+        180
+      ],
+      [
+        206,
+        206
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        38
+      ],
+      "stay": [
+        667,
+        375
+      ],
+      "switch": [
+        293,
+        159
+      ]
+    },
+    "perfect_episodes": 2,
+    "episodes": 64,
+    "greedy_hit": 0.55859375,
+    "macro_hit": 0.6,
+    "first_hit": 0.59375,
+    "switch_hit": 0.5426621160409556,
+    "stay_hit": 0.5622188905547226,
+    "greedy_perfect_episode": 0.03125,
+    "expected_sample_reward": 0.589073753770208
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 620,
+    "category_counts_and_hits": [
+      [
+        229,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        170
+      ],
+      [
+        241,
+        241
+      ],
+      [
+        209,
+        209
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        39
+      ],
+      "stay": [
+        687,
+        422
+      ],
+      "switch": [
+        273,
+        159
+      ]
+    },
+    "perfect_episodes": 3,
+    "episodes": 64,
+    "greedy_hit": 0.60546875,
+    "macro_hit": 0.6,
+    "first_hit": 0.609375,
+    "switch_hit": 0.5824175824175825,
+    "stay_hit": 0.6142649199417758,
+    "greedy_perfect_episode": 0.046875,
+    "expected_sample_reward": 0.6074942832055967
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1701,
+    "init_seed": 42,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 557,
+    "category_counts_and_hits": [
+      [
+        227,
+        0
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        193,
+        193
+      ],
+      [
+        179,
+        179
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        33
+      ],
+      "stay": [
+        688,
+        366
+      ],
+      "switch": [
+        272,
+        158
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.5439453125,
+    "macro_hit": 0.6,
+    "first_hit": 0.515625,
+    "switch_hit": 0.5808823529411765,
+    "stay_hit": 0.5319767441860465,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.5827945233613718
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 206,
+    "category_counts_and_hits": [
+      [
+        205,
+        0
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        206,
+        206
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        667,
+        137
+      ],
+      "switch": [
+        293,
+        59
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.201171875,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.20136518771331058,
+    "stay_hit": 0.20539730134932535,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19972906971815974
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 209,
+    "category_counts_and_hits": [
+      [
+        229,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        0
+      ],
+      [
+        241,
+        0
+      ],
+      [
+        209,
+        209
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        687,
+        146
+      ],
+      "switch": [
+        273,
+        50
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2041015625,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.18315018315018314,
+    "stay_hit": 0.21251819505094613,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20069214075920172
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 179,
+    "category_counts_and_hits": [
+      [
+        227,
+        0
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        179,
+        179
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        688,
+        119
+      ],
+      "switch": [
+        272,
+        45
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1748046875,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.16544117647058823,
+    "stay_hit": 0.17296511627906977,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19910323988005985
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 818,
+    "category_counts_and_hits": [
+      [
+        205,
+        205
+      ],
+      [
+        247,
+        247
+      ],
+      [
+        186,
+        186
+      ],
+      [
+        180,
+        180
+      ],
+      [
+        206,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        54
+      ],
+      "stay": [
+        667,
+        530
+      ],
+      "switch": [
+        293,
+        234
+      ]
+    },
+    "perfect_episodes": 15,
+    "episodes": 64,
+    "greedy_hit": 0.798828125,
+    "macro_hit": 0.8,
+    "first_hit": 0.84375,
+    "switch_hit": 0.7986348122866894,
+    "stay_hit": 0.7946026986506747,
+    "greedy_perfect_episode": 0.234375,
+    "expected_sample_reward": 0.7926113647008606
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 815,
+    "category_counts_and_hits": [
+      [
+        229,
+        229
+      ],
+      [
+        175,
+        175
+      ],
+      [
+        170,
+        170
+      ],
+      [
+        241,
+        241
+      ],
+      [
+        209,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        51
+      ],
+      "stay": [
+        687,
+        541
+      ],
+      "switch": [
+        273,
+        223
+      ]
+    },
+    "perfect_episodes": 18,
+    "episodes": 64,
+    "greedy_hit": 0.7958984375,
+    "macro_hit": 0.8,
+    "first_hit": 0.796875,
+    "switch_hit": 0.8168498168498168,
+    "stay_hit": 0.7874818049490538,
+    "greedy_perfect_episode": 0.28125,
+    "expected_sample_reward": 0.7885116679881321
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 845,
+    "category_counts_and_hits": [
+      [
+        227,
+        227
+      ],
+      [
+        240,
+        240
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        193,
+        193
+      ],
+      [
+        179,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        49
+      ],
+      "stay": [
+        688,
+        569
+      ],
+      "switch": [
+        272,
+        227
+      ]
+    },
+    "perfect_episodes": 17,
+    "episodes": 64,
+    "greedy_hit": 0.8251953125,
+    "macro_hit": 0.8,
+    "first_hit": 0.765625,
+    "switch_hit": 0.8345588235294118,
+    "stay_hit": 0.8270348837209303,
+    "greedy_perfect_episode": 0.265625,
+    "expected_sample_reward": 0.8178975357604941
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 206,
+    "category_counts_and_hits": [
+      [
+        205,
+        0
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        206,
+        206
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        10
+      ],
+      "stay": [
+        667,
+        137
+      ],
+      "switch": [
+        293,
+        59
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.201171875,
+    "macro_hit": 0.2,
+    "first_hit": 0.15625,
+    "switch_hit": 0.20136518771331058,
+    "stay_hit": 0.20539730134932535,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20009090089297388
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 209,
+    "category_counts_and_hits": [
+      [
+        229,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        0
+      ],
+      [
+        241,
+        0
+      ],
+      [
+        209,
+        209
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        13
+      ],
+      "stay": [
+        687,
+        146
+      ],
+      "switch": [
+        273,
+        50
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2041015625,
+    "macro_hit": 0.2,
+    "first_hit": 0.203125,
+    "switch_hit": 0.18315018315018314,
+    "stay_hit": 0.21251819505094613,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20034594970638864
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 179,
+    "category_counts_and_hits": [
+      [
+        227,
+        0
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        179,
+        179
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        688,
+        119
+      ],
+      "switch": [
+        272,
+        45
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.1748046875,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.16544117647058823,
+    "stay_hit": 0.17296511627906977,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.20003680943045765
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 453,
+    "category_counts_and_hits": [
+      [
+        205,
+        0
+      ],
+      [
+        247,
+        247
+      ],
+      [
+        186,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        206,
+        206
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        25
+      ],
+      "stay": [
+        667,
+        298
+      ],
+      "switch": [
+        293,
+        130
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.4423828125,
+    "macro_hit": 0.4,
+    "first_hit": 0.390625,
+    "switch_hit": 0.44368600682593856,
+    "stay_hit": 0.44677661169415295,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.4654178648852394
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 384,
+    "category_counts_and_hits": [
+      [
+        229,
+        0
+      ],
+      [
+        175,
+        175
+      ],
+      [
+        170,
+        0
+      ],
+      [
+        241,
+        0
+      ],
+      [
+        209,
+        209
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        23
+      ],
+      "stay": [
+        687,
+        257
+      ],
+      "switch": [
+        273,
+        104
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.375,
+    "macro_hit": 0.4,
+    "first_hit": 0.359375,
+    "switch_hit": 0.38095238095238093,
+    "stay_hit": 0.37409024745269287,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.4057325414250954
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1702,
+    "init_seed": 43,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 419,
+    "category_counts_and_hits": [
+      [
+        227,
+        0
+      ],
+      [
+        240,
+        240
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        179,
+        179
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        30
+      ],
+      "stay": [
+        688,
+        290
+      ],
+      "switch": [
+        272,
+        99
+      ]
+    },
+    "perfect_episodes": 1,
+    "episodes": 64,
+    "greedy_hit": 0.4091796875,
+    "macro_hit": 0.4,
+    "first_hit": 0.46875,
+    "switch_hit": 0.3639705882352941,
+    "stay_hit": 0.42151162790697677,
+    "greedy_perfect_episode": 0.015625,
+    "expected_sample_reward": 0.43486778806254733
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 205,
+    "category_counts_and_hits": [
+      [
+        205,
+        205
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        206,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        11
+      ],
+      "stay": [
+        667,
+        131
+      ],
+      "switch": [
+        293,
+        63
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2001953125,
+    "macro_hit": 0.2,
+    "first_hit": 0.171875,
+    "switch_hit": 0.2150170648464164,
+    "stay_hit": 0.19640179910044978,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19965284773206804
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 229,
+    "category_counts_and_hits": [
+      [
+        229,
+        229
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        0
+      ],
+      [
+        241,
+        0
+      ],
+      [
+        209,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        15
+      ],
+      "stay": [
+        687,
+        154
+      ],
+      "switch": [
+        273,
+        60
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2236328125,
+    "macro_hit": 0.2,
+    "first_hit": 0.234375,
+    "switch_hit": 0.21978021978021978,
+    "stay_hit": 0.22416302765647744,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.2001616397028556
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 227,
+    "category_counts_and_hits": [
+      [
+        227,
+        227
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        179,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        16
+      ],
+      "stay": [
+        688,
+        151
+      ],
+      "switch": [
+        272,
+        60
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.2216796875,
+    "macro_hit": 0.2,
+    "first_hit": 0.25,
+    "switch_hit": 0.22058823529411764,
+    "stay_hit": 0.2194767441860465,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1996617390832398
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 366,
+    "category_counts_and_hits": [
+      [
+        205,
+        0
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        186
+      ],
+      [
+        180,
+        180
+      ],
+      [
+        206,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        28
+      ],
+      "stay": [
+        667,
+        238
+      ],
+      "switch": [
+        293,
+        100
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.357421875,
+    "macro_hit": 0.4,
+    "first_hit": 0.4375,
+    "switch_hit": 0.3412969283276451,
+    "stay_hit": 0.3568215892053973,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.3561481395906583
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 411,
+    "category_counts_and_hits": [
+      [
+        229,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        170
+      ],
+      [
+        241,
+        241
+      ],
+      [
+        209,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        26
+      ],
+      "stay": [
+        687,
+        276
+      ],
+      "switch": [
+        273,
+        109
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.4013671875,
+    "macro_hit": 0.4,
+    "first_hit": 0.40625,
+    "switch_hit": 0.3992673992673993,
+    "stay_hit": 0.4017467248908297,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.39999492744109943
+  },
+  {
+    "flow": "capped_age",
+    "policy": "CPPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 378,
+    "category_counts_and_hits": [
+      [
+        227,
+        0
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        193,
+        193
+      ],
+      [
+        179,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        18
+      ],
+      "stay": [
+        688,
+        247
+      ],
+      "switch": [
+        272,
+        113
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.369140625,
+    "macro_hit": 0.4,
+    "first_hit": 0.28125,
+    "switch_hit": 0.41544117647058826,
+    "stay_hit": 0.35901162790697677,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.36783103243223536
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        205,
+        0
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        206,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        667,
+        0
+      ],
+      "switch": [
+        293,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19969335028144997
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        229,
+        0
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        0
+      ],
+      [
+        241,
+        0
+      ],
+      [
+        209,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        687,
+        0
+      ],
+      "switch": [
+        273,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.1994106126949191
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "initial",
+    "tickets": 1024,
+    "hits": 0,
+    "category_counts_and_hits": [
+      [
+        227,
+        0
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        0
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        179,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        0
+      ],
+      "stay": [
+        688,
+        0
+      ],
+      "switch": [
+        272,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.0,
+    "macro_hit": 0.0,
+    "first_hit": 0.0,
+    "switch_hit": 0.0,
+    "stay_hit": 0.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.19950777597841807
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9101,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 391,
+    "category_counts_and_hits": [
+      [
+        205,
+        205
+      ],
+      [
+        247,
+        0
+      ],
+      [
+        186,
+        186
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        206,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        25
+      ],
+      "stay": [
+        667,
+        257
+      ],
+      "switch": [
+        293,
+        109
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.3818359375,
+    "macro_hit": 0.4,
+    "first_hit": 0.390625,
+    "switch_hit": 0.3720136518771331,
+    "stay_hit": 0.3853073463268366,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.4451469962896226
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9102,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 399,
+    "category_counts_and_hits": [
+      [
+        229,
+        229
+      ],
+      [
+        175,
+        0
+      ],
+      [
+        170,
+        170
+      ],
+      [
+        241,
+        0
+      ],
+      [
+        209,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        25
+      ],
+      "stay": [
+        687,
+        264
+      ],
+      "switch": [
+        273,
+        110
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.3896484375,
+    "macro_hit": 0.4,
+    "first_hit": 0.390625,
+    "switch_hit": 0.40293040293040294,
+    "stay_hit": 0.38427947598253276,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.4452728056098749
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Standard PPO",
+    "path_seed": 1703,
+    "init_seed": 44,
+    "holdout_seed": 9103,
+    "phase": "final",
+    "tickets": 1024,
+    "hits": 412,
+    "category_counts_and_hits": [
+      [
+        227,
+        227
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        193,
+        0
+      ],
+      [
+        179,
+        0
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        23
+      ],
+      "stay": [
+        688,
+        271
+      ],
+      "switch": [
+        272,
+        118
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.40234375,
+    "macro_hit": 0.4,
+    "first_hit": 0.359375,
+    "switch_hit": 0.4338235294117647,
+    "stay_hit": 0.3938953488372093,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.45842105798919874
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9101,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        205,
+        205
+      ],
+      [
+        247,
+        247
+      ],
+      [
+        186,
+        186
+      ],
+      [
+        180,
+        180
+      ],
+      [
+        206,
+        206
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        667,
+        667
+      ],
+      "switch": [
+        293,
+        293
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9102,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        229,
+        229
+      ],
+      [
+        175,
+        175
+      ],
+      [
+        170,
+        170
+      ],
+      [
+        241,
+        241
+      ],
+      [
+        209,
+        209
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        687,
+        687
+      ],
+      "switch": [
+        273,
+        273
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "capped_age",
+    "policy": "Current category",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9103,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 1024,
+    "category_counts_and_hits": [
+      [
+        227,
+        227
+      ],
+      [
+        240,
+        240
+      ],
+      [
+        185,
+        185
+      ],
+      [
+        193,
+        193
+      ],
+      [
+        179,
+        179
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        688,
+        688
+      ],
+      "switch": [
+        272,
+        272
+      ]
+    },
+    "perfect_episodes": 64,
+    "episodes": 64,
+    "greedy_hit": 1.0,
+    "macro_hit": 1.0,
+    "first_hit": 1.0,
+    "switch_hit": 1.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 1.0,
+    "expected_sample_reward": 1.0
+  },
+  {
+    "flow": "capped_age",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9101,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 731,
+    "category_counts_and_hits": [
+      [
+        205,
+        142
+      ],
+      [
+        247,
+        176
+      ],
+      [
+        186,
+        140
+      ],
+      [
+        180,
+        126
+      ],
+      [
+        206,
+        147
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        667,
+        667
+      ],
+      "switch": [
+        293,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.7138671875,
+    "macro_hit": 0.7143027878338873,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.7138671875
+  },
+  {
+    "flow": "capped_age",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9102,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 751,
+    "category_counts_and_hits": [
+      [
+        229,
+        169
+      ],
+      [
+        175,
+        121
+      ],
+      [
+        170,
+        120
+      ],
+      [
+        241,
+        182
+      ],
+      [
+        209,
+        159
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        687,
+        687
+      ],
+      "switch": [
+        273,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.7333984375,
+    "macro_hit": 0.7302508925952459,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.7333984375
+  },
+  {
+    "flow": "capped_age",
+    "policy": "One-ticket delay",
+    "path_seed": null,
+    "init_seed": null,
+    "holdout_seed": 9103,
+    "phase": "fixed",
+    "tickets": 1024,
+    "hits": 752,
+    "category_counts_and_hits": [
+      [
+        227,
+        167
+      ],
+      [
+        240,
+        186
+      ],
+      [
+        185,
+        127
+      ],
+      [
+        193,
+        138
+      ],
+      [
+        179,
+        134
+      ]
+    ],
+    "strata_counts_and_hits": {
+      "first": [
+        64,
+        64
+      ],
+      "stay": [
+        688,
+        688
+      ],
+      "switch": [
+        272,
+        0
+      ]
+    },
+    "perfect_episodes": 0,
+    "episodes": 64,
+    "greedy_hit": 0.734375,
+    "macro_hit": 0.732159712912161,
+    "first_hit": 1.0,
+    "switch_hit": 0.0,
+    "stay_hit": 1.0,
+    "greedy_perfect_episode": 0.0,
+    "expected_sample_reward": 0.734375
+  }
+]
