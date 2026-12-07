@@ -116,5 +116,40 @@
       ]
     }
   ],
-  "acceptance": null
+  "acceptance": {
+    "path": "results/workflow/gru-adaptation-001/formal_review.json",
+    "sha256": "99457328a36cecc3988cc963df67c823f15ff471f1690fa1d75a4d8c75ea7e0a"
+  },
+  "research_observations": [
+    {
+      "observation_id": "H-CH4-GRU-001",
+      "status": "CRITERION_NOT_MET",
+      "statement": "残差方案未达到预设的双臂稳定领先标准。对普通 GRU 两臂均为三种子正差，最强简单对照仍领先。",
+      "paired_evidence": {
+        "path": "results/workflow/gru-adaptation-001/formal/paired_summary.csv",
+        "sha256": "249e47ccbc9df6629b0f82fe659b0e2c17182984f4c8fc8cf1a80199ac4f9708"
+      },
+      "criterion_evidence": {
+        "path": "results/workflow/gru-adaptation-001/formal/stability.json",
+        "sha256": "caed9702d29a95f245ddd2131ae0e9f684db901e8e9cf7496a2effaec5aa2813"
+      },
+      "diagnostic_evidence": {
+        "path": "results/workflow/gru-adaptation-001/formal/error_decision_counts.csv",
+        "sha256": "2731f46b5ebb40238eefc42be58ba42e2bf6eb73e71ec045c74491ab73adf5bc"
+      },
+      "lesson": "工单类切换不可从缺失时刻的历史确定。检查条件后验、冻结 Actor 的决策边界和逐步正确率，单独记录特征 MSE。"
+    }
+  ],
+  "operational_events": [
+    {
+      "event_id": "CH4-WORKSPACE-001",
+      "status": "RESOLVED",
+      "description": "原工作区在正式评分和首次绘图后断连；恢复后从原产物继续。",
+      "artifact_commit": "7d4827e",
+      "verified_artifact": {
+        "path": "results/workflow/gru-adaptation-001/formal/manifest.json",
+        "sha256": "ec65b11da4d2b7a7edec677f4935fe033c5e8d705f63aed762280743390d16da"
+      }
+    }
+  ]
 }

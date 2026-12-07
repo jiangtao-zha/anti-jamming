@@ -1,0 +1,36 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "plot_source_sha256": {
+    "scripts/chapter4/plot_gru_adaptation.py": "1f900c8e4b21094862d32999f0597e8cf95f04338bb9e2f9b319a4862e9c7e55",
+    "scripts/chapter4/plot.py": "8a14c14e11358ed6392a2f4908ae5e558fbb1c6a7434030adfffe2fdeae28f09"
+  },
+  "command_record": {
+    "command": ".venv/bin/python -B -m scripts.chapter4.plot_gru_adaptation --run-dir results/workflow/gru-adaptation-001/formal --output-dir results/workflow/gru-adaptation-001/formal/figures",
+    "cwd": "/Users/jiangtao/anti_jamming/results/local_git/chapter4-gru-adaptation",
+    "started_at": 1796635784.6801448,
+    "finished_at": 1796635786.377554,
+    "elapsed_seconds": 1.697411417029798,
+    "exit_code": 0,
+    "peak_rss": 433553408,
+    "peak_rss_unit": "bytes",
+    "stdout": "results/workflow/gru-adaptation-001/formal/logs/plot_final.stdout.log",
+    "stderr": "results/workflow/gru-adaptation-001/formal/logs/plot_final.stderr.log"
+  },
+  "tables_sha256": {
+    "summary.csv": "00e0779516ecf9edbaa31d21911a7f2c118eeffcf8c8ba15529cfa2674bbe637",
+    "group_metrics.csv": "e91ee60ad3082488e7f2b61f9cc1aa7f799e1885bc85c4d2261055276779cb7c",
+    "epochs.csv": "e20ed35518cfb3e110cd104632db6ea6b38b96dbbeeeac432888558bf34619d9",
+    "paired_by_seed.csv": "d2c1ffcb004a8a0e4bc2f18ccd25f05d482a03c5e24f69c6bbcd25cf979fa3b5",
+    "latency_summary.csv": "46fdcffd5bc6a7b5c9af9d07627291e89de39f0d63ac95c0e1fd63c7426cd86d",
+    "paired_scenarios.csv": "c9bf920cde5ae16d6b01b524da5a5d1fad1761d125384f017fdb27d6c4fa82bd",
+    "error_decision_counts.csv": "2731f46b5ebb40238eefc42be58ba42e2bf6eb73e71ec045c74491ab73adf5bc"
+  },
+  "outputs_sha256": {
+    "figures/office_gru_adaptation_error_diagnostics.pdf": "c233b7adc8ebf7976e79a7a83a8a325034b6350c958e90dbcc2611f096dd69a2",
+    "figures/office_gru_adaptation_error_diagnostics.png": "112d58b5a42435607995cb1c1d73cb0422e0fd57ed951eeefe171faba55fc993",
+    "figures/office_gru_adaptation_overview.pdf": "af0eaa7b3edd377b6b89017c56e25636ea78d59bccf523e407be7e8adb3030a5",
+    "figures/office_gru_adaptation_overview.png": "78e398dc9ddf6d074c74a4d06c38edf7130e889c50e0de205a74a4d3e8f97a91"
+  }
+}

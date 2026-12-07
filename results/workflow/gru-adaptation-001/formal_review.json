@@ -1,0 +1,41 @@
+{
+  "task_id": "CH4-GRU-001",
+  "run_id": "gru-adaptation-001",
+  "input_version": "e1eb10eb1e66d82ecf07565088d57b1ad8465150",
+  "stage": "run",
+  "feedback_id": null,
+  "verdict": "PASS",
+  "producer": "executor/executor",
+  "reviewer": "critic/critic",
+  "native_reviewer": "/root/critic",
+  "plan_sha256": "9744ee91103c0d9cec44aaa22b58d9605d207f46e2c6695f870da9d12c941cfb",
+  "scope": "formal synthetic office-ticket run. Chapter 3 radar parity is separately blocked.",
+  "subjects": {
+    "results/workflow/gru-adaptation-001/formal/config.json": "25a7b1f451cf23f47486e6aff24a7a0f86dc91faaaa0aec8f14001edd57ce015",
+    "results/workflow/gru-adaptation-001/formal/manifest.json": "ec65b11da4d2b7a7edec677f4935fe033c5e8d705f63aed762280743390d16da",
+    "results/workflow/gru-adaptation-001/formal/summary.csv": "00e0779516ecf9edbaa31d21911a7f2c118eeffcf8c8ba15529cfa2674bbe637",
+    "results/workflow/gru-adaptation-001/formal/metrics_by_seed.csv": "932f7472e0c3d159b567f3923976f1cfec98f4c196484e716a559d57e9128fcc",
+    "results/workflow/gru-adaptation-001/formal/stability.json": "caed9702d29a95f245ddd2131ae0e9f684db901e8e9cf7496a2effaec5aa2813",
+    "results/workflow/gru-adaptation-001/formal/paired_by_seed.csv": "d2c1ffcb004a8a0e4bc2f18ccd25f05d482a03c5e24f69c6bbcd25cf979fa3b5",
+    "results/workflow/gru-adaptation-001/formal/paired_summary.csv": "249e47ccbc9df6629b0f82fe659b0e2c17182984f4c8fc8cf1a80199ac4f9708",
+    "results/workflow/gru-adaptation-001/formal/group_metrics.csv": "e91ee60ad3082488e7f2b61f9cc1aa7f799e1885bc85c4d2261055276779cb7c",
+    "results/workflow/gru-adaptation-001/formal/error_decision_counts.csv": "2731f46b5ebb40238eefc42be58ba42e2bf6eb73e71ec045c74491ab73adf5bc",
+    "results/workflow/gru-adaptation-001/formal/runtime.json": "5f61ad445afdd8ae4aef4671be6739ef0b7f9e9afcf030b8ecaf3df831bb1f87",
+    "results/workflow/gru-adaptation-001/formal/audit.json": "9abda5716726aef001fe2cbbbe417959dee7d8adbaf8d802186fc1334d270401",
+    "results/workflow/gru-adaptation-001/formal/logs/verify.stdout.log": "e9064264aa9623fb954a3f83490c0caf1ea0c2b2bb3e6986ba4b6dd655e700cd",
+    "results/workflow/gru-adaptation-001/formal/logs/formal_report.json": "0e705d5c8e0ca5c37259e00b20a204d14d4b38192c2271dc3cd99f1989b452e0",
+    "results/workflow/gru-adaptation-001/formal/logs/figure_manifest.json": "12ae079ff1144174c8b72e689ad70a98c1f1a8f42147581cb2f9d93aa2f1f83a",
+    "results/workflow/gru-adaptation-001/formal/logs/evidence_manifest.json": "88c500b499644cdfe3008b3525d464f8f430e7060943217ba0ba99e2c76fd8ad",
+    "results/workflow/gru-adaptation-001/formal/figures/office_gru_adaptation_error_diagnostics.pdf": "c233b7adc8ebf7976e79a7a83a8a325034b6350c958e90dbcc2611f096dd69a2",
+    "results/workflow/gru-adaptation-001/formal/figures/office_gru_adaptation_error_diagnostics.png": "112d58b5a42435607995cb1c1d73cb0422e0fd57ed951eeefe171faba55fc993",
+    "results/workflow/gru-adaptation-001/formal/figures/office_gru_adaptation_overview.pdf": "af0eaa7b3edd377b6b89017c56e25636ea78d59bccf523e407be7e8adb3030a5",
+    "results/workflow/gru-adaptation-001/formal/figures/office_gru_adaptation_overview.png": "78e398dc9ddf6d074c74a4d06c38edf7130e889c50e0de205a74a4d3e8f97a91"
+  },
+  "checks": [
+    "Standalone corrected verifier exited 0. All 322,560 time rows, 1,935,360 main actions and 630 exact historical control metrics checked. Maximum Float64 sum deviation 1.864391379058361e-7 at 2e-7.",
+    "Independent NumPy W4 plus bare Torch GRU and Actor replay matched 42,240 fills, 322,560 candidate probability vectors and 1,612,800 archived control choices. Confirmed 0% / visible pass-through, both category masking arms and causal perturbations.",
+    "Validation minima at epochs 18/16/16 and stops at 26/20/24. Verified 23 archive hashes, 11 sources and 26 formal manifest hashes including each original raw data and weight pair.",
+    "Independently recomputed 1,008 case metrics, 23,184 subgroup rows, 13,608 error/decision rows, 180 paired aggregates and 72 latency groups. Stable superiority false in both arms.",
+    "Verified 47 log and figure envelope hashes, seven plot input tables, two plotting source hashes, final plots and both one-page PDFs."
+  ]
+}

@@ -51,7 +51,7 @@ def paired_accuracy(ax, rows):
                        color=COLOR[arm], alpha=0.65, zorder=3)
             ax.scatter(np.mean(deltas), i + offset, s=41, linewidth=1,
                        facecolors="none", edgecolors=COLOR[arm], zorder=4)
-    ax.set(title="Residual GRU versus each control", xlabel="Missing accuracy change (percentage points)",
+    ax.set(title="Residual GRU versus imputation controls", xlabel="Missing accuracy change (percentage points)",
            yticks=y, yticklabels=[METHOD_LABEL[m] for m in refs], ylim=(len(y) - 0.5, -0.5))
     style(ax)
 
