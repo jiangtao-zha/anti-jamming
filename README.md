@@ -2,6 +2,25 @@
 
 本项目包含雷达信号仿真、干扰与抗干扰模块、统一的离线评测，以及基于 PPO 的决策试验。各模块通过统一适配器组合测试，生成的样本和评分用于后续的单步与多步决策对照。
 
+## 多 Agent 工作流
+
+在本分支的检出目录打开 Codex，提交一条任务即可启动。
+
+> 按 AGENTS.md 用原生 Planner、Executor 和 Critic 完成接下来的仿真任务。运行独立验收并记录结果。任务是……
+
+主线程负责调度。角色定义位于 `.codex/agents/`。进度分别写入 TASK.md、PLAN.md、FEEDBACK.json、LESSONS.md 和 RESULT.md。工具使用项目已有的 Python 环境，启动入口要求 Python 3.11 以上。
+
+```sh
+.venv/bin/python -B -m scripts.agent_workflow --help
+.venv/bin/python -B -m scripts.agent_workflow check --final
+.venv/bin/python -B -m scripts.workflow_ticket_pilot verify --reviewer critic/replay --feedback-id F-001
+.venv/bin/python -B -m unittest discover -s tests -v
+```
+
+对新任务，Orchestrator 在 TASK.md 写入新的 Task ID、Run ID、输入提交与预算，然后运行 `agent_workflow init`。Planner 起草后，独立审查者给出包含 TASK.md 与 PLAN.md 指纹的证据，Orchestrator 用 `approve-plan` 登记。Executor 执行计划中的固定命令。Orchestrator 用 `open`、`transition` 路由反馈，复验通过后以 `accept` 登记最终证据。运行证据保存在 `results/workflow/<run-id>/`。[协议](AGENTS.md) · [试点结果](RESULT.md)
+
+本次试点沿用原有独立工单仿真。各阶段的记录和验证数据可由上述命令复核。
+
 ## 项目结构
 
 | 路径 | 内容 |
