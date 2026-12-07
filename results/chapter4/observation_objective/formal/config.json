@@ -1,0 +1,173 @@
+{
+  "benchmark": "office ticket routing",
+  "profile": "formal",
+  "code_commit": "9c6fe61d7eedd8a0bdd31a6b40e522759e6ecf07",
+  "ppo_episodes": 1000,
+  "ppo_update_interval": 8,
+  "seed_pairs": [
+    0,
+    1,
+    2
+  ],
+  "seed_ids": [
+    41017,
+    41959,
+    42863
+  ],
+  "methods": [
+    "full",
+    "zero",
+    "locf",
+    "gru",
+    "task_gru"
+  ],
+  "observation": [
+    "partial",
+    "complete"
+  ],
+  "scenarios": [
+    {
+      "mode": "complete",
+      "rate": 0,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.1,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.2,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.3,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.5,
+      "block": 0
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 8
+    },
+    {
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.2,
+      "block": 8
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 8
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 8
+    }
+  ],
+  "gru": {
+    "min_epochs": 16,
+    "patience": 8,
+    "relative_improvement": 0.001,
+    "enabled": true,
+    "max_epochs": 48,
+    "window": 4,
+    "hidden": 32,
+    "learning_rate": 0.002,
+    "batch_size": 256,
+    "objective": "feature_mse + correct_desk_cross_entropy",
+    "feature_coefficient": 1.0,
+    "classification_coefficient": 1.0
+  },
+  "archived_inputs_sha256": {
+    "41017": {
+      "results/chapter4/formal/seed-41017/trajectories_and_masks.npz": "d41a832c3f3be524bac35b6193fab4660e2618785cf3b04301044ae20998ef94",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41017/complete_cppo.pt": "30281dccd9a645b5386be30a5ac9f35663ada899075ee2665fdfb803e3ef3f02",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41017/gru.pt": "31487e97113c81054edd30b38e7fc62d62d76e59711fbc4027fb50feb781c75f",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41017/gru_training.csv": "81834887942757e86675067c0e4d29289d5ec95b47077a0e3c6a8716b9a46d79"
+    },
+    "41959": {
+      "results/chapter4/formal/seed-41959/trajectories_and_masks.npz": "30dc688e28b7acee135ee9ad0c8042c34c1166a41c118fff50ef896ea3023444",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41959/complete_cppo.pt": "c87e5b1c38b1b19355cd6b8ffc5249a0473d8626deebcd0369b84ec2d3e4c506",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41959/gru.pt": "7d3ee518c547a1729274d6fabb41f6e72edec79eb538704734dc6e9bade33df7",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-41959/gru_training.csv": "8cf8cc24754aa3b71bfcbcbe95c3d56043551d22765ed800c49fad0ac8341fb6"
+    },
+    "42863": {
+      "results/chapter4/formal/seed-42863/trajectories_and_masks.npz": "25b722c38986a0a06cecbddd6a067894b77e76278ef388062bb1cf2e451326b9",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-42863/complete_cppo.pt": "bdf8032e1d26fdc024e195155a4bc19e839ec83247855d47d339be7af51117fd",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-42863/gru.pt": "471d43466706d0722e76cd177a0c3be9d8e5cf34421591f5a7fbf5f37bc51720",
+      "results/chapter4/supplement/formal/ep-1000_update-08/seed-42863/gru_training.csv": "daa4307cae5a27cdf1d367d22edad7150f502b828bbfaf83e7c4666ac0003dc0"
+    }
+  },
+  "torch": "2.12.0",
+  "numpy": "2.4.5",
+  "slices": "use all archived training, validation and testing episodes for each chosen seed",
+  "checkpoint_selection": "minimum validation objective; no test-based selection"
+}
