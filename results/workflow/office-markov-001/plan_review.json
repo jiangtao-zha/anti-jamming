@@ -1,0 +1,19 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+  "stage": "plan",
+  "producer": "planner/markov_planner",
+  "reviewer": "critic/markov_critic",
+  "verdict": "PASS",
+  "feedback_id": null,
+  "checks": [
+    "Archived symmetric generator, office desk rules and interval-16 optimizer settings",
+    "Directed shared switch mask and valid stationary age weights and dwell",
+    "Bayes clock comparator, heldout causal targets, paired fits and falsifiable probability counterexample"
+  ],
+  "subjects": {
+    "TASK.md": "b6a120828ecce2bf7bf8edd7642970a0af34c509bc13ac0345deb51e366e2967",
+    "PLAN.md": "35562196857b0b14f74db27b7e459ce47b44e9cf08f72b50a92164862217d895"
+  }
+}
