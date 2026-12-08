@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "stationary_verified": [
+    "C",
+    "D",
+    "E"
+  ],
+  "test_episodes": 191,
+  "mask_repeats": 5,
+  "environments": {
+    "D": [
+      {
+        "seed": 41017,
+        "score_entries": 2933760,
+        "verified_checkpoints": [
+          {
+            "observation": "shared",
+            "epoch": 47,
+            "validation_feature_mse": 2.4807830068800185,
+            "checkpoint_sha256": "25e897181a3d7caaaa4aa72e883290d20733ca25b63192d67b80d696d81638d7"
+          },
+          {
+            "observation": "partial",
+            "epoch": 48,
+            "validation_feature_mse": 2.3412656201256645,
+            "checkpoint_sha256": "88d2369cb26affa13919af9ea13637039e1be803e5c1abdd7c4b43b6e6da090f"
+          },
+          {
+            "observation": "complete",
+            "epoch": 37,
+            "validation_feature_mse": 2.3630469216240777,
+            "checkpoint_sha256": "296d54755a370ffc2753ec208529940f2ad2f38f66b977cfc7697a3b65277b4e"
+          }
+        ],
+        "switch_after_visible_step": {
+          "eligible_switch_events": 8212,
+          "previous_category_correct_desk_counts": {
+            "partial": {
+              "full": 0,
+              "zero": 1633,
+              "locf": 8212,
+              "gru": 6569,
+              "task_gru": 3693,
+              "markov": 1813
+            },
+            "complete": {
+              "full": 0,
+              "zero": 1712,
+              "locf": 8212,
+              "gru": 6659,
+              "task_gru": 3328,
+              "markov": 1816
+            }
+          }
+        }
+      },
+      {
+        "seed": 41959,
+        "score_entries": 2933760,
+        "verified_checkpoints": [
+          {
+            "observation": "shared",
+            "epoch": 48,
+            "validation_feature_mse": 2.723987505171034,
+            "checkpoint_sha256": "6c6c06cb4df7a9f277e7280e6a95113d28028fab5c2cf12850d23a7f9694946b"
+          },
+          {
+            "observation": "partial",
+            "epoch": 48,
+            "validation_feature_mse": 2.537269549899631,
+            "checkpoint_sha256": "327c40673ef8a5a525690a1afa22806c747ac2cb32acd53c71383e2b77691914"
+          },
+          {
+            "observation": "complete",
+            "epoch": 42,
+            "validation_feature_mse": 2.5866291364034018,
+            "checkpoint_sha256": "0608033f6147b3eab9e4988ebc77855e3e66709671b1bf43680060dbe96bddff"
+          }
+        ],
+        "switch_after_visible_step": {
+          "eligible_switch_events": 8212,
+          "previous_category_correct_desk_counts": {
+            "partial": {
+              "full": 0,
+              "zero": 1700,
+              "locf": 8212,
+              "gru": 6557,
+              "task_gru": 4507,
+              "markov": 3136
+            },
+            "complete": {
+              "full": 0,
+              "zero": 1776,
+              "locf": 8212,
+              "gru": 6558,
+              "task_gru": 3588,
+              "markov": 3138
+            }
+          }
+        }
+      },
+      {
+        "seed": 42863,
+        "score_entries": 2933760,
+        "verified_checkpoints": [
+          {
+            "observation": "shared",
+            "epoch": 46,
+            "validation_feature_mse": 2.5989919662475587,
+            "checkpoint_sha256": "15e0076169e36e0971f1b17112418733d2b48036dd1436c3f88abdc3e37e5ad9"
+          },
+          {
+            "observation": "partial",
+            "epoch": 41,
+            "validation_feature_mse": 2.629890357123481,
+            "checkpoint_sha256": "193205ff6c74b29dc6f2c6ce0160cb44b4a334a201559076d0f863a78fa85c2c"
+          },
+          {
+            "observation": "complete",
+            "epoch": 41,
+            "validation_feature_mse": 2.6141963640848798,
+            "checkpoint_sha256": "bb9a0ff5f919187acaf99eba71d0c80a05c2f0fa7c26331cb5e97654985f4ffe"
+          }
+        ],
+        "switch_after_visible_step": {
+          "eligible_switch_events": 8212,
+          "previous_category_correct_desk_counts": {
+            "partial": {
+              "full": 76,
+              "zero": 104,
+              "locf": 6618,
+              "gru": 3998,
+              "task_gru": 3856,
+              "markov": 1501
+            },
+            "complete": {
+              "full": 76,
+              "zero": 1776,
+              "locf": 6618,
+              "gru": 4044,
+              "task_gru": 3640,
+              "markov": 1505
+            }
+          }
+        }
+      }
+    ],
+    "E": [
+      {
+        "seed": 41017,
+        "score_entries": 2933760,
+        "verified_checkpoints": [
+          {
+            "observation": "shared",
+            "epoch": 47,
+            "validation_feature_mse": 1.9816890875498454,
+            "checkpoint_sha256": "70e118e919f73959b26f26aad0932fbc1552bd413e3d6cca69636e7281fbb031"
+          },
+          {
+            "observation": "partial",
+            "epoch": 45,
+            "validation_feature_mse": 2.023962582482232,
+            "checkpoint_sha256": "fc7b6f3791cb1e40679b9e4e4e68fced6e81704a77bc914dd319fe2c54f3cd41"
+          },
+          {
+            "observation": "complete",
+            "epoch": 46,
+            "validation_feature_mse": 2.034891653060913,
+            "checkpoint_sha256": "d2e380555deb0eaf80f154f89808508b60a281ff1cee1e7d8b26da08f0aea0fa"
+          }
+        ],
+        "switch_after_visible_step": {
+          "eligible_switch_events": 7298,
+          "previous_category_correct_desk_counts": {
+            "partial": {
+              "full": 0,
+              "zero": 625,
+              "locf": 7298,
+              "gru": 4486,
+              "task_gru": 3233,
+              "markov": 2201
+            },
+            "complete": {
+              "full": 0,
+              "zero": 1613,
+              "locf": 7298,
+              "gru": 4501,
+              "task_gru": 3451,
+              "markov": 2202
+            }
+          }
+        }
+      },
+      {
+        "seed": 41959,
+        "score_entries": 2933760,
+        "verified_checkpoints": [
+          {
+            "observation": "shared",
+            "epoch": 47,
+            "validation_feature_mse": 2.472041940689087,
+            "checkpoint_sha256": "bdc2ebba21752a880241cad35edecd7f18e1c70abe0c669f06c00286155bee72"
+          },
+          {
+            "observation": "partial",
+            "epoch": 45,
+            "validation_feature_mse": 2.4400842666625975,
+            "checkpoint_sha256": "2f61c5a0372f5b008696acd6a0db56848d7ecf0c5a8effb542373f5e345bce43"
+          },
+          {
+            "observation": "complete",
+            "epoch": 48,
+            "validation_feature_mse": 2.4658542103237577,
+            "checkpoint_sha256": "db25c09872de9f6792ce851abba289d46fb4dda9add5c20c332cfb312b76616a"
+          }
+        ],
+        "switch_after_visible_step": {
+          "eligible_switch_events": 7298,
+          "previous_category_correct_desk_counts": {
+            "partial": {
+              "full": 0,
+              "zero": 1432,
+              "locf": 7298,
+              "gru": 6384,
+              "task_gru": 3393,
+              "markov": 2235
+            },
+            "complete": {
+              "full": 0,
+              "zero": 1432,
+              "locf": 7298,
+              "gru": 6391,
+              "task_gru": 4139,
+              "markov": 2235
+            }
+          }
+        }
+      },
+      {
+        "seed": 42863,
+        "score_entries": 2933760,
+        "verified_checkpoints": [
+          {
+            "observation": "shared",
+            "epoch": 47,
+            "validation_feature_mse": 2.549012327194214,
+            "checkpoint_sha256": "a71fc21dce5f6ef3bf253b799e48bb12fec2883e4c3727e07afa43c5a6b45d2b"
+          },
+          {
+            "observation": "partial",
+            "epoch": 44,
+            "validation_feature_mse": 2.6170369254218206,
+            "checkpoint_sha256": "f4bc5e5a979acaf0f5e46f04f2cbfd0f5acba7a0dda898d3cdb510628ed4c0f3"
+          },
+          {
+            "observation": "complete",
+            "epoch": 29,
+            "validation_feature_mse": 2.648147201538086,
+            "checkpoint_sha256": "d8bdbeec8eb75f410b72182b4a83744745e05bc486071a262241b56da7192ea5"
+          }
+        ],
+        "switch_after_visible_step": {
+          "eligible_switch_events": 7298,
+          "previous_category_correct_desk_counts": {
+            "partial": {
+              "full": 0,
+              "zero": 0,
+              "locf": 5893,
+              "gru": 4899,
+              "task_gru": 3519,
+              "markov": 1743
+            },
+            "complete": {
+              "full": 0,
+              "zero": 1432,
+              "locf": 5893,
+              "gru": 4989,
+              "task_gru": 4152,
+              "markov": 1744
+            }
+          }
+        }
+      }
+    ]
+  },
+  "seconds": 12.356952207861468
+}

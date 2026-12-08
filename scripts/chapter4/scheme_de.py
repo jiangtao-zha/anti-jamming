@@ -149,6 +149,8 @@ def execute(profile_name, output):
 def verify_dynamics(directory):
     packed = study.read_json(directory / "dynamics.json")["reports"]
     records = supplement.read_csv(directory / "history_prediction.csv")
+    durations = supplement.read_csv(directory / "run_lengths.csv")
+    transitions = supplement.read_csv(directory / "empirical_transitions.csv")
     with np.load(directory / "stationary_states.npz", allow_pickle=False) as raw:
         for name in dynamics.ENVIRONMENTS:
             model = dynamics.kernel(name)
@@ -164,6 +166,19 @@ def verify_dynamics(directory):
             test = paths["test"]
             np.testing.assert_allclose(packed[name]["empirical_switch_rate"], (test[:, 1:] != test[:, :-1]).mean(),
                                        atol=1e-14, rtol=0)
+            duration_rows, counts = dynamics.duration_rows(model, test)
+            for field, value in counts.items():
+                np.testing.assert_allclose(packed[name][field], value, atol=1e-13, rtol=0)
+            for a, b in zip([r for r in durations if r["environment"] == name], duration_rows, strict=True):
+                controls.require(a["length"] == str(b["length"]), "Archived run-length bin differs")
+                for field in ("theory", "simulated"):
+                    np.testing.assert_allclose(float(a[field]), b[field], atol=1e-13, rtol=0)
+            for row in (r for r in transitions if r["environment"] == name):
+                source, target = int(row["from_category"]), int(row["to_category"])
+                old = test[:, :-1] == source
+                hits = int((old & (test[:, 1:] == target)).sum())
+                controls.require(hits == int(row["count"]), "Archived transition count differs")
+                np.testing.assert_allclose(float(row["empirical_conditional"]), hits / old.sum(), atol=1e-13, rtol=0)
             archived = [row for row in records if row["environment"] == name]
             derived = dynamics.prediction_rows(model, paths["frequency_fit"], test)
             for a, b in zip(archived, derived, strict=True):
@@ -247,7 +262,7 @@ def main():
         report = verify(args.output, args.dynamics)
         if args.report:
             run.write_json(args.report, report)
-        print(f"PASS: C/D/E dynamics and {len(report['environments']['D'])} fits per D/E pair; "
+        print(f"PASS: C/D/E dynamics and {len(report['environments']['D'])} paired seeds per D/E environment; "
               f"{report['seconds']:.2f}s", flush=True)
 
 

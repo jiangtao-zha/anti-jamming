@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "stationary_verified": [
+    "C",
+    "D",
+    "E"
+  ],
+  "test_episodes": 191,
+  "mask_repeats": 5,
+  "environments": {
+    "D": [
+      {
+        "seed": 41017,
+        "score_entries": 2933760,
+        "verified_checkpoints": [
+          {
+            "observation": "shared",
+            "epoch": 1,
+            "validation_feature_mse": 6.097582361433241,
+            "checkpoint_sha256": "3809aa016d83f91286872e3756e5314dd2bd4c1dd25abe40f7c32ae0dcdf196a"
+          },
+          {
+            "observation": "partial",
+            "epoch": 1,
+            "validation_feature_mse": 6.228794860839844,
+            "checkpoint_sha256": "b553e36847c9beea89dd0d411e8f3bac8498200db989bb6e18bf196f616f4709"
+          },
+          {
+            "observation": "complete",
+            "epoch": 1,
+            "validation_feature_mse": 6.229623211754693,
+            "checkpoint_sha256": "80bcfc05e3d34e52cb181b3ff45774169a0a5f50f2e1d98b53b08d9f37fb93d1"
+          }
+        ],
+        "switch_after_visible_step": {
+          "eligible_switch_events": 8212,
+          "previous_category_correct_desk_counts": {
+            "partial": {
+              "full": 0,
+              "zero": 1633,
+              "locf": 8212,
+              "gru": 3228,
+              "task_gru": 7505,
+              "markov": 1813
+            },
+            "complete": {
+              "full": 0,
+              "zero": 1712,
+              "locf": 8212,
+              "gru": 3229,
+              "task_gru": 8107,
+              "markov": 1816
+            }
+          }
+        }
+      }
+    ],
+    "E": [
+      {
+        "seed": 41017,
+        "score_entries": 2933760,
+        "verified_checkpoints": [
+          {
+            "observation": "shared",
+            "epoch": 1,
+            "validation_feature_mse": 6.263705582088894,
+            "checkpoint_sha256": "377235aa084c71cc01279e094f46f236d5a0fe8146eb8a88d20d6f377dddedea"
+          },
+          {
+            "observation": "partial",
+            "epoch": 1,
+            "validation_feature_mse": 6.411270512474908,
+            "checkpoint_sha256": "e471e067ab1dfa1b76a6240d758a65a24907cfce3840014c86efd1d3682c8e67"
+          },
+          {
+            "observation": "complete",
+            "epoch": 1,
+            "validation_feature_mse": 6.412901306152344,
+            "checkpoint_sha256": "be1639d417cc6a788e5d310d41cc667d1c366483999075f5f01096ac318b96cf"
+          }
+        ],
+        "switch_after_visible_step": {
+          "eligible_switch_events": 7298,
+          "previous_category_correct_desk_counts": {
+            "partial": {
+              "full": 0,
+              "zero": 625,
+              "locf": 7298,
+              "gru": 2145,
+              "task_gru": 6426,
+              "markov": 2201
+            },
+            "complete": {
+              "full": 0,
+              "zero": 1613,
+              "locf": 7298,
+              "gru": 1830,
+              "task_gru": 6233,
+              "markov": 2202
+            }
+          }
+        }
+      }
+    ]
+  },
+  "seconds": 4.248595833079889
+}

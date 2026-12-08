@@ -1,0 +1,213 @@
+{
+  "scope": "synthetic office tickets",
+  "argv": "/Users/jiangtao/anti_jamming/results/local_git/chapter4-office-d-e-gru/scripts/chapter4/scheme_de.py run --profile formal results/chapter4/office_d_e/formal",
+  "profile": "formal",
+  "commit": "bd1b1734f4760324546b8db6ed7e2776c7ed7735",
+  "versions": {
+    "python": "3.12.13",
+    "torch": "2.12.0",
+    "numpy": "2.4.5",
+    "matplotlib": "3.10.9"
+  },
+  "baseline_files_sha256": {
+    "results/workflow/office-c-1000-001/formal/manifest.json": "c8fa715a2327ec760331d76b9bb4dd80c0d265aaab22456f6acaa60ba8f709a5",
+    "results/workflow/office-c-1000-001/formal/metadata.json": "fb47ee22a31bb2a614053f949945ad6429a6b77248bca833085a9af55c1b43d2",
+    "scripts/office_markov_dynamics.py": "5be1a7351fdc69022dce3432397fafa2377f36d86688a81696c9fcd71003afad",
+    "scripts/benchmark_ticket_routing.py": "7d924a66ae5263bdce99a47a8bda285686939b3ae17b93fe0585a814621e3807",
+    "scripts/chapter4/baseline.py": "10f41316c9b5afa55024f2625a73c346bbb4b1d43115b18b5329d624cdae1b30",
+    "results/decision_training/office_600ep/run_project_models.py": "7cd7b16b79b3d76d6626416cfe7dcf98787cbab4a171aafd38ce3107d2cd1a2a",
+    "rl_framework/config.py": "72683f38d2a377fbffb6706de7e9ae056ce31a9cd2c446f355b41ca9e15851d5",
+    "rl_framework/ppo_agent.py": "8e2315333aa33b6dfdb20a4d7cc156b967500fd71b7a22271d359d1455f48a3d",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--holdout-9101.npz": "7e5e3eb0c7d43bd88285cfbc7e1849daead4e8b13797ec17f610a2113799169d",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--holdout-9102.npz": "9c2d8ff888d4265de4fc0734afd2f821e95677ee35a36afb8437673c8bd03089",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--holdout-9103.npz": "3e1656705e2044516bdf4ec98bf074bddddda048767ed73a0266d79611ecfed5",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--train-1701.npz": "32cb04f74aed0992f993bae4600fb99d09609f3cd89c8b3924286b6237227d01",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--train-1702.npz": "2cbd1a7f763208314ba448d40c9111c5fe90d1637595e186085fa53a5185c353",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--train-1703.npz": "24928aa3d6a215b24e00e77fcb643a5f6744ab91d7414922340e905c08a65a4f",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/complete_cppo.pt": "acf2f4eafee764f76638b9db86175f9d368b4045e4cf44f17db935ca67e2f072",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/policy_probabilities.npy": "1902df7ae5273391cc34bcd5649a0bc56b0e012e69c20d79c4de07fbc586dc84",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/complete_cppo.pt": "0144599634776ec559d5813dc6ea95b39a356d00621893542f22f2b41edca624",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/policy_probabilities.npy": "9620149705a8c5da33109dd087ca9b5c40f64a35f2c593e843561c680354dd22",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/complete_cppo.pt": "f2748905bc9d76c4a31b4f9fcc7b807cce5465e18d059991a25f2cc9c1113b9e",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/policy_probabilities.npy": "c34297263902ee38638bacf4ff131f85c44bf3f2a3b4c6b0ed09ee0f3dc7da89"
+  },
+  "baseline_train_episodes": 1000,
+  "baseline_update_interval": 8,
+  "C_mask_source_sha256": "08bc0e816250949129c2fbc0c11d3cc12d80886473dadbeb488524e63e3d2c88",
+  "frozen_policies": [
+    {
+      "path_seed": 1701,
+      "init_seed": 42,
+      "gru_seed": 41017,
+      "archived_holdout_correct": 3072,
+      "archived_holdout_steps": 3072,
+      "archived_switch_correct": 838,
+      "archived_switch_steps": 838,
+      "state_sha256": "20d190fb6058f776901190f2474c182ab310aab2f5e891811e88eeaec700e642"
+    },
+    {
+      "path_seed": 1702,
+      "init_seed": 43,
+      "gru_seed": 41959,
+      "archived_holdout_correct": 3072,
+      "archived_holdout_steps": 3072,
+      "archived_switch_correct": 838,
+      "archived_switch_steps": 838,
+      "state_sha256": "890202fd9796c6e993585506705f15eabf3e40659088430bc3b4312c9c9dedd4"
+    },
+    {
+      "path_seed": 1703,
+      "init_seed": 44,
+      "gru_seed": 42863,
+      "archived_holdout_correct": 2458,
+      "archived_holdout_steps": 3072,
+      "archived_switch_correct": 670,
+      "archived_switch_steps": 838,
+      "state_sha256": "1580a9b747b2475ef903c5c244b950800ada781a4276091899be42dd9b944385"
+    }
+  ],
+  "environments": [
+    "D",
+    "E"
+  ],
+  "observation": [
+    "partial",
+    "complete"
+  ],
+  "methods": [
+    "full",
+    "zero",
+    "locf",
+    "gru",
+    "task_gru",
+    "markov"
+  ],
+  "scenarios": [
+    {
+      "mode": "complete",
+      "rate": 0,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.1,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.3,
+      "block": 0
+    },
+    {
+      "mode": "random",
+      "rate": 0.5,
+      "block": 0
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 8
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 8
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 1
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 2
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 4
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 8
+    }
+  ],
+  "gru": {
+    "pairs": [
+      0,
+      1,
+      2
+    ],
+    "ppo_episodes": 1000,
+    "split_episodes": [
+      100,
+      80
+    ],
+    "epochs": 48,
+    "batch_size": 256,
+    "window": 8,
+    "hidden": 32,
+    "learning_rate": 0.002,
+    "variant": [
+      {
+        "key": "gru",
+        "window": 8,
+        "mask": false,
+        "gap": false
+      },
+      {
+        "key": "task_gru",
+        "window": 8,
+        "mask": false,
+        "gap": false
+      }
+    ],
+    "stop": {
+      "min_epochs": 16,
+      "patience": 8,
+      "relative_improvement": 0.001
+    },
+    "selection": "minimum validation objective",
+    "task_objective": "MSE + department CE with unit weights"
+  },
+  "raw_trace_axes": [
+    "observation",
+    "scenario",
+    "method",
+    "mask schedule/episode",
+    "step"
+  ],
+  "evaluation": "shared masks and fixed CPPO policies; posterior mean frozen feature for analytic predictor"
+}
