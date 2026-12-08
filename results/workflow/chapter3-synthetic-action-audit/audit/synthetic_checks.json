@@ -1,0 +1,45 @@
+{
+  "synthetic_status": "PASS",
+  "radar_restoration_status": "BLOCKED",
+  "radar_runs": 0,
+  "numeric": {
+    "scope": "synthetic scalar and categorical fixtures",
+    "seed": 20261208,
+    "samples": 8192,
+    "rounded_endpoint_samples": 20,
+    "legacy_unchanged_ratio_outside_clip": 54,
+    "retained_latent_ratio_outside_clip": 0,
+    "maximum_interior_log_density_error": 2.0265579223632812e-06,
+    "legacy_std_for_scale_4": 2.0,
+    "explicit_std_for_scale_4": 4.0,
+    "gradient_norms": {
+      "route_logits": 0.09719783812761307,
+      "latent_mean": 0.29836493730545044,
+      "latent_log_scale": 0.23315732181072235
+    },
+    "disposable_adam_steps": [
+      1,
+      1,
+      1
+    ]
+  },
+  "fixed_office_defaults": [
+    {
+      "case": "short request",
+      "fraction": 0.75,
+      "budget": 7.0,
+      "consumed": 3.0,
+      "complete": 1,
+      "reward": 0.85
+    },
+    {
+      "case": "long request",
+      "fraction": 0.75,
+      "budget": 7.0,
+      "consumed": 7.0,
+      "complete": 1,
+      "reward": 0.6499999999999999
+    }
+  ],
+  "scanned_synthetic_budget_values": 21
+}
