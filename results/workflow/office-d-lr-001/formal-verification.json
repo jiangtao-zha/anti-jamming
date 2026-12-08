@@ -1,0 +1,453 @@
+{
+  "passed": true,
+  "archive_fits_reused": 18,
+  "new_fits": [
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "8aa226750dc2a65151df764eb7f0d009f353f302aa10cf041cb2d016f53dfee8",
+      "chapter4_load_frozen_pair": 0,
+      "ppo_updates": 6000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "0821982355e048d0256063cb13ad92424802c079aaa3b1455eccc1511f525eae",
+      "ppo_updates": 6000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "49ceab84ad6e139fd3c7dd2cc3f986ff3b77ca3a887a25d0f4694e83adf7cac4",
+      "chapter4_load_frozen_pair": 1,
+      "ppo_updates": 6000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "93026a23eaf16200c953791267bf56b34fe178924d2b1e75c3a4bba254d9b278",
+      "ppo_updates": 6000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "3ac6583b96075662c93b4ddf103a7b723bfc1aa1f7f6485e3b386ecf046b2ad9",
+      "chapter4_load_frozen_pair": 2,
+      "ppo_updates": 6000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "4ec8b2240f7d460082bb2aa6319ef2bf9130ab1d7f51f12bafb80a70ba5c8191",
+      "ppo_updates": 6000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "bfcb1b6e0bea401c25cd19a68a796726ecc40cd39a6b0ccd858518b8352a588f",
+      "chapter4_load_frozen_pair": 0,
+      "ppo_updates": 3000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "625286ffb9be4f4d56f613bcaca52580645accde1ae392ea0dd7daae6c934680",
+      "ppo_updates": 3000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "5742e1c2171697cf8c3a07657b44bb3e5c1fdf8df8ef42dfb7d85015a7f8a85e",
+      "chapter4_load_frozen_pair": 1,
+      "ppo_updates": 3000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "80f95ac913bb43b1633ff7d1bafd03d64f6b9d121bb99a51a2035b611cab4c61",
+      "ppo_updates": 3000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "91a5fab4e941e9a01b84dc72759040769100d6a97b013444ed946a3fdc7f808c",
+      "chapter4_load_frozen_pair": 2,
+      "ppo_updates": 3000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "10dbb66e5c7fd58a403a7b397c55acde914a1a62bc1c9a4470201e6a0b827567",
+      "ppo_updates": 3000,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "e120fce08f13b16f0f5baff0ef3e2ff8779a45ee57fc4051cc0e046b75d77259",
+      "chapter4_load_frozen_pair": 0,
+      "ppo_updates": 1500,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "6dfcdd460f997d2e6c7adebd6a429860bdf3a7a755dd26cb1bf16b837a3efaf5",
+      "ppo_updates": 1500,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "4102eea32415975113799242237489311a153230f291781cf43fe5787053b734",
+      "chapter4_load_frozen_pair": 1,
+      "ppo_updates": 1500,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "827e82a045d3aa90e41706aa6db74437133ad0c6fe52a0c9440a15d600079a1c",
+      "ppo_updates": 1500,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "9f7a99b51bb80bdcda8c07a49c47cd82c4b616c9c140b776546df389cb693a6d",
+      "chapter4_load_frozen_pair": 2,
+      "ppo_updates": 1500,
+      "adam_updates": 18000
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "d5179338811d7ab52c738bca824bc842c61dc5323bb54e30e3de89abf551ca43",
+      "ppo_updates": 1500,
+      "adam_updates": 18000
+    }
+  ],
+  "optimizer_groups": [
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "seed": 42,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "seed": 42,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    },
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "seed": 43,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "seed": 43,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    },
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "seed": 44,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "seed": 44,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "seed": 42,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "seed": 42,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "seed": 43,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "seed": 43,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "seed": 44,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "seed": 44,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "seed": 42,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "seed": 42,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "seed": 43,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "seed": 43,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "seed": 44,
+      "archived_rates": [
+        0.0003,
+        0.0003
+      ],
+      "new_rates": [
+        0.0001,
+        0.0001
+      ]
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "seed": 44,
+      "archived_rates": [
+        0.0003
+      ],
+      "new_rates": [
+        0.0001
+      ]
+    }
+  ],
+  "test_steps": 3056,
+  "holdout_sha256": "df4dda0bc8b90e43f12b35a7cea495eb1a32ac08c5350d451a8c7db49ead3d0e",
+  "manifest_sha256": "16b538e4d98e7c7b6c63f91442bb8ad1d5d05e80a94c7466c48d0703dee2f42e",
+  "seconds": 1.3358021669555455
+}
