@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "test_episodes": 191,
+  "test_repeats": 5,
+  "verified_seeds": [
+    {
+      "seed": 41017,
+      "test_score_entries": 2933760,
+      "checkpoint_selection": [
+        {
+          "observation": "shared",
+          "epoch": 1,
+          "validation_feature_mse": 6.152419853210449,
+          "checkpoint_sha256": "549b329f816974d2c7e21e046d803ef0f3e3207e6e370ac4253d8f092667e7a5"
+        },
+        {
+          "observation": "partial",
+          "epoch": 1,
+          "validation_feature_mse": 6.284321435292562,
+          "checkpoint_sha256": "6af224244d41916e997ce0fc3b1fcd5f3bf02cb46d32a711561c99cc68bca8c6"
+        },
+        {
+          "observation": "complete",
+          "epoch": 1,
+          "validation_feature_mse": 6.287598514556885,
+          "checkpoint_sha256": "f518bfdd847ef7d6bd241ac29fdaffa202881368e7b7b103118826bd730c6360"
+        }
+      ]
+    }
+  ],
+  "seconds": 2.3943774588406086
+}

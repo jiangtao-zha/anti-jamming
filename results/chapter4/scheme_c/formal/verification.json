@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "test_episodes": 191,
+  "test_repeats": 5,
+  "verified_seeds": [
+    {
+      "seed": 41017,
+      "test_score_entries": 2933760,
+      "checkpoint_selection": [
+        {
+          "observation": "shared",
+          "epoch": 48,
+          "validation_feature_mse": 2.878798325856527,
+          "checkpoint_sha256": "abc71df7d264b408b108ac93921812c1b4f41b13e976a905e66ffe1c2f2a5efa"
+        },
+        {
+          "observation": "partial",
+          "epoch": 37,
+          "validation_feature_mse": 3.087343449062771,
+          "checkpoint_sha256": "ee505dc9170ebe11e74abe02c70f1bf22d7d74562874b64c20312cd14fd7e1ef"
+        },
+        {
+          "observation": "complete",
+          "epoch": 37,
+          "validation_feature_mse": 3.074724006652832,
+          "checkpoint_sha256": "431ccc3e45054f515a1ec5cf23f8c594e5f4ac58f18841950c819b1fcdb41203"
+        }
+      ],
+      "switch_after_visible_step": {
+        "eligible_switch_events": 9053,
+        "previous_category_correct_desk_counts": {
+          "partial": {
+            "full": 0,
+            "zero": 563,
+            "locf": 9053,
+            "gru": 7658,
+            "task_gru": 9053,
+            "markov": 9053
+          },
+          "complete": {
+            "full": 0,
+            "zero": 1702,
+            "locf": 9053,
+            "gru": 7662,
+            "task_gru": 9053,
+            "markov": 9053
+          }
+        }
+      }
+    },
+    {
+      "seed": 41959,
+      "test_score_entries": 2933760,
+      "checkpoint_selection": [
+        {
+          "observation": "shared",
+          "epoch": 47,
+          "validation_feature_mse": 3.1606409390767416,
+          "checkpoint_sha256": "061a222661b64f711e2e157dfd9c7f302fa431d4ab92e91dd9d8ef5500c12d86"
+        },
+        {
+          "observation": "partial",
+          "epoch": 31,
+          "validation_feature_mse": 3.320812384287516,
+          "checkpoint_sha256": "93c5a1281fed7cf6d685587c6ba96938a919b65b084b4fde0221cd7426b27a49"
+        },
+        {
+          "observation": "complete",
+          "epoch": 39,
+          "validation_feature_mse": 3.301909277174208,
+          "checkpoint_sha256": "bfc387944aa3072e6b52c2e1b6bf121bc300dd3b3fb4e7dc26890990ef220311"
+        }
+      ],
+      "switch_after_visible_step": {
+        "eligible_switch_events": 9053,
+        "previous_category_correct_desk_counts": {
+          "partial": {
+            "full": 0,
+            "zero": 1379,
+            "locf": 9053,
+            "gru": 8597,
+            "task_gru": 9053,
+            "markov": 9053
+          },
+          "complete": {
+            "full": 0,
+            "zero": 1981,
+            "locf": 9053,
+            "gru": 8605,
+            "task_gru": 9053,
+            "markov": 9053
+          }
+        }
+      }
+    },
+    {
+      "seed": 42863,
+      "test_score_entries": 2933760,
+      "checkpoint_selection": [
+        {
+          "observation": "shared",
+          "epoch": 48,
+          "validation_feature_mse": 3.038215610716078,
+          "checkpoint_sha256": "057d6839048c3ac6d00e72a2399176b930b9f7e523f07877ce92751ea4339aee"
+        },
+        {
+          "observation": "partial",
+          "epoch": 36,
+          "validation_feature_mse": 3.276206980811225,
+          "checkpoint_sha256": "f9ac009d9c374fca8fea39d7a3c55420e65f4752ca8786d4d1eac43ec6d56cd1"
+        },
+        {
+          "observation": "complete",
+          "epoch": 33,
+          "validation_feature_mse": 3.2533522076076933,
+          "checkpoint_sha256": "4fe6919b6c73c7d564626da0e8bc71da9edf6625118fa6aac971479207d0caba"
+        }
+      ],
+      "switch_after_visible_step": {
+        "eligible_switch_events": 9053,
+        "previous_category_correct_desk_counts": {
+          "partial": {
+            "full": 602,
+            "zero": 971,
+            "locf": 7235,
+            "gru": 7235,
+            "task_gru": 9053,
+            "markov": 7235
+          },
+          "complete": {
+            "full": 602,
+            "zero": 1981,
+            "locf": 7235,
+            "gru": 7235,
+            "task_gru": 9053,
+            "markov": 7235
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 5.813490625005215
+}

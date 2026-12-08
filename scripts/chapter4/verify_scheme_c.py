@@ -77,6 +77,19 @@ def verify_metrics(raw, test, masks, rows):
                         np.testing.assert_allclose(value, float(row[name]), rtol=0, atol=2e-7)
 
 
+def switch_after_visible_step(raw, categories, masks):
+    changes = categories[:, 1:] != categories[:, :-1]
+    eligible = masks[:, :, 1:] & ~masks[:, :, :-1] & changes
+    previous_desk = CORRECT_DESK[categories[:, :-1]]
+    result = {}
+    for i, observation in enumerate(study.OBSERVATIONS):
+        result[observation] = {
+            method: int(((raw["choice"][i, :, j, :, 1:] == previous_desk) & eligible).sum())
+            for j, method in enumerate(study.METHODS)
+        }
+    return {"eligible_switch_events": int(eligible.sum()), "previous_category_correct_desk_counts": result}
+
+
 def verify(root):
     started = perf_counter()
     torch.set_num_threads(1)
@@ -127,7 +140,8 @@ def verify(root):
                 "Incomplete per-seed metrics")
         verify_metrics(raw, categories, masks, rows)
         selection = verify_selection(root, seed, agent, prototypes, arrays)
-        seeds.append({"seed": seed, "test_score_entries": int(raw["choice"].size), "checkpoint_selection": selection})
+        seeds.append({"seed": seed, "test_score_entries": int(raw["choice"].size), "checkpoint_selection": selection,
+                      "switch_after_visible_step": switch_after_visible_step(raw, categories, masks)})
     return {"passed": True, "test_episodes": len(arrays["test_category"]),
             "test_repeats": study.TEST_REPEATS, "verified_seeds": seeds, "seconds": perf_counter() - started}
 
