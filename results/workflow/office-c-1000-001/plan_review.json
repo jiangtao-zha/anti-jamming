@@ -1,0 +1,19 @@
+{
+  "task_id": "OFFICE-C-1000",
+  "run_id": "office-c-1000-001",
+  "input_version": "1e9364af24ac9c0a1e8b69754077815fcb8e5fbb",
+  "stage": "plan",
+  "producer": "planner/scheme_c_planner",
+  "reviewer": "critic/scheme_c_critic",
+  "verdict": "PASS",
+  "feedback_id": null,
+  "checks": [
+    "Four archived Scheme C holdout hashes and independent episode strata",
+    "Exact 1000/8 pairing, step-9 bootstrap for the midpoint only, raw binary rewards",
+    "Fixed-rule score, fit-seed sample SD and compatible checkpoint reload"
+  ],
+  "subjects": {
+    "TASK.md": "d02f5768d63a37ca0572489a26343add81eb6443703cfa30e5730acd9198370e",
+    "PLAN.md": "9a8dcc6ef6bb3fd8a383f017d5ad328ea667d08443b940864d181c6c7f6ab367"
+  }
+}
