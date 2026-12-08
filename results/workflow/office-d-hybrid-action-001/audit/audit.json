@@ -1,0 +1,308 @@
+{
+  "scope": "synthetic office tickets only",
+  "source_manifest_sha256": "16b538e4d98e7c7b6c63f91442bb8ad1d5d05e80a94c7466c48d0703dee2f42e",
+  "holdout_sha256": "df4dda0bc8b90e43f12b35a7cea495eb1a32ac08c5350d451a8c7db49ead3d0e",
+  "holdout_episodes": 191,
+  "holdout_steps": 3056,
+  "formal_training_runs": 0,
+  "formal_stage": "BLOCKED",
+  "baseline_checkpoints": [
+    {
+      "policy": "CPPO",
+      "init_seed": 42,
+      "path_seed": 1701,
+      "continuous_action": false,
+      "continuous_head_parameters": []
+    },
+    {
+      "policy": "CPPO",
+      "init_seed": 43,
+      "path_seed": 1702,
+      "continuous_action": false,
+      "continuous_head_parameters": []
+    },
+    {
+      "policy": "CPPO",
+      "init_seed": 44,
+      "path_seed": 1703,
+      "continuous_action": false,
+      "continuous_head_parameters": []
+    },
+    {
+      "policy": "Standard PPO",
+      "init_seed": 42,
+      "path_seed": 1701,
+      "continuous_action": false,
+      "continuous_head_parameters": []
+    },
+    {
+      "policy": "Standard PPO",
+      "init_seed": 43,
+      "path_seed": 1702,
+      "continuous_action": false,
+      "continuous_head_parameters": []
+    },
+    {
+      "policy": "Standard PPO",
+      "init_seed": 44,
+      "path_seed": 1703,
+      "continuous_action": false,
+      "continuous_head_parameters": []
+    }
+  ],
+  "architecture": {
+    "CPPO": {
+      "category_dimensions": 5,
+      "prototype_shape": [
+        2,
+        64
+      ],
+      "encoded_dimensions": 261,
+      "embedding_dimensions": 256,
+      "shared_actor_hidden": [
+        128,
+        128
+      ],
+      "discrete_logits": 5,
+      "continuous_dimensions": 0,
+      "critic_output_dimensions": 1
+    },
+    "Standard PPO": {
+      "category_dimensions": 5,
+      "prototype_shape": null,
+      "encoded_dimensions": 256,
+      "embedding_dimensions": 256,
+      "shared_actor_hidden": [
+        128,
+        128
+      ],
+      "discrete_logits": 5,
+      "continuous_dimensions": 0,
+      "critic_output_dimensions": 1
+    }
+  },
+  "office_reward_arguments": [
+    "paths",
+    "choices"
+  ],
+  "office_reward": "one iff department matches ticket category",
+  "office_transition_depends_on_action": false,
+  "office_has_continuous_default_or_range": false,
+  "unique_prototypes_per_category": {
+    "expense": 1,
+    "leave": 1,
+    "building access": 1,
+    "contract": 1,
+    "account": 1
+  },
+  "normalized_values_scanned": 21,
+  "ticket_department_cases": 25,
+  "largest_reward_change_with_offered_parameter": 0.0,
+  "paired_live_rollout_capture": {
+    "CPPO": [
+      {
+        "actor_extra_output": 0.0,
+        "continuous_buffer_shape": [
+          8,
+          0
+        ],
+        "actions": [
+          4,
+          2,
+          0,
+          1,
+          1,
+          1,
+          0,
+          4
+        ],
+        "rewards": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "log_probabilities": [
+          -1.6731401681900024,
+          -1.654758095741272,
+          -1.53788161277771,
+          -1.4999597072601318,
+          -1.4756388664245605,
+          -1.4756388664245605,
+          -1.558080792427063,
+          -1.7678295373916626
+        ]
+      },
+      {
+        "actor_extra_output": 1.0,
+        "continuous_buffer_shape": [
+          8,
+          0
+        ],
+        "actions": [
+          4,
+          2,
+          0,
+          1,
+          1,
+          1,
+          0,
+          4
+        ],
+        "rewards": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "log_probabilities": [
+          -1.6731401681900024,
+          -1.654758095741272,
+          -1.53788161277771,
+          -1.4999597072601318,
+          -1.4756388664245605,
+          -1.4756388664245605,
+          -1.558080792427063,
+          -1.7678295373916626
+        ]
+      }
+    ],
+    "Standard PPO": [
+      {
+        "actor_extra_output": 0.0,
+        "continuous_buffer_shape": [
+          8,
+          0
+        ],
+        "actions": [
+          4,
+          2,
+          0,
+          1,
+          1,
+          2,
+          0,
+          4
+        ],
+        "rewards": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "log_probabilities": [
+          -1.6861488819122314,
+          -1.5298840999603271,
+          -1.6266776323318481,
+          -1.5854283571243286,
+          -1.579397201538086,
+          -1.5329315662384033,
+          -1.630440592765808,
+          -1.674248456954956
+        ]
+      },
+      {
+        "actor_extra_output": 1.0,
+        "continuous_buffer_shape": [
+          8,
+          0
+        ],
+        "actions": [
+          4,
+          2,
+          0,
+          1,
+          1,
+          2,
+          0,
+          4
+        ],
+        "rewards": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "log_probabilities": [
+          -1.6861488819122314,
+          -1.5298840999603271,
+          -1.6266776323318481,
+          -1.5854283571243286,
+          -1.579397201538086,
+          -1.5329315662384033,
+          -1.630440592765808,
+          -1.674248456954956
+        ]
+      }
+    ]
+  },
+  "probability_probe_seed": 20261208,
+  "joint_probability_probe": {
+    "dimensions": 1,
+    "discrete_categories": 5,
+    "sampling_rule": "Categorical × independent diagonal Gaussian, then tanh and affine to [0,1]",
+    "conditioned_on_selected_department": false,
+    "samples_per_setting": 8192,
+    "named_std": 4.0,
+    "actual_gaussian_std": 2.0,
+    "empirical_latent_variance_without_exact_endpoints": 3.9715659618377686,
+    "interior_samples": 5524,
+    "interior_roundtrip_max_log_probability_error": 1.430511474609375e-06,
+    "omitted_log_density_offset_mean": 0.6931504011154175,
+    "omitted_log_density_offset_expected": 0.6931471805599453,
+    "base_joint_entropy_reported": 3.6631884574890137,
+    "continuous_entropy_regularizer": "Gaussian entropy before the affine and tanh transform",
+    "stress_log_std": 2,
+    "stress_exact_endpoint_samples": 12,
+    "stress_unchanged_policy_log_ratio_max_abs": 3.8456497192382812,
+    "stress_ratio_outside_ppo_clip": 55,
+    "stress_sample_min": 0.0,
+    "stress_sample_max": 1.0
+  },
+  "disposable_gradient_probe": {
+    "environment_reward": "existing binary desk correctness",
+    "ppo_updates_in_disposable_probe": 1,
+    "batch": 8,
+    "synthetic_continuous_dimensions": 1,
+    "buffer_cleared": true,
+    "heads": {
+      "discrete": {
+        "weight_gradient_l2": 0.07771208882331848,
+        "weight_change_l2": 0.00728781009092927,
+        "actual_adam_steps": 3
+      },
+      "mean": {
+        "weight_gradient_l2": 0.028314560651779175,
+        "weight_change_l2": 0.0032691047526896,
+        "actual_adam_steps": 3
+      },
+      "log_std": {
+        "weight_gradient_l2": 0.024488531053066254,
+        "weight_change_l2": 0.0031388401985168457,
+        "actual_adam_steps": 3
+      }
+    }
+  },
+  "gates": {
+    "continuous_parameters_reach_existing_buffer": false,
+    "measurable_continuous_effect_on_existing_reward": false,
+    "interior_joint_log_density_matches_affine_transform": false,
+    "unchanged_policy_ratio_in_clip_under_boundary_probe": false
+  }
+}
