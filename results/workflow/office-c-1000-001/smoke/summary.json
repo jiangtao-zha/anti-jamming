@@ -1,0 +1,197 @@
+{
+  "sample_unit": "one fitted policy after pooling its fixed holdout tracks",
+  "policies": {
+    "CPPO": {
+      "training_reward_rate": {
+        "n": 1,
+        "mean": 0.3046875,
+        "sample_sd": null
+      },
+      "overall": {
+        "n": 1,
+        "mean": 0.34765625,
+        "sample_sd": null
+      },
+      "first": {
+        "n": 1,
+        "mean": 0.4375,
+        "sample_sd": null
+      },
+      "stay": {
+        "n": 1,
+        "mean": 0.3430232558139535,
+        "sample_sd": null
+      },
+      "switch": {
+        "n": 1,
+        "mean": 0.3382352941176471,
+        "sample_sd": null
+      }
+    },
+    "Standard PPO": {
+      "training_reward_rate": {
+        "n": 1,
+        "mean": 0.23828125,
+        "sample_sd": null
+      },
+      "overall": {
+        "n": 1,
+        "mean": 0.18359375,
+        "sample_sd": null
+      },
+      "first": {
+        "n": 1,
+        "mean": 0.3125,
+        "sample_sd": null
+      },
+      "stay": {
+        "n": 1,
+        "mean": 0.18023255813953487,
+        "sample_sd": null
+      },
+      "switch": {
+        "n": 1,
+        "mean": 0.16176470588235295,
+        "sample_sd": null
+      }
+    }
+  },
+  "paired_cppo_minus_standard": {
+    "by_pair": [
+      {
+        "init_seed": 142,
+        "path_seed": 11701,
+        "training_reward_rate": 0.06640625,
+        "overall": 0.1640625,
+        "first": 0.125,
+        "stay": 0.16279069767441862,
+        "switch": 0.17647058823529413
+      }
+    ],
+    "across_pairs": {
+      "training_reward_rate": {
+        "n": 1,
+        "mean": 0.06640625,
+        "sample_sd": null
+      },
+      "overall": {
+        "n": 1,
+        "mean": 0.1640625,
+        "sample_sd": null
+      },
+      "first": {
+        "n": 1,
+        "mean": 0.125,
+        "sample_sd": null
+      },
+      "stay": {
+        "n": 1,
+        "mean": 0.16279069767441862,
+        "sample_sd": null
+      },
+      "switch": {
+        "n": 1,
+        "mean": 0.17647058823529413,
+        "sample_sd": null
+      }
+    }
+  },
+  "fixed": {
+    "Current category": {
+      "by_holdout": {
+        "19101": {
+          "overall": {
+            "hits": 256,
+            "tickets": 256,
+            "accuracy": 1.0
+          },
+          "first": {
+            "hits": 16,
+            "tickets": 16,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 172,
+            "tickets": 172,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 68,
+            "tickets": 68,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "pooled": {
+        "overall": {
+          "hits": 256,
+          "tickets": 256,
+          "accuracy": 1.0
+        },
+        "first": {
+          "hits": 16,
+          "tickets": 16,
+          "accuracy": 1.0
+        },
+        "stay": {
+          "hits": 172,
+          "tickets": 172,
+          "accuracy": 1.0
+        },
+        "switch": {
+          "hits": 68,
+          "tickets": 68,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "One-ticket delay": {
+      "by_holdout": {
+        "19101": {
+          "overall": {
+            "hits": 188,
+            "tickets": 256,
+            "accuracy": 0.734375
+          },
+          "first": {
+            "hits": 16,
+            "tickets": 16,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 172,
+            "tickets": 172,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 0,
+            "tickets": 68,
+            "accuracy": 0.0
+          }
+        }
+      },
+      "pooled": {
+        "overall": {
+          "hits": 188,
+          "tickets": 256,
+          "accuracy": 0.734375
+        },
+        "first": {
+          "hits": 16,
+          "tickets": 16,
+          "accuracy": 1.0
+        },
+        "stay": {
+          "hits": 172,
+          "tickets": 172,
+          "accuracy": 1.0
+        },
+        "switch": {
+          "hits": 0,
+          "tickets": 68,
+          "accuracy": 0.0
+        }
+      }
+    }
+  }
+}
