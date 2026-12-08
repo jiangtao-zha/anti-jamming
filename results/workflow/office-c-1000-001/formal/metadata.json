@@ -1,0 +1,155 @@
+{
+  "task_id": "OFFICE-C-1000",
+  "run_id": "office-c-1000-001",
+  "input_version": "1e9364af24ac9c0a1e8b69754077815fcb8e5fbb",
+  "stage": "formal",
+  "producer": "executor/scheme_c_executor",
+  "plan_sha256": "9a8dcc6ef6bb3fd8a383f017d5ad328ea667d08443b940864d181c6c7f6ab367",
+  "argv": "/Users/jiangtao/anti_jamming/.venv/bin/python -B -m scripts.office_scheme_c_1000ep run --smoke-review results/workflow/office-c-1000-001/smoke-review.json --output-dir results/workflow/office-c-1000-001/formal",
+  "flow": "capped_age",
+  "train_episodes": 1000,
+  "train_pairs": [
+    [
+      42,
+      1701
+    ],
+    [
+      43,
+      1702
+    ],
+    [
+      44,
+      1703
+    ]
+  ],
+  "episode_length": 16,
+  "update_interval": 8,
+  "minibatch": 8,
+  "ppo_epochs": 3,
+  "device": "cpu",
+  "torch_threads": 1,
+  "modes": {
+    "CPPO": "signal_and_jammer",
+    "Standard PPO": "jammer_only"
+  },
+  "continuous_action": false,
+  "ppo_parameters": {
+    "lr": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "eps_clip": 0.2,
+    "entropy_coef": 0.01,
+    "value_clip": true,
+    "value_clip_eps": 0.2,
+    "max_grad_norm": 0.5,
+    "conv_out_dim": 256,
+    "fc_hidden_dim": 128
+  },
+  "tickets": [
+    "expense",
+    "leave",
+    "building access",
+    "contract",
+    "account"
+  ],
+  "desks": [
+    "facilities",
+    "finance",
+    "IT",
+    "legal",
+    "people"
+  ],
+  "correct_desk_index": [
+    1,
+    4,
+    0,
+    3,
+    2
+  ],
+  "observations": {
+    "CPPO": [
+      "current category one-hot",
+      "current category 2 × 64 prototype"
+    ],
+    "Standard PPO": [
+      "current category one-hot"
+    ]
+  },
+  "rng": {
+    "train": [
+      "path_seed",
+      1000,
+      1
+    ],
+    "action": [
+      "init_seed",
+      "path_seed",
+      1000,
+      2
+    ],
+    "action_draw_dtype": "float32"
+  },
+  "axes": {
+    "tracks": [
+      "episode",
+      "position"
+    ],
+    "rollout": [
+      "episode",
+      "position",
+      "desk for probability"
+    ],
+    "policy_probabilities": [
+      "current category",
+      "desk"
+    ],
+    "update_coordinates": "one-based"
+  },
+  "holdouts": {
+    "9101": {
+      "source": "results/workflow/office-markov-001/formal/tracks/capped_age--holdout-9101.npz",
+      "sha256": "7e5e3eb0c7d43bd88285cfbc7e1849daead4e8b13797ec17f610a2113799169d",
+      "strata": {
+        "first": 64,
+        "stay": 667,
+        "switch": 293
+      }
+    },
+    "9102": {
+      "source": "results/workflow/office-markov-001/formal/tracks/capped_age--holdout-9102.npz",
+      "sha256": "9c2d8ff888d4265de4fc0734afd2f821e95677ee35a36afb8437673c8bd03089",
+      "strata": {
+        "first": 64,
+        "stay": 687,
+        "switch": 273
+      }
+    },
+    "9103": {
+      "source": "results/workflow/office-markov-001/formal/tracks/capped_age--holdout-9103.npz",
+      "sha256": "3e1656705e2044516bdf4ec98bf074bddddda048767ed73a0266d79611ecfed5",
+      "strata": {
+        "first": 64,
+        "stay": 688,
+        "switch": 272
+      }
+    }
+  },
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.4.5",
+    "torch": "2.12.0",
+    "matplotlib": "3.10.9"
+  },
+  "sources": {
+    "scripts/office_scheme_c_1000ep.py": "16a3e44f9f81135d09acd055022de004e60c78ab94cc8297c69dddf4bcc43d4a",
+    "scripts/plot_office_scheme_c_1000ep.py": "0a7f3396a302843353d930414e0f436203e7d823fbf2974652fb53c06abd1082",
+    "scripts/office_markov_dynamics.py": "5be1a7351fdc69022dce3432397fafa2377f36d86688a81696c9fcd71003afad",
+    "scripts/plot_office_markov_dynamics.py": "fb33a4acfdb0ddabcd1eb820c9b36235deb964e7e0892f2d5e91dc3f0fdd7768",
+    "scripts/benchmark_ticket_routing.py": "7d924a66ae5263bdce99a47a8bda285686939b3ae17b93fe0585a814621e3807",
+    "scripts/chapter4/baseline.py": "10f41316c9b5afa55024f2625a73c346bbb4b1d43115b18b5329d624cdae1b30",
+    "results/decision_training/office_600ep/run_project_models.py": "7cd7b16b79b3d76d6626416cfe7dcf98787cbab4a171aafd38ce3107d2cd1a2a",
+    "rl_framework/config.py": "72683f38d2a377fbffb6706de7e9ae056ce31a9cd2c446f355b41ca9e15851d5",
+    "rl_framework/ppo_agent.py": "8e2315333aa33b6dfdb20a4d7cc156b967500fd71b7a22271d359d1455f48a3d",
+    "rl_framework/utils.py": "7ad2d617155bc76d80db47e204b11f2011a0af2a46b787580a0865318da381b3"
+  }
+}

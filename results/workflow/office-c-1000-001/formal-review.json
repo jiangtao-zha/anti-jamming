@@ -1,0 +1,432 @@
+{
+  "task_id": "OFFICE-C-1000",
+  "run_id": "office-c-1000-001",
+  "input_version": "1e9364af24ac9c0a1e8b69754077815fcb8e5fbb",
+  "stage": "run",
+  "experiment_stage": "formal",
+  "plan_sha256": "9a8dcc6ef6bb3fd8a383f017d5ad328ea667d08443b940864d181c6c7f6ab367",
+  "producer": "executor/scheme_c_executor",
+  "reviewer": "critic/scheme_c_critic",
+  "feedback_id": null,
+  "checks": [
+    "Approved plan, implementation, file hashes, archived holdout bytes and independent ticket tracks",
+    "Paired action draws, desk choices, binary rewards, episode sums and midpoint bootstrap receipts",
+    "PPO and Adam step counts, CPPO projection optimizer state and frozen checkpoint replay",
+    "Greedy held-out actions, fixed rules, per-track strata and fit-seed sample statistics"
+  ],
+  "manifest": {
+    "path": "results/workflow/office-c-1000-001/formal/manifest.json",
+    "sha256": "c8fa715a2327ec760331d76b9bb4dd80c0d265aaab22456f6acaa60ba8f709a5"
+  },
+  "subjects": {
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/complete_cppo.pt": "acf2f4eafee764f76638b9db86175f9d368b4045e4cf44f17db935ca67e2f072",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/policy_probabilities.npy": "1902df7ae5273391cc34bcd5649a0bc56b0e012e69c20d79c4de07fbc586dc84",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/rollout.npz": "0fa3b3b30ddbc01874e492ae4a98ed9f87ed5fa2680f66753b9a6fe0b9058780",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/routes/holdout-9101.npz": "5568629f9cb895defa67a2b91d5b8daca498f2e60a612784e22c5b56acc7791b",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/routes/holdout-9102.npz": "bd0e79fc54b3d08ce96a8842dfed2feeee900e2b7c31cd8fdc863a6330c9d4bf",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/routes/holdout-9103.npz": "4e3e8168751e9207303834f19f9ad8215ce11f4cc60b51047a57572606758630",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/summary.json": "91676c210c98aefd5dd9ad191e0a3a86e69393e07c547a06a4bd6fe9310f2e0a",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1701/updates.csv": "adbc7d85ea8e851451072f2c4dbf1e58315dcbda7c6d4ea77ff559a1d17326f2",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/complete_cppo.pt": "0144599634776ec559d5813dc6ea95b39a356d00621893542f22f2b41edca624",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/policy_probabilities.npy": "9620149705a8c5da33109dd087ca9b5c40f64a35f2c593e843561c680354dd22",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/rollout.npz": "ff380ef329289a8a89bd308192e508cc4f5a9010eedb5eb59646657154bb0ca5",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/routes/holdout-9101.npz": "5568629f9cb895defa67a2b91d5b8daca498f2e60a612784e22c5b56acc7791b",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/routes/holdout-9102.npz": "bd0e79fc54b3d08ce96a8842dfed2feeee900e2b7c31cd8fdc863a6330c9d4bf",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/routes/holdout-9103.npz": "4e3e8168751e9207303834f19f9ad8215ce11f4cc60b51047a57572606758630",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/summary.json": "c65c456985c1a2186c13130b22d5d423f484068e6bd3efba62882b1ad30234ac",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1702/updates.csv": "2d9f1a0c067467d74c162b935b8150d2e6eb5f836053d1f899397478700d1280",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/complete_cppo.pt": "f2748905bc9d76c4a31b4f9fcc7b807cce5465e18d059991a25f2cc9c1113b9e",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/policy_probabilities.npy": "c34297263902ee38638bacf4ff131f85c44bf3f2a3b4c6b0ed09ee0f3dc7da89",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/rollout.npz": "0490c84d9cf0805485a8ec0732979452ae0a03257f2ffb043f1327df5b59bbef",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/routes/holdout-9101.npz": "e886d4c7298b2bcd49535a24d432b48ce9c427c88119d1ca9a3ddf5635ce20dd",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/routes/holdout-9102.npz": "0f620dcf752dce68938e60bac3d4b664535f8e634137239e0b39cbcfa190e4a1",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/routes/holdout-9103.npz": "0f6780446ae88cdd265f564131a295231d36ef31532ed45531e75e57de1466c5",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/summary.json": "e35250b3795c36411d139a0e28e0c618babdbbe4e2dd9f1bf1aca920de465ae5",
+    "results/workflow/office-c-1000-001/formal/fits/cppo--1703/updates.csv": "d5b08a99e20289af4b03e327caa037d343be6fb4d6578ef042be46959f811abf",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1701/policy_probabilities.npy": "4e2fc8b092d0829dbf192ace111856a0f984e8db0960870b35c2c0d7073f1302",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1701/rollout.npz": "05eae5533cf9b74eab30eec1b3bc633d10035fd0ca529af22da2c9d9b2075933",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1701/routes/holdout-9101.npz": "74ced72b746c437d9bf14d7a16ee43dc6abd2ab50cec82e07b84e52d7a36400c",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1701/routes/holdout-9102.npz": "c341ede4fcf2df27cbbd115d83e73a2515a35af0c748db31e035ba5a5fb567ef",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1701/routes/holdout-9103.npz": "4bf710c9478715fc7c0c24e38d4b9b8a4d18a565c2b64444e5cbca3a341b174e",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1701/standard_ppo.pt": "02ac460e05c4fbc856713e35007e49459ba04f4d978dfea5f2714ce4065522d0",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1701/summary.json": "4a8da91d233cb757b6dcf1ddfc179dff5ea4b9c433a249818a2fa1833482beea",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1701/updates.csv": "45e1934c518c04acf062effef17fbb93c8f29f0751e4e62d1f28fb055d31bc22",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1702/policy_probabilities.npy": "c0aeae310e3134b95989f4354fd957fe2459d3e3a9c1bb729c28e4ea368ac7b1",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1702/rollout.npz": "3aa011669d6eba984e610d5fbae3d7e2caa4b5cf3fa412726cf994c5555dca92",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1702/routes/holdout-9101.npz": "5568629f9cb895defa67a2b91d5b8daca498f2e60a612784e22c5b56acc7791b",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1702/routes/holdout-9102.npz": "bd0e79fc54b3d08ce96a8842dfed2feeee900e2b7c31cd8fdc863a6330c9d4bf",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1702/routes/holdout-9103.npz": "4e3e8168751e9207303834f19f9ad8215ce11f4cc60b51047a57572606758630",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1702/standard_ppo.pt": "b64fd039a4dd0808260f6a14354eb7e71fef76a71201b8737f6b3e3c24d497f7",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1702/summary.json": "8201568c109e3b513c65433e594f4af4d2542b9edbf3823acff80dfd299e7efe",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1702/updates.csv": "1771245657b16b7cacf81f968feeab87d87f5ce07e174422575d6653efa910bf",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1703/policy_probabilities.npy": "424ab7fe23a4e2c45d3901da30b4a02886954feb8cb990940c350ad5ec7ceca4",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1703/rollout.npz": "5c877f26a3b4a5bc555b07b25704d803aeb140ada4ff12ee69793943275269aa",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1703/routes/holdout-9101.npz": "c1be0a73212a6852f4c0e95e421b76d1aeb94e7cc64427b0f4fa493f2f3dc381",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1703/routes/holdout-9102.npz": "1e4318523f94d8c811ce401948002f2d19b21a08ea11557e972bfc6231a94cbc",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1703/routes/holdout-9103.npz": "bd23ab152f6f332fa3ca0c39d158de8198d7f6017c88dfce9c003be9cfd03313",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1703/standard_ppo.pt": "d543a9cd2c820b507a6cca98aef020ef577285a4d01b5456b454d5432df84807",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1703/summary.json": "fa83fe6e24270c1e6f83fd657c5c720d40c290458aabdbed2b74220572daa6dd",
+    "results/workflow/office-c-1000-001/formal/fits/standard-ppo--1703/updates.csv": "8afed60679d59110d4ff84fc109d2698f88e2a01169084dde8f17d4ec80720fa",
+    "results/workflow/office-c-1000-001/formal/fixed/current-category/holdout-9101.npz": "5568629f9cb895defa67a2b91d5b8daca498f2e60a612784e22c5b56acc7791b",
+    "results/workflow/office-c-1000-001/formal/fixed/current-category/holdout-9102.npz": "bd0e79fc54b3d08ce96a8842dfed2feeee900e2b7c31cd8fdc863a6330c9d4bf",
+    "results/workflow/office-c-1000-001/formal/fixed/current-category/holdout-9103.npz": "4e3e8168751e9207303834f19f9ad8215ce11f4cc60b51047a57572606758630",
+    "results/workflow/office-c-1000-001/formal/fixed/one-ticket-delay/holdout-9101.npz": "167f9ea8f690aba0be2c00e969705b02ebe38165e29aef1c728aa3749f8966d7",
+    "results/workflow/office-c-1000-001/formal/fixed/one-ticket-delay/holdout-9102.npz": "7660f41d66ee2e29597a47808f8b8860e580015aad438f0142a7964552da192d",
+    "results/workflow/office-c-1000-001/formal/fixed/one-ticket-delay/holdout-9103.npz": "a9b6797f2f961353e3ccddd76205f1d5643839f936a97aa4dbfacff69f296260",
+    "results/workflow/office-c-1000-001/formal/metadata.json": "fb47ee22a31bb2a614053f949945ad6429a6b77248bca833085a9af55c1b43d2",
+    "results/workflow/office-c-1000-001/formal/plots/algorithm-metrics.png": "26cc7dfdd0c481b24d29b1e5349ecb9ff063e53875663011b35c022b9a56a70c",
+    "results/workflow/office-c-1000-001/formal/plots/seed-comparison.png": "42171abc2c8882504faff7dce5c6cb21b9e77a28e755044e9aed5add1d0cee0b",
+    "results/workflow/office-c-1000-001/formal/plots/training-reward.png": "4d763bedd5405cf61962ead686ea250c947bfaaab0973f0a6e6c71ad838acb75",
+    "results/workflow/office-c-1000-001/formal/prototypes.npz": "e05bcf9ce7caa52fe37f53ec020ceefaff79263c6fb93f37585414cb7f52e755",
+    "results/workflow/office-c-1000-001/formal/run.log": "3ce6ddb64c44dd456cf454db9c01a683e2f54ce7fda9b93c104e9e78726c5d9e",
+    "results/workflow/office-c-1000-001/formal/summary.json": "042e43638bd6463da7e16d602c863564afc8d3f031e3703eb128b4758eee688d",
+    "results/workflow/office-c-1000-001/formal/timing.json": "1d9bb45ed0fd86b6a3d7dec277846588c111b47f9a5cfe9513b898dac10025c4",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--holdout-9101.npz": "7e5e3eb0c7d43bd88285cfbc7e1849daead4e8b13797ec17f610a2113799169d",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--holdout-9102.npz": "9c2d8ff888d4265de4fc0734afd2f821e95677ee35a36afb8437673c8bd03089",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--holdout-9103.npz": "3e1656705e2044516bdf4ec98bf074bddddda048767ed73a0266d79611ecfed5",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--train-1701.npz": "32cb04f74aed0992f993bae4600fb99d09609f3cd89c8b3924286b6237227d01",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--train-1702.npz": "2cbd1a7f763208314ba448d40c9111c5fe90d1637595e186085fa53a5185c353",
+    "results/workflow/office-c-1000-001/formal/tracks/capped_age--train-1703.npz": "24928aa3d6a215b24e00e77fcb643a5f6744ab91d7414922340e905c08a65a4f",
+    "results/workflow/office-c-1000-001/formal/manifest.json": "c8fa715a2327ec760331d76b9bb4dd80c0d265aaab22456f6acaa60ba8f709a5"
+  },
+  "implementation_sha256": {
+    "scripts/office_scheme_c_1000ep.py": "16a3e44f9f81135d09acd055022de004e60c78ab94cc8297c69dddf4bcc43d4a",
+    "scripts/plot_office_scheme_c_1000ep.py": "0a7f3396a302843353d930414e0f436203e7d823fbf2974652fb53c06abd1082",
+    "scripts/office_markov_dynamics.py": "5be1a7351fdc69022dce3432397fafa2377f36d86688a81696c9fcd71003afad",
+    "scripts/plot_office_markov_dynamics.py": "fb33a4acfdb0ddabcd1eb820c9b36235deb964e7e0892f2d5e91dc3f0fdd7768",
+    "scripts/benchmark_ticket_routing.py": "7d924a66ae5263bdce99a47a8bda285686939b3ae17b93fe0585a814621e3807",
+    "scripts/chapter4/baseline.py": "10f41316c9b5afa55024f2625a73c346bbb4b1d43115b18b5329d624cdae1b30",
+    "results/decision_training/office_600ep/run_project_models.py": "7cd7b16b79b3d76d6626416cfe7dcf98787cbab4a171aafd38ce3107d2cd1a2a",
+    "rl_framework/config.py": "72683f38d2a377fbffb6706de7e9ae056ce31a9cd2c446f355b41ca9e15851d5",
+    "rl_framework/ppo_agent.py": "8e2315333aa33b6dfdb20a4d7cc156b967500fd71b7a22271d359d1455f48a3d",
+    "rl_framework/utils.py": "7ad2d617155bc76d80db47e204b11f2011a0af2a46b787580a0865318da381b3",
+    "scripts/verify_office_markov_dynamics.py": "c4362f65546c97ae8cf1c0531aaf941b8786f84791637611e9c919d0550b94c1",
+    "scripts/verify_office_scheme_c_1000ep.py": "2bdf546a63fbae5a8bd7f6aa8600c273d559418100fc5545e5473bed6b8f925d"
+  },
+  "verdict": "PASS",
+  "observed": {
+    "fits": 6,
+    "episodes_per_fit": 1000,
+    "ppo_updates_per_fit": 2000,
+    "adam_updates_per_fit": 6000,
+    "midpoint_cuts_per_fit": 1000,
+    "heldout_denominators": {
+      "overall": 3072,
+      "first": 192,
+      "stay": 2042,
+      "switch": 838
+    },
+    "timing": {
+      "elapsed_seconds": 48.15073112514801,
+      "fitting_seconds": 39.848430500831455,
+      "estimated_formal_fit_seconds": null,
+      "generation_and_review_reserve_seconds": 180
+    },
+    "summary": {
+      "sample_unit": "one fitted policy after pooling its fixed holdout tracks",
+      "policies": {
+        "CPPO": {
+          "training_reward_rate": {
+            "n": 3,
+            "mean": 0.8629791666666666,
+            "sample_sd": 0.021832667372158953
+          },
+          "overall": {
+            "n": 3,
+            "mean": 0.9333767361111112,
+            "sample_sd": 0.1153948780216244
+          },
+          "first": {
+            "n": 3,
+            "mean": 0.9288194444444444,
+            "sample_sd": 0.12328833873320132
+          },
+          "stay": {
+            "n": 3,
+            "mean": 0.9338883447600391,
+            "sample_sd": 0.11450874584808937
+          },
+          "switch": {
+            "n": 3,
+            "mean": 0.9331742243436754,
+            "sample_sd": 0.11574563869195365
+          }
+        },
+        "Standard PPO": {
+          "training_reward_rate": {
+            "n": 3,
+            "mean": 0.5555833333333333,
+            "sample_sd": 0.08993648655903419
+          },
+          "overall": {
+            "n": 3,
+            "mean": 0.7919921875,
+            "sample_sd": 0.21570539219765586
+          },
+          "first": {
+            "n": 3,
+            "mean": 0.7916666666666666,
+            "sample_sd": 0.2137321305071166
+          },
+          "stay": {
+            "n": 3,
+            "mean": 0.7908912830558276,
+            "sample_sd": 0.2154911622485082
+          },
+          "switch": {
+            "n": 3,
+            "mean": 0.7947494033412887,
+            "sample_sd": 0.21679001258937422
+          }
+        }
+      },
+      "paired_cppo_minus_standard": {
+        "by_pair": [
+          {
+            "init_seed": 42,
+            "path_seed": 1701,
+            "training_reward_rate": 0.34362500000000007,
+            "overall": 0.4306640625,
+            "first": 0.42708333333333337,
+            "stay": 0.43046033300685604,
+            "switch": 0.431980906921241
+          },
+          {
+            "init_seed": 43,
+            "path_seed": 1702,
+            "training_reward_rate": 0.39299999999999996,
+            "overall": 0.0,
+            "first": 0.0,
+            "stay": 0.0,
+            "switch": 0.0
+          },
+          {
+            "init_seed": 44,
+            "path_seed": 1703,
+            "training_reward_rate": 0.18556249999999996,
+            "overall": -0.00651041666666663,
+            "first": -0.015625,
+            "stay": -0.0014691478942213676,
+            "switch": -0.01670644391408116
+          }
+        ],
+        "across_pairs": {
+          "training_reward_rate": {
+            "n": 3,
+            "mean": 0.3073958333333333,
+            "sample_sd": 0.10836047937132494
+          },
+          "overall": {
+            "n": 3,
+            "mean": 0.14138454861111113,
+            "sample_sd": 0.2505445554150744
+          },
+          "first": {
+            "n": 3,
+            "mean": 0.1371527777777778,
+            "sample_sd": 0.25120873878074945
+          },
+          "stay": {
+            "n": 3,
+            "mean": 0.14299706170421156,
+            "sample_sd": 0.24895157934806744
+          },
+          "switch": {
+            "n": 3,
+            "mean": 0.13842482100238662,
+            "sample_sd": 0.25436422311728896
+          }
+        }
+      },
+      "fixed": {
+        "Current category": {
+          "by_holdout": {
+            "9101": {
+              "first": {
+                "hits": 64,
+                "tickets": 64,
+                "accuracy": 1.0
+              },
+              "switch": {
+                "hits": 293,
+                "tickets": 293,
+                "accuracy": 1.0
+              },
+              "stay": {
+                "hits": 667,
+                "tickets": 667,
+                "accuracy": 1.0
+              },
+              "overall": {
+                "hits": 1024,
+                "tickets": 1024,
+                "accuracy": 1.0
+              }
+            },
+            "9102": {
+              "first": {
+                "hits": 64,
+                "tickets": 64,
+                "accuracy": 1.0
+              },
+              "switch": {
+                "hits": 273,
+                "tickets": 273,
+                "accuracy": 1.0
+              },
+              "stay": {
+                "hits": 687,
+                "tickets": 687,
+                "accuracy": 1.0
+              },
+              "overall": {
+                "hits": 1024,
+                "tickets": 1024,
+                "accuracy": 1.0
+              }
+            },
+            "9103": {
+              "first": {
+                "hits": 64,
+                "tickets": 64,
+                "accuracy": 1.0
+              },
+              "switch": {
+                "hits": 272,
+                "tickets": 272,
+                "accuracy": 1.0
+              },
+              "stay": {
+                "hits": 688,
+                "tickets": 688,
+                "accuracy": 1.0
+              },
+              "overall": {
+                "hits": 1024,
+                "tickets": 1024,
+                "accuracy": 1.0
+              }
+            }
+          },
+          "pooled": {
+            "overall": {
+              "hits": 3072,
+              "tickets": 3072,
+              "accuracy": 1.0
+            },
+            "first": {
+              "hits": 192,
+              "tickets": 192,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2042,
+              "tickets": 2042,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 838,
+              "tickets": 838,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "One-ticket delay": {
+          "by_holdout": {
+            "9101": {
+              "first": {
+                "hits": 64,
+                "tickets": 64,
+                "accuracy": 1.0
+              },
+              "switch": {
+                "hits": 0,
+                "tickets": 293,
+                "accuracy": 0.0
+              },
+              "stay": {
+                "hits": 667,
+                "tickets": 667,
+                "accuracy": 1.0
+              },
+              "overall": {
+                "hits": 731,
+                "tickets": 1024,
+                "accuracy": 0.7138671875
+              }
+            },
+            "9102": {
+              "first": {
+                "hits": 64,
+                "tickets": 64,
+                "accuracy": 1.0
+              },
+              "switch": {
+                "hits": 0,
+                "tickets": 273,
+                "accuracy": 0.0
+              },
+              "stay": {
+                "hits": 687,
+                "tickets": 687,
+                "accuracy": 1.0
+              },
+              "overall": {
+                "hits": 751,
+                "tickets": 1024,
+                "accuracy": 0.7333984375
+              }
+            },
+            "9103": {
+              "first": {
+                "hits": 64,
+                "tickets": 64,
+                "accuracy": 1.0
+              },
+              "switch": {
+                "hits": 0,
+                "tickets": 272,
+                "accuracy": 0.0
+              },
+              "stay": {
+                "hits": 688,
+                "tickets": 688,
+                "accuracy": 1.0
+              },
+              "overall": {
+                "hits": 752,
+                "tickets": 1024,
+                "accuracy": 0.734375
+              }
+            }
+          },
+          "pooled": {
+            "overall": {
+              "hits": 2234,
+              "tickets": 3072,
+              "accuracy": 0.7272135416666666
+            },
+            "first": {
+              "hits": 192,
+              "tickets": 192,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2042,
+              "tickets": 2042,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 0,
+              "tickets": 838,
+              "accuracy": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "counterexamples": [],
+  "errors": [],
+  "review_seconds": 0.5600455419626087
+}

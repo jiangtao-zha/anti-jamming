@@ -1,0 +1,112 @@
+{
+  "policy": "Standard PPO",
+  "init_seed": 42,
+  "path_seed": 1701,
+  "episodes": 1000,
+  "steps": 16000,
+  "ppo_updates": 2000,
+  "adam_updates": 6000,
+  "truncated_rollouts": 1000,
+  "seconds": 4.268431124975905,
+  "reward_total": 8600,
+  "training_reward_rate": 0.5375,
+  "projection_adam_steps": [],
+  "projection_initial_sha256": null,
+  "projection_final_sha256": null,
+  "checkpoint": {
+    "file": "standard_ppo.pt",
+    "frozen_weights_sha256": "9cc55f5dbab96ee278ce8fe2fc0beebc303d1ec745ba92842c132c3e2b2d5f2d"
+  },
+  "heldout": {
+    "by_holdout": {
+      "9101": {
+        "overall": {
+          "hits": 572,
+          "tickets": 1024,
+          "accuracy": 0.55859375
+        },
+        "first": {
+          "hits": 38,
+          "tickets": 64,
+          "accuracy": 0.59375
+        },
+        "stay": {
+          "hits": 375,
+          "tickets": 667,
+          "accuracy": 0.5622188905547226
+        },
+        "switch": {
+          "hits": 159,
+          "tickets": 293,
+          "accuracy": 0.5426621160409556
+        }
+      },
+      "9102": {
+        "overall": {
+          "hits": 620,
+          "tickets": 1024,
+          "accuracy": 0.60546875
+        },
+        "first": {
+          "hits": 39,
+          "tickets": 64,
+          "accuracy": 0.609375
+        },
+        "stay": {
+          "hits": 422,
+          "tickets": 687,
+          "accuracy": 0.6142649199417758
+        },
+        "switch": {
+          "hits": 159,
+          "tickets": 273,
+          "accuracy": 0.5824175824175825
+        }
+      },
+      "9103": {
+        "overall": {
+          "hits": 557,
+          "tickets": 1024,
+          "accuracy": 0.5439453125
+        },
+        "first": {
+          "hits": 33,
+          "tickets": 64,
+          "accuracy": 0.515625
+        },
+        "stay": {
+          "hits": 366,
+          "tickets": 688,
+          "accuracy": 0.5319767441860465
+        },
+        "switch": {
+          "hits": 158,
+          "tickets": 272,
+          "accuracy": 0.5808823529411765
+        }
+      }
+    },
+    "pooled": {
+      "overall": {
+        "hits": 1749,
+        "tickets": 3072,
+        "accuracy": 0.5693359375
+      },
+      "first": {
+        "hits": 110,
+        "tickets": 192,
+        "accuracy": 0.5729166666666666
+      },
+      "stay": {
+        "hits": 1163,
+        "tickets": 2042,
+        "accuracy": 0.569539666993144
+      },
+      "switch": {
+        "hits": 476,
+        "tickets": 838,
+        "accuracy": 0.568019093078759
+      }
+    }
+  }
+}

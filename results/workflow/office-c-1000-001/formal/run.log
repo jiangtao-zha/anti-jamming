@@ -1,0 +1,9 @@
+/Users/jiangtao/anti_jamming/.venv/bin/python -B -m scripts.office_scheme_c_1000ep run --smoke-review results/workflow/office-c-1000-001/smoke-review.json --output-dir results/workflow/office-c-1000-001/formal
+Scheme C formal, 6 fits of 1000 episodes
+CPPO, seeds 42/1701: 6000 Adam updates in 9.361s, rollout reward 0.8811
+Standard PPO, seeds 42/1701: 6000 Adam updates in 4.268s, rollout reward 0.5375
+CPPO, seeds 43/1702: 6000 Adam updates in 8.777s, rollout reward 0.8691
+Standard PPO, seeds 43/1702: 6000 Adam updates in 4.380s, rollout reward 0.4761
+CPPO, seeds 44/1703: 6000 Adam updates in 8.758s, rollout reward 0.8387
+Standard PPO, seeds 44/1703: 6000 Adam updates in 4.303s, rollout reward 0.6532
+formal complete in 48.151s, of which 39.848s was fitting
