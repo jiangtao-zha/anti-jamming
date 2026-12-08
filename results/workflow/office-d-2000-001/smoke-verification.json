@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "stage": "smoke",
+  "fits": 2,
+  "episodes_per_fit": 32,
+  "replayed_prefix_episodes": 16,
+  "ppo_updates_per_fit": 64,
+  "adam_updates_per_fit": 192,
+  "holdout_sha256": "df4dda0bc8b90e43f12b35a7cea495eb1a32ac08c5350d451a8c7db49ead3d0e",
+  "test_steps": 3056,
+  "manifest_sha256": "0938bbee8423c2a4ed90aa462a4d02eb8487f963ecdd327c99bfb54d2ebb23bf",
+  "checkpoints": [
+    {
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "prefix_sha256": "adcfe715b988f8fc094a868f8c0173de8a0768c142c88ed92235f08b30a68fbc",
+      "final_checkpoint": {
+        "file": "complete_cppo.pt",
+        "frozen_weights_sha256": "31146760ec7b87e38d3322acae236a8ce0fad6f163b1fe7048d6d43372bbbd79",
+        "chapter4_load_frozen_pair": 0
+      }
+    },
+    {
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "prefix_sha256": "b56d24eb7b3c13a75f2eb0a86e230ef4cb923268880166e3ff4752b13ca8aa7f",
+      "final_checkpoint": {
+        "file": "standard_ppo.pt",
+        "frozen_weights_sha256": "60486338ebd94f852010acfce6af3fe60114e40da9cfe790576b69081e070ac3"
+      }
+    }
+  ],
+  "seconds": 0.7917841249145567
+}

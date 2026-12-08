@@ -1,0 +1,1238 @@
+{
+  "at_1000": {
+    "sample_unit": "one fitted policy after pooling its fixed holdout tracks",
+    "policies": {
+      "CPPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.6530833333333333,
+          "sample_sd": 0.06622565393851035
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.7877399650959861,
+          "sample_sd": 0.004912011452529508
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.8080279232111693,
+          "sample_sd": 0.006045552556959439
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.7861695347355003,
+          "sample_sd": 0.005243620991683999
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.7869771453212592,
+          "sample_sd": 0.0037344778084710453
+        }
+      },
+      "Standard PPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.4749375,
+          "sample_sd": 0.11581862166767481
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.606784467713787,
+          "sample_sd": 0.21600163690203428
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.5828970331588132,
+          "sample_sd": 0.23994447000043517
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.6077119184193754,
+          "sample_sd": 0.21752953595047742
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.6101768003449762,
+          "sample_sd": 0.2063554979358027
+        }
+      }
+    },
+    "paired_cppo_minus_standard": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": 0.19618749999999996,
+          "overall": 0.18815445026178013,
+          "first": 0.26178010471204194,
+          "stay": 0.18594646271510518,
+          "switch": 0.1759379042690815
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": 0.21725,
+          "overall": 0.39757853403141363,
+          "first": 0.4502617801047121,
+          "stay": 0.3967495219885277,
+          "switch": 0.3868046571798189
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": 0.121,
+          "overall": -0.04286649214659677,
+          "first": -0.03664921465968585,
+          "stay": -0.04732313575525815,
+          "switch": -0.03234152652005173
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.1781458333333333,
+          "sample_sd": 0.050597845083395925
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.180955497382199,
+          "sample_sd": 0.22031074409378879
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.22513089005235606,
+          "sample_sd": 0.24551568770038443
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.1784576163161249,
+          "sample_sd": 0.2221310276710528
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.17680034497628286,
+          "sample_sd": 0.20957442277272648
+        }
+      }
+    },
+    "fixed": {
+      "Current category": {
+        "by_holdout": {
+          "90619": {
+            "overall": {
+              "hits": 3056,
+              "tickets": 3056,
+              "accuracy": 1.0
+            },
+            "first": {
+              "hits": 191,
+              "tickets": 191,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2092,
+              "tickets": 2092,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 773,
+              "tickets": 773,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 3056,
+            "tickets": 3056,
+            "accuracy": 1.0
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 773,
+            "tickets": 773,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "One-ticket delay": {
+        "by_holdout": {
+          "90619": {
+            "overall": {
+              "hits": 2283,
+              "tickets": 3056,
+              "accuracy": 0.7470549738219895
+            },
+            "first": {
+              "hits": 191,
+              "tickets": 191,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2092,
+              "tickets": 2092,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 0,
+              "tickets": 773,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 2283,
+            "tickets": 3056,
+            "accuracy": 0.7470549738219895
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 0,
+            "tickets": 773,
+            "accuracy": 0.0
+          }
+        }
+      }
+    }
+  },
+  "at_2000": {
+    "sample_unit": "one fitted policy after pooling its fixed holdout tracks",
+    "policies": {
+      "CPPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.7054270833333334,
+          "sample_sd": 0.07390546599302272
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.8575479930191973,
+          "sample_sd": 0.12344037674936977
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.8708551483420593,
+          "sample_sd": 0.11196520022579713
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.8564372211599744,
+          "sample_sd": 0.12441191772507519
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.8572660629581715,
+          "sample_sd": 0.12365351726082015
+        }
+      },
+      "Standard PPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.5876770833333333,
+          "sample_sd": 0.11609191760554796
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.7345113438045375,
+          "sample_sd": 0.13167969163127263
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.7172774869109947,
+          "sample_sd": 0.12695660369614806
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.7343849585723391,
+          "sample_sd": 0.1321944450008751
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.7391116860715826,
+          "sample_sd": 0.13145361885818124
+        }
+      }
+    },
+    "paired_cppo_minus_standard": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": 0.09190624999999997,
+          "overall": -0.01996073298429324,
+          "first": 0.020942408376963373,
+          "stay": -0.02151051625239009,
+          "switch": -0.02587322121604141
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": 0.17787499999999995,
+          "overall": 0.41753926701570676,
+          "first": 0.4293193717277487,
+          "stay": 0.41826003824091773,
+          "switch": 0.41267787839586023
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": 0.08346874999999998,
+          "overall": -0.028468586387434547,
+          "first": 0.010471204188481686,
+          "stay": -0.030592734225621476,
+          "switch": -0.03234152652005173
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.11774999999999997,
+          "sample_sd": 0.052240401705121856
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.12303664921465966,
+          "sample_sd": 0.2550822216681017
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.15357766143106458,
+          "sample_sd": 0.23885671359058464
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.1220522625876354,
+          "sample_sd": 0.256563649878402
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.11815437688658903,
+          "sample_sd": 0.25508533758202906
+        }
+      }
+    },
+    "fixed": {
+      "Current category": {
+        "by_holdout": {
+          "90619": {
+            "overall": {
+              "hits": 3056,
+              "tickets": 3056,
+              "accuracy": 1.0
+            },
+            "first": {
+              "hits": 191,
+              "tickets": 191,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2092,
+              "tickets": 2092,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 773,
+              "tickets": 773,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 3056,
+            "tickets": 3056,
+            "accuracy": 1.0
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 773,
+            "tickets": 773,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "One-ticket delay": {
+        "by_holdout": {
+          "90619": {
+            "overall": {
+              "hits": 2283,
+              "tickets": 3056,
+              "accuracy": 0.7470549738219895
+            },
+            "first": {
+              "hits": 191,
+              "tickets": 191,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2092,
+              "tickets": 2092,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 0,
+              "tickets": 773,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 2283,
+            "tickets": 3056,
+            "accuracy": 0.7470549738219895
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 0,
+            "tickets": 773,
+            "accuracy": 0.0
+          }
+        }
+      }
+    }
+  },
+  "paired_2000_minus_1000": {
+    "CPPO": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": 0.06300000000000006,
+          "overall": 0.0,
+          "first": 0.0,
+          "stay": 0.0,
+          "switch": 0.0
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": 0.03365624999999994,
+          "overall": 0.2094240837696335,
+          "first": 0.18848167539267013,
+          "stay": 0.21080305927342258,
+          "switch": 0.21086675291073742
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": 0.06037500000000007,
+          "overall": 0.0,
+          "first": 0.0,
+          "stay": 0.0,
+          "switch": 0.0
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.05234375000000002,
+          "sample_sd": 0.01623698396986036
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.06980802792321117,
+          "sample_sd": 0.12091105113918864
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.06282722513089005,
+          "sample_sd": 0.10881994602526976
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.07026768642447419,
+          "sample_sd": 0.12170720301750716
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.07028891763691247,
+          "sample_sd": 0.12174397655615656
+        }
+      }
+    },
+    "Standard PPO": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": 0.16728125000000005,
+          "overall": 0.20811518324607337,
+          "first": 0.24083769633507857,
+          "stay": 0.20745697896749526,
+          "switch": 0.20181112548512292
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": 0.07303124999999999,
+          "overall": 0.18946335078534038,
+          "first": 0.2094240837696335,
+          "stay": 0.18929254302103254,
+          "switch": 0.18499353169469607
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": 0.09790625000000008,
+          "overall": -0.014397905759162222,
+          "first": -0.04712041884816753,
+          "stay": -0.016730401529636674,
+          "switch": 0.0
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.11273958333333338,
+          "sample_sd": 0.04884451308318402
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.1277268760907505,
+          "sample_sd": 0.12343647323805786
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.13438045375218152,
+          "sample_sd": 0.15796717643111519
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.1266730401529637,
+          "sample_sd": 0.12452267664214625
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.12893488572660633,
+          "sample_sd": 0.11197705761996395
+        }
+      }
+    }
+  },
+  "five_category_checks": [
+    {
+      "policy": "CPPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 1000,
+      "selected_desk_index": [
+        1,
+        0,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 1250,
+      "selected_desk_index": [
+        1,
+        0,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 1500,
+      "selected_desk_index": [
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 1750,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 2000,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 1000,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        0,
+        4
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 1250,
+      "selected_desk_index": [
+        2,
+        4,
+        0,
+        0,
+        2
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 1500,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        0,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 1750,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        0,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1701,
+      "init_seed": 42,
+      "episode": 2000,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        0,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 1000,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 1250,
+      "selected_desk_index": [
+        4,
+        4,
+        3,
+        3,
+        2
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 1500,
+      "selected_desk_index": [
+        4,
+        4,
+        3,
+        3,
+        2
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        true,
+        true
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 1750,
+      "selected_desk_index": [
+        4,
+        4,
+        3,
+        2,
+        2
+      ],
+      "correct": [
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "classes_correct": 2
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 2000,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 5
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 1000,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "classes_correct": 2
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 1250,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 1500,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 1750,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1702,
+      "init_seed": 43,
+      "episode": 2000,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 1000,
+      "selected_desk_index": [
+        0,
+        4,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 1250,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 1500,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 5
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 1750,
+      "selected_desk_index": [
+        2,
+        4,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "CPPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 2000,
+      "selected_desk_index": [
+        2,
+        4,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 1000,
+      "selected_desk_index": [
+        1,
+        4,
+        3,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 1250,
+      "selected_desk_index": [
+        1,
+        1,
+        0,
+        1,
+        2
+      ],
+      "correct": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 3
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 1500,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        1,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 4
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 1750,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "classes_correct": 5
+    },
+    {
+      "policy": "Standard PPO",
+      "path_seed": 1703,
+      "init_seed": 44,
+      "episode": 2000,
+      "selected_desk_index": [
+        1,
+        4,
+        0,
+        4,
+        2
+      ],
+      "correct": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "classes_correct": 4
+    }
+  ],
+  "training_reward_windows": [
+    {
+      "policy": "CPPO",
+      "init_seed": 42,
+      "path_seed": 1701,
+      "1-100": 0.47125,
+      "901-1000": 0.77,
+      "1801-1900": 0.7325,
+      "1901-2000": 0.783125
+    },
+    {
+      "policy": "Standard PPO",
+      "init_seed": 42,
+      "path_seed": 1701,
+      "1-100": 0.25375,
+      "901-1000": 0.59875,
+      "1801-1900": 0.801875,
+      "1901-2000": 0.794375
+    },
+    {
+      "policy": "CPPO",
+      "init_seed": 43,
+      "path_seed": 1702,
+      "1-100": 0.40375,
+      "901-1000": 0.7375,
+      "1801-1900": 0.879375,
+      "1901-2000": 0.911875
+    },
+    {
+      "policy": "Standard PPO",
+      "init_seed": 43,
+      "path_seed": 1702,
+      "1-100": 0.281875,
+      "901-1000": 0.385625,
+      "1801-1900": 0.59375,
+      "1901-2000": 0.586875
+    },
+    {
+      "policy": "CPPO",
+      "init_seed": 44,
+      "path_seed": 1703,
+      "1-100": 0.576875,
+      "901-1000": 0.840625,
+      "1801-1900": 0.925,
+      "1901-2000": 0.939375
+    },
+    {
+      "policy": "Standard PPO",
+      "init_seed": 44,
+      "path_seed": 1703,
+      "1-100": 0.246875,
+      "901-1000": 0.81875,
+      "1801-1900": 0.99125,
+      "1901-2000": 0.954375
+    }
+  ]
+}
