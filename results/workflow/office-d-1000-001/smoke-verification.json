@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "stage": "smoke",
+  "fits": 2,
+  "episodes_per_fit": 16,
+  "ppo_updates_per_fit": 32,
+  "adam_updates_per_fit": 96,
+  "checkpoint_fingerprints": {
+    "CPPO/142": {
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "0e8d6d3e2fe53e1343f216cd54e63559b347806fae4497e766f0b2212d6cdf30",
+      "chapter4_load_frozen_pair": 0
+    },
+    "Standard PPO/142": {
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "6fce0529aea2cb6c3be7a94938dca1dd40075ef0600eb8cfc7891dc98569fad2"
+    }
+  },
+  "heldout_denominators": {
+    "overall": 256,
+    "first": 16,
+    "stay": 169,
+    "switch": 71
+  },
+  "manifest_sha256": "ac7e3c9eec2887e1c0522546313cf66240e556448089a6c623a36c32e4e9bb8c",
+  "boundary_mutations_rejected": [
+    {
+      "field": "midpoint next position",
+      "expected": "9",
+      "actual": "10"
+    },
+    {
+      "field": "track switched",
+      "expected": false,
+      "actual": true,
+      "key": [
+        1,
+        0
+      ]
+    }
+  ],
+  "seconds": 0.571608082856983
+}

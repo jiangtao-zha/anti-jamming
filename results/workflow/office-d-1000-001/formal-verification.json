@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "stage": "formal",
+  "fits": 6,
+  "episodes_per_fit": 1000,
+  "ppo_updates_per_fit": 2000,
+  "adam_updates_per_fit": 6000,
+  "checkpoint_fingerprints": {
+    "CPPO/42": {
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "6224aea74f7515a2f2624a10e62eed47575a2cc50ea2e23dfcc8869a9b8a08c0",
+      "chapter4_load_frozen_pair": 0
+    },
+    "Standard PPO/42": {
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "90c085fd15de837001a43c116c4451a40b0528dc5794ec6d2c992ecd16c26340"
+    },
+    "CPPO/43": {
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "3ddf2bb0b04887023c35f39bbe8bf3a0f0dd240bd813fd4b3d72b3263c5ca068",
+      "chapter4_load_frozen_pair": 1
+    },
+    "Standard PPO/43": {
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "8b75701d92004d7d9458e6466c42de10e09e80214ea454cee762180c4c73df56"
+    },
+    "CPPO/44": {
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "a7042acef35ac34f1d8190ec846d27b7de20a20b74488327bd74246c12fc50d4",
+      "chapter4_load_frozen_pair": 2
+    },
+    "Standard PPO/44": {
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "aa4d9827e9350ffdb2102c45a65edf176325083bfc2366ea255df8c9604fecbb"
+    }
+  },
+  "heldout_denominators": {
+    "overall": 3056,
+    "first": 191,
+    "stay": 2092,
+    "switch": 773
+  },
+  "manifest_sha256": "fdf305dc3ce87487756218923f252144c7d0b27010cbfd06a976ff47a3e2c2c5",
+  "boundary_mutations_rejected": [],
+  "seconds": 0.6175160829443485
+}

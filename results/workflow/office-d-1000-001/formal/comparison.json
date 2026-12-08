@@ -1,0 +1,963 @@
+{
+  "C_on_C": {
+    "sample_unit": "one fitted policy after pooling its fixed holdout tracks",
+    "policies": {
+      "CPPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.8629791666666667,
+          "sample_sd": 0.02183266737215895
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.9333767361111112,
+          "sample_sd": 0.1153948780216244
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.9288194444444445,
+          "sample_sd": 0.12328833873320132
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.9338883447600391,
+          "sample_sd": 0.11450874584808937
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.9331742243436754,
+          "sample_sd": 0.11574563869195365
+        }
+      },
+      "Standard PPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.5555833333333333,
+          "sample_sd": 0.08993648655903419
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.7919921875,
+          "sample_sd": 0.21570539219765586
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.7916666666666666,
+          "sample_sd": 0.2137321305071166
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.7908912830558276,
+          "sample_sd": 0.2154911622485082
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.7947494033412887,
+          "sample_sd": 0.21679001258937422
+        }
+      }
+    },
+    "paired_cppo_minus_standard": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": 0.34362500000000007,
+          "overall": 0.4306640625,
+          "first": 0.42708333333333337,
+          "stay": 0.43046033300685604,
+          "switch": 0.431980906921241
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": 0.39299999999999996,
+          "overall": 0.0,
+          "first": 0.0,
+          "stay": 0.0,
+          "switch": 0.0
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": 0.18556249999999996,
+          "overall": -0.00651041666666663,
+          "first": -0.015625,
+          "stay": -0.0014691478942213676,
+          "switch": -0.01670644391408116
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.30739583333333337,
+          "sample_sd": 0.10836047937132494
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.14138454861111113,
+          "sample_sd": 0.2505445554150744
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.1371527777777778,
+          "sample_sd": 0.25120873878074945
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.14299706170421156,
+          "sample_sd": 0.24895157934806744
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.13842482100238662,
+          "sample_sd": 0.25436422311728896
+        }
+      }
+    },
+    "fixed": {
+      "Current category": {
+        "by_holdout": {
+          "9101": {
+            "overall": {
+              "hits": 1024,
+              "tickets": 1024,
+              "accuracy": 1.0
+            },
+            "first": {
+              "hits": 64,
+              "tickets": 64,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 667,
+              "tickets": 667,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 293,
+              "tickets": 293,
+              "accuracy": 1.0
+            }
+          },
+          "9102": {
+            "overall": {
+              "hits": 1024,
+              "tickets": 1024,
+              "accuracy": 1.0
+            },
+            "first": {
+              "hits": 64,
+              "tickets": 64,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 687,
+              "tickets": 687,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 273,
+              "tickets": 273,
+              "accuracy": 1.0
+            }
+          },
+          "9103": {
+            "overall": {
+              "hits": 1024,
+              "tickets": 1024,
+              "accuracy": 1.0
+            },
+            "first": {
+              "hits": 64,
+              "tickets": 64,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 688,
+              "tickets": 688,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 272,
+              "tickets": 272,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 3072,
+            "tickets": 3072,
+            "accuracy": 1.0
+          },
+          "first": {
+            "hits": 192,
+            "tickets": 192,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2042,
+            "tickets": 2042,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 838,
+            "tickets": 838,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "One-ticket delay": {
+        "by_holdout": {
+          "9101": {
+            "overall": {
+              "hits": 731,
+              "tickets": 1024,
+              "accuracy": 0.7138671875
+            },
+            "first": {
+              "hits": 64,
+              "tickets": 64,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 667,
+              "tickets": 667,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 0,
+              "tickets": 293,
+              "accuracy": 0.0
+            }
+          },
+          "9102": {
+            "overall": {
+              "hits": 751,
+              "tickets": 1024,
+              "accuracy": 0.7333984375
+            },
+            "first": {
+              "hits": 64,
+              "tickets": 64,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 687,
+              "tickets": 687,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 0,
+              "tickets": 273,
+              "accuracy": 0.0
+            }
+          },
+          "9103": {
+            "overall": {
+              "hits": 752,
+              "tickets": 1024,
+              "accuracy": 0.734375
+            },
+            "first": {
+              "hits": 64,
+              "tickets": 64,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 688,
+              "tickets": 688,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 0,
+              "tickets": 272,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 2234,
+            "tickets": 3072,
+            "accuracy": 0.7272135416666666
+          },
+          "first": {
+            "hits": 192,
+            "tickets": 192,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2042,
+            "tickets": 2042,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 0,
+            "tickets": 838,
+            "accuracy": 0.0
+          }
+        }
+      }
+    }
+  },
+  "D_on_D": {
+    "sample_unit": "one fitted policy after pooling its fixed holdout tracks",
+    "policies": {
+      "CPPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.6530833333333333,
+          "sample_sd": 0.06622565393851035
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.7877399650959861,
+          "sample_sd": 0.004912011452529508
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.8080279232111693,
+          "sample_sd": 0.006045552556959439
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.7861695347355003,
+          "sample_sd": 0.005243620991683999
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.7869771453212592,
+          "sample_sd": 0.0037344778084710453
+        }
+      },
+      "Standard PPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.4749375,
+          "sample_sd": 0.11581862166767481
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.606784467713787,
+          "sample_sd": 0.21600163690203428
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.5828970331588132,
+          "sample_sd": 0.23994447000043517
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.6077119184193754,
+          "sample_sd": 0.21752953595047742
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.6101768003449762,
+          "sample_sd": 0.2063554979358027
+        }
+      }
+    },
+    "paired_cppo_minus_standard": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": 0.19618749999999996,
+          "overall": 0.18815445026178013,
+          "first": 0.26178010471204194,
+          "stay": 0.18594646271510518,
+          "switch": 0.1759379042690815
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": 0.21725,
+          "overall": 0.39757853403141363,
+          "first": 0.4502617801047121,
+          "stay": 0.3967495219885277,
+          "switch": 0.3868046571798189
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": 0.121,
+          "overall": -0.04286649214659677,
+          "first": -0.03664921465968585,
+          "stay": -0.04732313575525815,
+          "switch": -0.03234152652005173
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.1781458333333333,
+          "sample_sd": 0.050597845083395925
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.180955497382199,
+          "sample_sd": 0.22031074409378879
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.22513089005235606,
+          "sample_sd": 0.24551568770038443
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.1784576163161249,
+          "sample_sd": 0.2221310276710528
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.17680034497628286,
+          "sample_sd": 0.20957442277272648
+        }
+      }
+    },
+    "fixed": {
+      "Current category": {
+        "by_holdout": {
+          "90619": {
+            "overall": {
+              "hits": 3056,
+              "tickets": 3056,
+              "accuracy": 1.0
+            },
+            "first": {
+              "hits": 191,
+              "tickets": 191,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2092,
+              "tickets": 2092,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 773,
+              "tickets": 773,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 3056,
+            "tickets": 3056,
+            "accuracy": 1.0
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 773,
+            "tickets": 773,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "One-ticket delay": {
+        "by_holdout": {
+          "90619": {
+            "overall": {
+              "hits": 2283,
+              "tickets": 3056,
+              "accuracy": 0.7470549738219895
+            },
+            "first": {
+              "hits": 191,
+              "tickets": 191,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2092,
+              "tickets": 2092,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 0,
+              "tickets": 773,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 2283,
+            "tickets": 3056,
+            "accuracy": 0.7470549738219895
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 0,
+            "tickets": 773,
+            "accuracy": 0.0
+          }
+        }
+      }
+    }
+  },
+  "C_on_D": {
+    "sample_unit": "one fitted policy after pooling its fixed holdout tracks",
+    "policies": {
+      "CPPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.8629791666666667,
+          "sample_sd": 0.02183266737215895
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.9368455497382199,
+          "sample_sd": 0.1093867165774847
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.9301919720767889,
+          "sample_sd": 0.12091105113918864
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.9369024856596558,
+          "sample_sd": 0.10928810066878192
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.9383354894351014,
+          "sample_sd": 0.10680606532227231
+        }
+      },
+      "Standard PPO": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.5555833333333333,
+          "sample_sd": 0.08993648655903419
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.7881762652705061,
+          "sample_sd": 0.21370214592865217
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.7905759162303666,
+          "sample_sd": 0.19561823761538644
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.7872848948374761,
+          "sample_sd": 0.21539230887364524
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.789995687796464,
+          "sample_sd": 0.2142184492387117
+        }
+      }
+    },
+    "paired_cppo_minus_standard": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": 0.34362500000000007,
+          "overall": 0.42735602094240843,
+          "first": 0.38743455497382195,
+          "stay": 0.43068833652007643,
+          "switch": 0.42820181112548517
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": 0.39299999999999996,
+          "overall": 0.0,
+          "first": 0.0,
+          "stay": 0.0,
+          "switch": 0.0
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": 0.18556249999999996,
+          "overall": 0.018651832460732987,
+          "first": 0.03141361256544506,
+          "stay": 0.018164435946462776,
+          "switch": 0.01681759379042691
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": 0.30739583333333337,
+          "sample_sd": 0.10836047937132494
+        },
+        "overall": {
+          "n": 3,
+          "mean": 0.1486692844677138,
+          "sample_sd": 0.24152990607525757
+        },
+        "first": {
+          "n": 3,
+          "mean": 0.13961605584642234,
+          "sample_sd": 0.21519110145617243
+        },
+        "stay": {
+          "n": 3,
+          "mean": 0.14961759082217974,
+          "sample_sd": 0.24358378383770146
+        },
+        "switch": {
+          "n": 3,
+          "mean": 0.14833980163863736,
+          "sample_sd": 0.24251343494894737
+        }
+      }
+    },
+    "fixed": {
+      "Current category": {
+        "by_holdout": {
+          "90619": {
+            "overall": {
+              "hits": 3056,
+              "tickets": 3056,
+              "accuracy": 1.0
+            },
+            "first": {
+              "hits": 191,
+              "tickets": 191,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2092,
+              "tickets": 2092,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 773,
+              "tickets": 773,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 3056,
+            "tickets": 3056,
+            "accuracy": 1.0
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 773,
+            "tickets": 773,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "One-ticket delay": {
+        "by_holdout": {
+          "90619": {
+            "overall": {
+              "hits": 2283,
+              "tickets": 3056,
+              "accuracy": 0.7470549738219895
+            },
+            "first": {
+              "hits": 191,
+              "tickets": 191,
+              "accuracy": 1.0
+            },
+            "stay": {
+              "hits": 2092,
+              "tickets": 2092,
+              "accuracy": 1.0
+            },
+            "switch": {
+              "hits": 0,
+              "tickets": 773,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "pooled": {
+          "overall": {
+            "hits": 2283,
+            "tickets": 3056,
+            "accuracy": 0.7470549738219895
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 0,
+            "tickets": 773,
+            "accuracy": 0.0
+          }
+        }
+      }
+    }
+  },
+  "paired_D_minus_C_on_D": {
+    "CPPO": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": -0.2698750000000001,
+          "overall": -0.2094240837696335,
+          "first": -0.18848167539267013,
+          "stay": -0.21080305927342258,
+          "switch": -0.21086675291073742
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": -0.25049999999999994,
+          "overall": -0.2094240837696335,
+          "first": -0.18848167539267013,
+          "stay": -0.21080305927342258,
+          "switch": -0.21086675291073742
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": -0.10931250000000003,
+          "overall": -0.028468586387434547,
+          "first": 0.010471204188481686,
+          "stay": -0.030592734225621476,
+          "switch": -0.03234152652005173
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": -0.20989583333333336,
+          "sample_sd": 0.08764475377672831
+        },
+        "overall": {
+          "n": 3,
+          "mean": -0.14910558464223386,
+          "sample_sd": 0.10447470512495519
+        },
+        "first": {
+          "n": 3,
+          "mean": -0.12216404886561953,
+          "sample_sd": 0.1148654985822292
+        },
+        "stay": {
+          "n": 3,
+          "mean": -0.15073295092415553,
+          "sample_sd": 0.10404447967709793
+        },
+        "switch": {
+          "n": 3,
+          "mean": -0.1513583441138422,
+          "sample_sd": 0.10307158751380126
+        }
+      }
+    },
+    "Standard PPO": {
+      "by_pair": [
+        {
+          "init_seed": 42,
+          "path_seed": 1701,
+          "training_reward_rate": -0.12243749999999998,
+          "overall": 0.0297774869109948,
+          "first": -0.06282722513089012,
+          "stay": 0.03393881453154868,
+          "switch": 0.04139715394566623
+        },
+        {
+          "init_seed": 43,
+          "path_seed": 1702,
+          "training_reward_rate": -0.07474999999999998,
+          "overall": -0.6070026178010471,
+          "first": -0.6387434554973822,
+          "stay": -0.6075525812619502,
+          "switch": -0.5976714100905562
+        },
+        {
+          "init_seed": 44,
+          "path_seed": 1703,
+          "training_reward_rate": -0.04475000000000007,
+          "overall": 0.03304973821989521,
+          "first": 0.07853403141361259,
+          "stay": 0.03489483747609945,
+          "switch": 0.01681759379042691
+        }
+      ],
+      "across_pairs": {
+        "training_reward_rate": {
+          "n": 3,
+          "mean": -0.08064583333333335,
+          "sample_sd": 0.03917789621819081
+        },
+        "overall": {
+          "n": 3,
+          "mean": -0.18139179755671905,
+          "sample_sd": 0.36859341372160254
+        },
+        "first": {
+          "n": 3,
+          "mean": -0.20767888307155324,
+          "sample_sd": 0.3799450623622542
+        },
+        "stay": {
+          "n": 3,
+          "mean": -0.1795729764181007,
+          "sample_sd": 0.37064151833906955
+        },
+        "switch": {
+          "n": 3,
+          "mean": -0.1798188874514877,
+          "sample_sd": 0.3620795309061688
+        }
+      }
+    }
+  },
+  "training_reward_windows": [
+    {
+      "training_environment": "C",
+      "policy": "CPPO",
+      "init_seed": 42,
+      "path_seed": 1701,
+      "1-100": 0.484375,
+      "801-900": 0.988125,
+      "901-1000": 0.955625
+    },
+    {
+      "training_environment": "D",
+      "policy": "CPPO",
+      "init_seed": 42,
+      "path_seed": 1701,
+      "1-100": 0.47125,
+      "801-900": 0.67,
+      "901-1000": 0.77
+    },
+    {
+      "training_environment": "C",
+      "policy": "Standard PPO",
+      "init_seed": 42,
+      "path_seed": 1701,
+      "1-100": 0.259375,
+      "801-900": 0.695625,
+      "901-1000": 0.545625
+    },
+    {
+      "training_environment": "D",
+      "policy": "Standard PPO",
+      "init_seed": 42,
+      "path_seed": 1701,
+      "1-100": 0.25375,
+      "801-900": 0.4525,
+      "901-1000": 0.59875
+    },
+    {
+      "training_environment": "C",
+      "policy": "CPPO",
+      "init_seed": 43,
+      "path_seed": 1702,
+      "1-100": 0.53,
+      "801-900": 0.975,
+      "901-1000": 0.991875
+    },
+    {
+      "training_environment": "D",
+      "policy": "CPPO",
+      "init_seed": 43,
+      "path_seed": 1702,
+      "1-100": 0.40375,
+      "801-900": 0.60375,
+      "901-1000": 0.7375
+    },
+    {
+      "training_environment": "C",
+      "policy": "Standard PPO",
+      "init_seed": 43,
+      "path_seed": 1702,
+      "1-100": 0.211875,
+      "801-900": 0.845,
+      "901-1000": 0.85875
+    },
+    {
+      "training_environment": "D",
+      "policy": "Standard PPO",
+      "init_seed": 43,
+      "path_seed": 1702,
+      "1-100": 0.281875,
+      "801-900": 0.38,
+      "901-1000": 0.385625
+    },
+    {
+      "training_environment": "C",
+      "policy": "CPPO",
+      "init_seed": 44,
+      "path_seed": 1703,
+      "1-100": 0.4025,
+      "801-900": 0.938125,
+      "901-1000": 0.865
+    },
+    {
+      "training_environment": "D",
+      "policy": "CPPO",
+      "init_seed": 44,
+      "path_seed": 1703,
+      "1-100": 0.576875,
+      "801-900": 0.80875,
+      "901-1000": 0.840625
+    },
+    {
+      "training_environment": "C",
+      "policy": "Standard PPO",
+      "init_seed": 44,
+      "path_seed": 1703,
+      "1-100": 0.270625,
+      "801-900": 0.58,
+      "901-1000": 0.705
+    },
+    {
+      "training_environment": "D",
+      "policy": "Standard PPO",
+      "init_seed": 44,
+      "path_seed": 1703,
+      "1-100": 0.246875,
+      "801-900": 0.8225,
+      "901-1000": 0.81875
+    }
+  ]
+}

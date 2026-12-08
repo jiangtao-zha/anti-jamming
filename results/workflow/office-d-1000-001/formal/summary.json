@@ -1,0 +1,215 @@
+{
+  "sample_unit": "one fitted policy after pooling its fixed holdout tracks",
+  "policies": {
+    "CPPO": {
+      "training_reward_rate": {
+        "n": 3,
+        "mean": 0.6530833333333333,
+        "sample_sd": 0.06622565393851035
+      },
+      "overall": {
+        "n": 3,
+        "mean": 0.7877399650959861,
+        "sample_sd": 0.004912011452529508
+      },
+      "first": {
+        "n": 3,
+        "mean": 0.8080279232111693,
+        "sample_sd": 0.006045552556959439
+      },
+      "stay": {
+        "n": 3,
+        "mean": 0.7861695347355003,
+        "sample_sd": 0.005243620991683999
+      },
+      "switch": {
+        "n": 3,
+        "mean": 0.7869771453212592,
+        "sample_sd": 0.0037344778084710453
+      }
+    },
+    "Standard PPO": {
+      "training_reward_rate": {
+        "n": 3,
+        "mean": 0.4749375,
+        "sample_sd": 0.11581862166767481
+      },
+      "overall": {
+        "n": 3,
+        "mean": 0.606784467713787,
+        "sample_sd": 0.21600163690203428
+      },
+      "first": {
+        "n": 3,
+        "mean": 0.5828970331588132,
+        "sample_sd": 0.23994447000043517
+      },
+      "stay": {
+        "n": 3,
+        "mean": 0.6077119184193754,
+        "sample_sd": 0.21752953595047742
+      },
+      "switch": {
+        "n": 3,
+        "mean": 0.6101768003449762,
+        "sample_sd": 0.2063554979358027
+      }
+    }
+  },
+  "paired_cppo_minus_standard": {
+    "by_pair": [
+      {
+        "init_seed": 42,
+        "path_seed": 1701,
+        "training_reward_rate": 0.19618749999999996,
+        "overall": 0.18815445026178013,
+        "first": 0.26178010471204194,
+        "stay": 0.18594646271510518,
+        "switch": 0.1759379042690815
+      },
+      {
+        "init_seed": 43,
+        "path_seed": 1702,
+        "training_reward_rate": 0.21725,
+        "overall": 0.39757853403141363,
+        "first": 0.4502617801047121,
+        "stay": 0.3967495219885277,
+        "switch": 0.3868046571798189
+      },
+      {
+        "init_seed": 44,
+        "path_seed": 1703,
+        "training_reward_rate": 0.121,
+        "overall": -0.04286649214659677,
+        "first": -0.03664921465968585,
+        "stay": -0.04732313575525815,
+        "switch": -0.03234152652005173
+      }
+    ],
+    "across_pairs": {
+      "training_reward_rate": {
+        "n": 3,
+        "mean": 0.1781458333333333,
+        "sample_sd": 0.050597845083395925
+      },
+      "overall": {
+        "n": 3,
+        "mean": 0.180955497382199,
+        "sample_sd": 0.22031074409378879
+      },
+      "first": {
+        "n": 3,
+        "mean": 0.22513089005235606,
+        "sample_sd": 0.24551568770038443
+      },
+      "stay": {
+        "n": 3,
+        "mean": 0.1784576163161249,
+        "sample_sd": 0.2221310276710528
+      },
+      "switch": {
+        "n": 3,
+        "mean": 0.17680034497628286,
+        "sample_sd": 0.20957442277272648
+      }
+    }
+  },
+  "fixed": {
+    "Current category": {
+      "by_holdout": {
+        "90619": {
+          "overall": {
+            "hits": 3056,
+            "tickets": 3056,
+            "accuracy": 1.0
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 773,
+            "tickets": 773,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "pooled": {
+        "overall": {
+          "hits": 3056,
+          "tickets": 3056,
+          "accuracy": 1.0
+        },
+        "first": {
+          "hits": 191,
+          "tickets": 191,
+          "accuracy": 1.0
+        },
+        "stay": {
+          "hits": 2092,
+          "tickets": 2092,
+          "accuracy": 1.0
+        },
+        "switch": {
+          "hits": 773,
+          "tickets": 773,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "One-ticket delay": {
+      "by_holdout": {
+        "90619": {
+          "overall": {
+            "hits": 2283,
+            "tickets": 3056,
+            "accuracy": 0.7470549738219895
+          },
+          "first": {
+            "hits": 191,
+            "tickets": 191,
+            "accuracy": 1.0
+          },
+          "stay": {
+            "hits": 2092,
+            "tickets": 2092,
+            "accuracy": 1.0
+          },
+          "switch": {
+            "hits": 0,
+            "tickets": 773,
+            "accuracy": 0.0
+          }
+        }
+      },
+      "pooled": {
+        "overall": {
+          "hits": 2283,
+          "tickets": 3056,
+          "accuracy": 0.7470549738219895
+        },
+        "first": {
+          "hits": 191,
+          "tickets": 191,
+          "accuracy": 1.0
+        },
+        "stay": {
+          "hits": 2092,
+          "tickets": 2092,
+          "accuracy": 1.0
+        },
+        "switch": {
+          "hits": 0,
+          "tickets": 773,
+          "accuracy": 0.0
+        }
+      }
+    }
+  }
+}
