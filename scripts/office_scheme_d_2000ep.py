@@ -3,6 +3,7 @@
 import argparse
 from importlib.metadata import version
 from pathlib import Path
+import platform
 from shutil import copyfile
 import shlex
 import subprocess
