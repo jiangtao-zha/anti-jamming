@@ -5,7 +5,7 @@
   "max_fixes": 4,
   "wall_budget_seconds": 2400,
   "started_at": 1796652980.2963572,
-  "block_reason": null,
+  "block_reason": "Original 2,400-second workflow wall deadline elapsed during interruption after the formal independent PASS",
   "plan_review": {
     "path": "results/workflow/office-markov-001/plan_review.json",
     "sha256": "f59ea4794c53e7bd9913e15504328887408e83badf4a907da67b803d09d6ff1d"
@@ -64,5 +64,9 @@
       ]
     }
   ],
-  "acceptance": null
+  "acceptance": null,
+  "block_evidence": {
+    "path": "results/workflow/office-markov-001/release_check.json",
+    "sha256": "293607c63462bab70e3a7300d6b0020cd849fe908d9fb1656ccbcc38adeb79ff"
+  }
 }

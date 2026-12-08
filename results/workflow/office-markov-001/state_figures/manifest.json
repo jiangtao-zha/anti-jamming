@@ -1,0 +1,23 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "stage": "formal",
+  "source_manifest_sha256": "1cd350b37c102992695a620e45f1097b8eaf683f9b9a73816f50d620e8c9c93b",
+  "script_sha256": "89963f741a1302ea4dcc0e06d92cde63bd8bdaffde04f66cdb5ae0dba3ce7785",
+  "command": "/Users/jiangtao/anti_jamming/.venv/bin/python -B -m scripts.plot_office_markov_states --input-dir results/workflow/office-markov-001/formal --output-dir results/workflow/office-markov-001/state_figures",
+  "versions": {
+    "python": "3.12.13",
+    "matplotlib": "3.10.9"
+  },
+  "selected_holdout_seed": 9101,
+  "selected_episodes": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "files": {
+    "state-trajectories.png": "89906f63e3d9c0b1065722c14bfcbb4c9b23e0fd5cd5e1cb425ac02c2cbfb167",
+    "state-distribution-and-age.png": "99fc7248df47d32d12b1763d0720b8c8d1ca5cd2864dac021bf3e04caa45e465"
+  }
+}

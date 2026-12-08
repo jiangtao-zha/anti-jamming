@@ -1,60 +1,77 @@
-# WF-001 多 Agent 工作流验收
+# 动态工单模型与历史信息价值
+
+任务 `OFFICE-MARKOV-001`，运行 `office-markov-001`。独立办公工单验证。第三章动态雷达的归档与复现条件另行记录。
 
 ## 1. 任务目标
 
-在保留现有仿真模块与历史结果的基础上，用原生 Planner、Executor、Critic 实跑方案审查、执行、反馈、返工和独立验收。试点运行 ID 为 `ticket-loop-001`。
+比较同样具备长期 30% 切换率的三种工单流。测量工单派单策略对动态模型的敏感性，检验过去的工单能否改善下一步预测。以当前类别与回合位置作为强对照。
 
 ## 2. 物理模型与假设
 
-采用原有的独立工单离散马尔可夫模型。首步在五类工单中均匀采样，后续以 0.70 的概率保持同类。每类工单映射至唯一部门。完整观测使用当前类别，一步延迟使用同回合前一类别，首步使用当前类别。结论适用于此工单试点。
+| 工单过程 | 转移规律 | 状态解释 |
+| --- | --- | --- |
+| 对称随机 | 保持 0.70，四个其他类别各 0.075 | 同类工单可连续出现，其他来源机会均等 |
+| 定向轮询 | 保持 0.70，轮询下一类 0.21，其他三类各 0.03 | 来源按顺序受理，保留临时插单 |
+| 持续时间相关 | 当前连续长度封顶为 3，对应切换概率为 1/6、1/4、5/12，切换时四类均分 | 同类待办刚开始时常继续，后续逐渐处理完成 |
+
+三种过程的长期类别占比均为 20%，平均同类长度均为 10/3。年龄过程以类别和封顶年龄构成马尔可夫状态，平稳年龄权重为 0.30、0.25、0.45。每个 16 步回合从年龄 1 开始，短回合的实测切换率需要单独报告。
 
 ## 3. 最终执行方案
 
-Planner 编写方案，Critic 复审 v2，Orchestrator 登记带指纹的批准。Executor 按同一代码和配置两次生成结果，Critic 分别验证注入故障的版本与修复版本。Orchestrator 按证据关闭反馈并验收。[批准方案](PLAN.md) · [原生角色运行记录](results/workflow/ticket-loop-001/execution_log.json)
+对照调用原工单生成器。定向过程与对照共享每步是否切换，改变切换目的类别。年龄过程则改变切换时机。派单策略使用原有全部当前类别信息和原合成信号配置，按既有方案保留 CPPO、Standard PPO 和两个固定规则。年龄和历史另作预测诊断。学习任务中各策略的派单动作不改变工单过程。
+
+预测以同一留出目标比较当前类别加时钟与再加入过去类别的两种信息条件。解析预测由已知模型计算，频数预测仅使用训练轨迹。主指标为对数损失，另记录 Brier 分数与最高概率类别的正确率。[批准方案](PLAN.md)
 
 ## 4. 仿真参数与运行环境
 
-种子 `9101`，8 回合，每回合 16 步，CPU 环境。Python `3.12.13`，NumPy `2.4.5`。基线输入为 `696813ddcca57604c62258f05ab998e9b37e140f`，实际执行版本为 `d18fa47ce976da2cde286c42e11f16e24e9a1801`。运行预算为 1,800 秒与两次返工。[运行配置和摘要](results/workflow/ticket-loop-001/summary.json)
+正式训练使用三个配对种子，每次 600 个 16 步回合。每 16 步更新，批量 8，三轮 PPO 优化。18 次拟合共 172,800 个训练交互、10,800 次 PPO 更新和 64,800 次 Adam 更新。命令耗时 80.99 秒，其中拟合 70.36 秒。留出种子 9101、9102、9103 各 64 回合，每种工单流 3,072 步。相同留出种子也见于历史工单归档。
 
 ## 5. 仿真结果
 
-| 策略 | 首步命中 / 8 | 持续命中 / 90 | 切换命中 / 30 | 总正确率 |
-| --- | ---: | ---: | ---: | ---: |
-| 完整观测 | 8 | 90 | 30 | 128/128（100%） |
-| 一步延迟 | 8 | 90 | 0 | 98/128（76.56%） |
+**状态演化。** 对称和定向两组在同一批 2,880 个相邻位置均切换 863 次（29.97%），且切换位置逐条一致。切换后前进一类的比例从 24.68% 升到 67.67%。年龄组切换 838 次（29.10%）。连续长度为 1、2、3+ 时，实测切换概率为 18.22%、24.90%、40.73%，与 16.67%、25.00%、41.67% 的设计方向和量级相符。回合末未完成的同类段在统计中单列。[完整转移矩阵](results/workflow/office-markov-001/formal/transitions.json) · [状态轨迹](results/workflow/office-markov-001/state_figures/state-trajectories.png) · [状态分布与切换率](results/workflow/office-markov-001/state_figures/state-distribution-and-age.png)
 
-128 条原始数据与分层计数逐行核对通过。[工单 CSV](results/workflow/ticket-loop-001/tickets.csv)
+**派单决策。** 表中学习策略为每个训练种子先汇总全部留出回合，再跨三个种子计算均值 ± 样本标准差。全当前类别固定规则在三个模型下均为 100%。
+
+| 工单过程 | CPPO 贪心正确率 | Standard PPO 贪心正确率 | CPPO 相对 PPO（百分点） | 延迟一步规则 |
+| --- | ---: | ---: | ---: | ---: |
+| 对称随机 | 51.75% ± 10.90 | 60.18% ± 1.59 | −8.43（0/3 种子占优） | 71.91% |
+| 定向轮询 | 68.20% ± 9.47 | 53.88% ± 11.88 | +14.31（3/3） | 71.91% |
+| 持续时间相关 | 65.58% ± 24.26 | 45.65% ± 9.81 | +19.93（2/3） | 72.72% |
+
+最后 1,600 个训练交互的平均实际奖励，按三种模型顺序，CPPO 为 0.460、0.620、0.632，Standard PPO 为 0.557、0.478、0.466。训练曲线用 20 回合滑动均值，阴影表示种子范围。三组到第 600 回合仍可见波动。持续时间相关组的 CPPO 留出正确率在 37.60% 至 80.66% 之间。CPPO 的平均优势随工单过程改变，定向组在本试验的三个配对种子上都占优，年龄组则有一次反转。两种学习策略的观察表示和网络输入不同，效应归属限于这两个归档实现。[训练曲线](results/workflow/office-markov-001/formal/plots/training-reward.png) · [留出性能](results/workflow/office-markov-001/formal/plots/routing-hit.png) · [逐对指标](results/workflow/office-markov-001/formal/routing_pairs.json)
+
+**历史信息。** 对称和定向模型的最高概率预测都在 2,017／2,880 个位置正确。定向组的留出对数损失从对称组的 1.026 降到 0.906 nats/步。定向切换降低了不确定性，给定当前类别与时钟后，两组追加历史的解析增益都为零。
+
+年龄组中，当前类别加时钟的留出对数损失为 1.003，追加历史后为 0.983，下降 0.02043 nats/步。只在训练集拟合的频数预测也下降 0.01504 nats/步，三个训练对都为正。两种解析预测的最高概率正确率均为 70.90%。连续时间改变的是预测置信度。理论增益为 0.02573 nats/步。[概率评分图](results/workflow/office-markov-001/formal/plots/prediction-probability-scores.png) · [预测汇总](results/workflow/office-markov-001/formal/predictive.json)
+
+**基线选择。** 工单研究保留对称流作为已复现的基线，用定向流区分方向性与历史信息。持续时间相关流适合验证历史补偿的方法，其条件是批次持续时间确实影响切换风险。在该合成机制下，实测支持历史对预测置信度的改善。第三章雷达最终环境待定。
 
 ## 6. 独立验证与验收证据
 
-Critic 首次返回退出码 1，定位第 0 回合第 0 步的错误部门。返工后同一验证返回退出码 0，恢复的 CSV 与注入前逐字节一致。Critic 在内存副本确认运行总计达到两次后，第三次修正请求得到 BLOCKED。完整回归共 30 项通过。[首次失败](results/workflow/ticket-loop-001/verify_failed.json) · [独立通过记录](results/workflow/ticket-loop-001/verify_passed.json) · [回归日志](results/workflow/ticket-loop-001/unittest.log)
+独立 Critic 从封存数据复算了 18 套轨迹、18 个模型、126 行派单汇总和 8,640 个唯一预测目标。六组对称模型重新训练的 57,600 个逐步奖励及归档每 16 步更新的指标全部一致。图表已按封存数据和清单核对。正式独立复核在原 2,400 秒预算内通过。会话中断后恢复时，工作流的收口时限已过。封存时重新核对了同一批证据。三项新回归、三项工单归档测试和九项工作流回归均通过。[基线核验](results/workflow/office-markov-001/baseline_audit.json) · [正式独立复核](results/workflow/office-markov-001/formal-review.json) · [正式产物清单](results/workflow/office-markov-001/formal/manifest.json) · [归档状态](results/workflow/office-markov-001/release_check.json)
 
 ## 7. 错误及修正记录
 
-| 反馈 | 修正 | 状态 |
-| --- | --- | --- |
-| F-PLAN-001 | Planner 为两次验证补齐反馈关联，明确截止责任。Critic 复审通过，程序落实运行级返工上限 | CLOSED |
-| F-001 | Orchestrator 只改动隔离 CSV 的一项部门。Executor 同配置重生，Critic 独立复验通过。正式 CSV 的指纹恢复到注入前 | CLOSED |
-
-[反馈账本](FEEDBACK.json) · [故障注入证据](results/workflow/ticket-loop-001/fault_injection.json) · [防复发经验](LESSONS.md)
+`F-OFFICE-SMOKE-001` 在小测发现复算缓冲区沿用被审文件的数据类型，可能漏检整数截断。修正后由独立 Critic 复验原始文件和四种损失字段的整数故障。另有预设反例在年龄模型首步将正确概率 5/6 改成 0.70，保持最高概率类别不变，校验成功拦截。[反馈台账](FEEDBACK.json) · [小测独立复验](results/workflow/office-markov-001/smoke-review.json) · [概率反例](results/workflow/office-markov-001/smoke-counterexample.json)
 
 ## 8. 不确定性与局限性
 
-程序检查任务和方案指纹、角色标识区分、反馈状态迁移、运行级返工上限、操作边界的墙钟预算、证据指纹及最终 PASS 门槛。身份标识由调度者登记。真正的角色独立、文件写入纪律、模型假设和在途步骤的叫停仍由原生子代理与 Orchestrator 遵守。试点验证的是工单协作流程。
+办公工单流是合成机制，工单类别直接确定正确部门。历史评价只衡量下一类预测。年龄模型的生成状态包含封顶年龄，派单策略看到的是完整的当前工单，年龄进入预测诊断。三个训练对共享同一留出集，统计差异用于描述本次拟合。当前工作区未定位到指定小论文，所列章节与图2无法复核。
 
-三份 TOML 与官方自定义角色字段一致，本机 `codex-cli 0.174.0-alpha.17` 严格启动配置检查通过。独立 CLI 的会话检查遇到本机权限限制，按 TOML 名称自动启动的行为仍未单独实测。端到端使用当前 Codex 会话的原生子代理，逐个读取对应角色文件执行。[本机配置核验](results/workflow/ticket-loop-001/codex-config-check.json) · [官方角色配置](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)
+第三章动态雷达状态为 **BLOCKED**。公开输入中留有动态短测汇总、曲线和日志。历史入口候选可定位，当前归档未找到对应的完整观测权重及配套留出清单。接口、状态转移和运行指标的动态一致性尚未确认。
 
 ## 9. 复现方法
 
-从 `feat/multi-agent-workflow` 的检出目录执行。复验命令重新生成期望的类别序列并核验已归档结果。
+在任务分支检出目录从封存数据复算。重做训练使用新任务账本，先执行烟测和独立复验，再使用计划中的固定配置。
 
 ```sh
+r=results/workflow/office-markov-001
+.venv/bin/python -B -m scripts.verify_office_markov_dynamics --stage formal --input-dir "$r/formal" --reviewer critic/replay --report "$r/formal-replay-check.json"
 .venv/bin/python -B -m scripts.agent_workflow check --final
-.venv/bin/python -B -m scripts.workflow_ticket_pilot verify --reviewer critic/replay --feedback-id F-001
-.venv/bin/python -B -m unittest discover -s tests -v
-git diff --stat 696813d..HEAD
 ```
+
+[计划及执行入口](PLAN.md) · [正式数据、权重与日志](results/workflow/office-markov-001/formal) · [图件生成记录](results/workflow/office-markov-001/state_figures/manifest.json)
 
 ## 10. 最终状态
 
-PASS
+BLOCKED

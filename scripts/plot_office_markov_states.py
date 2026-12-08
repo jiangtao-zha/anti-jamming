@@ -74,7 +74,7 @@ def draw_distributions(output, stage, statistics, transitions, labels):
         switch_rate = np.divide(switches, risk, out=np.full(3, np.nan), where=risk > 0)
         axes[1].bar(age_ticks + shift, switch_rate, width=width, color=color)
         bars = axes[2].bar(age_ticks + shift, risk, width=width, color=color)
-        axes[2].bar_label(bars, labels=[f"{n:,}" for n in risk], fontsize=8, padding=3)
+        axes[2].bar_label(bars, labels=[str(n) for n in risk], label_type="center", color="white", fontsize=8)
     symmetric = np.asarray(transitions["flows"]["symmetric"]["stationary"])
     axes[0].plot(category_ticks, symmetric, linestyle=(0, (3, 3)), color="#424854", linewidth=1.5,
                  label="Uniform theoretical share")
@@ -82,7 +82,7 @@ def draw_distributions(output, stage, statistics, transitions, labels):
     first_order = 1 - transitions["flows"]["symmetric"]["matrix"][0][0]
     axes[1].plot(age_ticks, [first_order] * 3, linestyle=(0, (3, 3)), color="#424854", linewidth=1.4,
                  label="Symmetric and directed theory")
-    axes[1].scatter(age_ticks, ages, marker="D", facecolors="white", edgecolors="#244B39", zorder=3,
+    axes[1].scatter(age_ticks + width, ages, marker="D", facecolors="white", edgecolors="#244B39", zorder=3,
                     label="Capped age theory")
     axes[0].set(title="Ticket mix", ylabel="Share of held-out tickets", xticks=category_ticks,
                 xticklabels=["building\naccess" if name == "building access" else name for name in labels])
@@ -90,6 +90,7 @@ def draw_distributions(output, stage, statistics, transitions, labels):
                 xlabel="Capped current age", xticks=age_ticks, xticklabels=("1", "2", "3+"))
     axes[2].set(title="Eligible steps by age", ylabel="Held-out steps with a next ticket",
                 xlabel="Capped current age", xticks=age_ticks, xticklabels=("1", "2", "3+"))
+    axes[0].set_ylim(0, 0.29)
     axes[0].yaxis.set_major_formatter(PercentFormatter(1))
     axes[1].yaxis.set_major_formatter(PercentFormatter(1))
     axes[2].yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))

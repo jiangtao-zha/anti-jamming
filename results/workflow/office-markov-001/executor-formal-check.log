@@ -1,0 +1,459 @@
+Executor self-test recomputed the original formal evidence
+{
+  "manifest": {
+    "path": "results/workflow/office-markov-001/formal/manifest.json",
+    "sha256": "1cd350b37c102992695a620e45f1097b8eaf683f9b9a73816f50d620e8c9c93b"
+  },
+  "subjects": 278,
+  "observed": {
+    "trajectory_banks": 18,
+    "fit_count": 18,
+    "training_interactions": 172800,
+    "prediction_records": 36,
+    "routing_records": 126,
+    "total_exact_test_targets": 8640,
+    "two_histories": {
+      "histories": [
+        [
+          "expense",
+          "expense",
+          "expense"
+        ],
+        [
+          "expense",
+          "leave",
+          "expense"
+        ]
+      ],
+      "clock": 3,
+      "capped_age_q0": [
+        0.6655092592592593,
+        0.08362268518518519,
+        0.08362268518518519,
+        0.08362268518518519,
+        0.08362268518518519
+      ],
+      "capped_age_qH": [
+        [
+          0.5833333333333333,
+          0.10416666666666667,
+          0.10416666666666667,
+          0.10416666666666667,
+          0.10416666666666667
+        ],
+        [
+          0.8333333333333334,
+          0.041666666666666664,
+          0.041666666666666664,
+          0.041666666666666664,
+          0.041666666666666664
+        ]
+      ],
+      "directed_qH": [
+        0.7,
+        0.21,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "argmax_category": "expense"
+    },
+    "capped_age_theoretical_log_loss_gain": 0.02573415789571105,
+    "estimated_formal_fit_seconds": null,
+    "symmetric_archive_comparison": [
+      {
+        "archive_pair": 0,
+        "archive_interval": 16,
+        "policy": "CPPO",
+        "init_seed": 42,
+        "path_seed": 1701,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.5804036458333334,
+            "current": 0.5804036458333334,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.5886442641946698,
+            "current": 0.5886442641946698,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.572136836886465,
+            "current": 0.572136836886465,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.041666666666666664,
+            "current": 0.041666666666666664,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.5482939402703929,
+            "current": 0.5482939402703929,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.4146875,
+            "current": 0.4146875,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.43625,
+            "current": 0.43625,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 0,
+        "archive_interval": 16,
+        "policy": "Standard PPO",
+        "init_seed": 42,
+        "path_seed": 1701,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.5836588541666666,
+            "current": 0.5836588541666666,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.5851680185399768,
+            "current": 0.5851680185399768,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.5820525532969757,
+            "current": 0.5820525532969757,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.041666666666666664,
+            "current": 0.041666666666666664,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.615511144278571,
+            "current": 0.615511144278571,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.39239583333333333,
+            "current": 0.39239583333333333,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.555,
+            "current": 0.555,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 1,
+        "archive_interval": 16,
+        "policy": "CPPO",
+        "init_seed": 43,
+        "path_seed": 1702,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.3916015625,
+            "current": 0.3916015625,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.4,
+            "current": 0.4,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.39165701042873696,
+            "current": 0.39165701042873696,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.3886960832920178,
+            "current": 0.3886960832920178,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.010416666666666666,
+            "current": 0.010416666666666666,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.3827824127214778,
+            "current": 0.3827824127214778,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.3753125,
+            "current": 0.3753125,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.325625,
+            "current": 0.325625,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 1,
+        "archive_interval": 16,
+        "policy": "Standard PPO",
+        "init_seed": 43,
+        "path_seed": 1702,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.61328125,
+            "current": 0.61328125,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.6060254924681344,
+            "current": 0.6060254924681344,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.6202280614774417,
+            "current": 0.6202280614774417,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.057291666666666664,
+            "current": 0.057291666666666664,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.6545181511076711,
+            "current": 0.6545181511076711,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.4373958333333333,
+            "current": 0.4373958333333333,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.5875,
+            "current": 0.5875,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 2,
+        "archive_interval": 16,
+        "policy": "CPPO",
+        "init_seed": 44,
+        "path_seed": 1703,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.5804036458333334,
+            "current": 0.5804036458333334,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.5886442641946698,
+            "current": 0.5886442641946698,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.572136836886465,
+            "current": 0.572136836886465,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.041666666666666664,
+            "current": 0.041666666666666664,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.5744407131460321,
+            "current": 0.5744407131460321,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.53625,
+            "current": 0.53625,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.616875,
+            "current": 0.616875,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 2,
+        "archive_interval": 16,
+        "policy": "Standard PPO",
+        "init_seed": 44,
+        "path_seed": 1703,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.6083984375,
+            "current": 0.6083984375,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.608342989571263,
+            "current": 0.608342989571263,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.6113039167079821,
+            "current": 0.6113039167079821,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.052083333333333336,
+            "current": 0.052083333333333336,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.6225312629224694,
+            "current": 0.6225312629224694,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.4234375,
+            "current": 0.4234375,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.52875,
+            "current": 0.52875,
+            "difference": 0.0
+          }
+        }
+      }
+    ]
+  }
+}
+real 2.36
+user 1.93
+sys 0.19

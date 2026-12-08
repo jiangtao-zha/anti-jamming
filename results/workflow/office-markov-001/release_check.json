@@ -1,0 +1,32 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+  "formal_experiment_verdict": "PASS",
+  "workflow_finalization_status": "BLOCKED",
+  "workflow_wall_budget_seconds": 2400,
+  "workflow_deadline": "2026-12-07T22:56:20+08:00",
+  "independent_formal_review_before_deadline": "2026-12-07T22:40:38+08:00",
+  "release_rechecked_at": "2026-12-08T11:33:41+08:00",
+  "reason": "Original workflow wall-clock deadline elapsed during interruption after independent formal review. Release resumes from unchanged data without retraining.",
+  "evidence": {
+    "formal_review": {
+      "path": "results/workflow/office-markov-001/formal-review.json",
+      "sha256": "5786b341e62655d873f4013d340198eda76299dae4ba20ef1a32c3752f766135"
+    },
+    "formal_data": {
+      "path": "results/workflow/office-markov-001/formal/manifest.json",
+      "sha256": "1cd350b37c102992695a620e45f1097b8eaf683f9b9a73816f50d620e8c9c93b"
+    },
+    "latest_figures": {
+      "path": "results/workflow/office-markov-001/state_figures/manifest.json",
+      "sha256": "619526fc1a0ce8a9c92fe2ba7a278854a2a3847c20371a605d0ce2766adbb3b3"
+    }
+  },
+  "visual_review": {
+    "independent_bound_layout_sha256": "5e17587a36e282c1c395b84406fc2b976bd07c03c824c38f883abf5a8d570aa4",
+    "independent_verdict": "Provenance passed, with minor overlapping labels.",
+    "presentation_only_change": "Put panel 3 count values inside corresponding bars. Formal manifest and trajectory PNG unchanged.",
+    "final_checks": "Matched source, plotting script and output hashes, and verified PNG decode."
+  }
+}

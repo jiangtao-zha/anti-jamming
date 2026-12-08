@@ -1,0 +1,762 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+  "plan_sha256": "35562196857b0b14f74db27b7e459ce47b44e9cf08f72b50a92164862217d895",
+  "stage": "run",
+  "experiment_stage": "formal",
+  "producer": "executor/markov_executor",
+  "reviewer": "critic/markov_critic",
+  "feedback_id": null,
+  "checks": [
+    "Complete file hashes, implementation fingerprints, seed schedule and archived provenance",
+    "Independent draws, reachable transition tables, finite clock weights, episode keys and censored lengths",
+    "Row-by-row Bayesian and frequency probabilities, scores, and identical-accuracy counterexample",
+    "Paired office actions, binary desk rewards, per-update accounting, checkpoint replay and CPPO projection",
+    "Independently rebuilt analytical, held-out, paired, and across-pair summaries"
+  ],
+  "subjects": {
+    "results/workflow/office-markov-001/formal/timing.json": "c06b187ea6855b5ceaa4f92062e04e12a124f6f48437799e9d36868c4df72490",
+    "results/workflow/office-markov-001/formal/routing_pairs.json": "7711b6b840c55da517ca3931b916adcffdd3d08b48cb560e68d161d7388f7078",
+    "results/workflow/office-markov-001/formal/training.json": "ff998eb299d57bad1f1867366c0c016e37f81bb46807cf48a015159df9767c87",
+    "results/workflow/office-markov-001/formal/run.log": "1ccea6d4ec680332644e9e2332b27cf846582518bb322f57b026479dda57402c",
+    "results/workflow/office-markov-001/formal/metadata.json": "f6b067e1ab0f4139e567ddec2ba1282efb3155e1e7dd55a9c12b6adbe72b93bd",
+    "results/workflow/office-markov-001/formal/symmetric_archive_comparison.json": "32eb8bcd9539a0fa9fa7609add5eda4f6cb839cfc3ebc7d7f244b316c2d89e8a",
+    "results/workflow/office-markov-001/formal/historical.json": "eed813e55da69848a2cb0a57cd1b321fd79bd6a7dff1e757a7cac50fcef1e481",
+    "results/workflow/office-markov-001/formal/transitions.json": "d4293c414693e50f1fe94e9f299a3f6faed3ed83548d83251a11f136737ca1aa",
+    "results/workflow/office-markov-001/formal/prototypes.npz": "e05bcf9ce7caa52fe37f53ec020ceefaff79263c6fb93f37585414cb7f52e755",
+    "results/workflow/office-markov-001/formal/routing.json": "0f153aabee654b98c31b0d3dc64f2a5579cb20582f7003f883937bdf035cdbfd",
+    "results/workflow/office-markov-001/formal/track_statistics.json": "711a79df3c5c571e071401f26c9cfe7abcf3e7fc264ca7ec03fdb08e30ca74e2",
+    "results/workflow/office-markov-001/formal/predictive.json": "191ee98b05ff7138bdd301979a5f78661b63c9d9bebb372cac1d6b30aa1ed705",
+    "results/workflow/office-markov-001/formal/tracks/symmetric--holdout-9103.npz": "416e854485c674e04c179b6025899e1c2dbf0442c00e1952e3d3aec078e56ca9",
+    "results/workflow/office-markov-001/formal/tracks/symmetric--holdout-9102.npz": "a1c7d58c8438dbc2fa75d3971397c3e3226af6e3283562938a311ff34258d135",
+    "results/workflow/office-markov-001/formal/tracks/symmetric--holdout-9101.npz": "2f9dac73b70688fa4964383d976674f9e455728e07950527e2c29089900a75f1",
+    "results/workflow/office-markov-001/formal/tracks/directed--holdout-9101.npz": "ef596a697f453bdbaa2ce000c4c9458d09800d181ec69905299ea78d9ba4f74d",
+    "results/workflow/office-markov-001/formal/tracks/directed--holdout-9102.npz": "464851dafbafa2694b853033d7ab50616a327bedfbad3414ceb036a0ff917ce2",
+    "results/workflow/office-markov-001/formal/tracks/directed--holdout-9103.npz": "5d4812a2499d85019b2e6edd0a4bcbb93ad24ac308fd9fe413d97e5337ab989c",
+    "results/workflow/office-markov-001/formal/tracks/capped_age--train-1702.npz": "c9f5f45720c97028dc7806cb10eb14aab2e508f2ffff5093064bf50d73619cc1",
+    "results/workflow/office-markov-001/formal/tracks/capped_age--train-1703.npz": "bc3469e556df207a6a17b657dc3905ac82acbe21a7f97d9b706ccdd42e721dc6",
+    "results/workflow/office-markov-001/formal/tracks/capped_age--train-1701.npz": "69575e49e8b3584fc1870195c32e8a38f55bb64b9f7bb562d0e05284c9bbe7bd",
+    "results/workflow/office-markov-001/formal/tracks/symmetric--train-1702.npz": "b354b698403e73141b3082fcfcc6cf01af0bb3cc53762ea2b412fa86dfd0e638",
+    "results/workflow/office-markov-001/formal/tracks/directed--train-1703.npz": "1b099fe6c6a4a0869b4dfceff825758492f804e40d3c1c1f1c2868afa46b0f99",
+    "results/workflow/office-markov-001/formal/tracks/capped_age--holdout-9103.npz": "3e1656705e2044516bdf4ec98bf074bddddda048767ed73a0266d79611ecfed5",
+    "results/workflow/office-markov-001/formal/tracks/capped_age--holdout-9102.npz": "9c2d8ff888d4265de4fc0734afd2f821e95677ee35a36afb8437673c8bd03089",
+    "results/workflow/office-markov-001/formal/tracks/directed--train-1702.npz": "bb5dc394abd67cc7a5868735701ed3ce7e903a6a8b1e45254a38f259863d63f1",
+    "results/workflow/office-markov-001/formal/tracks/symmetric--train-1703.npz": "e3f8c1d3c03d056da2df6526c143a5453bd5e97323bb5ba5a008a722ad5494df",
+    "results/workflow/office-markov-001/formal/tracks/symmetric--train-1701.npz": "305fbe7e0183ad837040b192b37cc719961302926b7c4013eeca2256f055eeb7",
+    "results/workflow/office-markov-001/formal/tracks/capped_age--holdout-9101.npz": "7e5e3eb0c7d43bd88285cfbc7e1849daead4e8b13797ec17f610a2113799169d",
+    "results/workflow/office-markov-001/formal/tracks/directed--train-1701.npz": "ce7742b944ec3537c2d04365e448a720ec284ed0ef3208929d70367ed8b0d2ed",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1703--9102--final.npz": "2c2c83c2b0fdec2933f1a7652193c5d856915b26a33f1352006aae595527badd",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1702--9103--initial.npz": "313e8733ae415a67e7c7f9b10b6646b27ed9a98953f060f8941cd6c2f6005704",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1702--9102--initial.npz": "20e50f624aecdfca5ecea33b7f03a6be6218f79032449362f217c2ad032896b2",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1701--9101--final.npz": "73e5c5e24b9f0a2d3605f6c514827288131615802fb8c6f1531db5e6a800feb5",
+    "results/workflow/office-markov-001/formal/routes/directed--current-category--None--9101--fixed.npz": "1d498c16034801df07f46e06d2a9e018ba1a1be6b8c11968f7f8c38b71c7e35a",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1703--9101--initial.npz": "ff374c0b454e67ed97ba4b1b1af58c3b676dda2fd79a0ad46f3a3b72d49bbc17",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1701--9102--initial.npz": "fad2d20192ef88d61d05c200d6e7ec08864474fbb4c18068b60d3f7e4124f805",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1702--9101--final.npz": "edc8313b09cd6c184dc8c8a8e685198bf9f4ca161fa94dee551a53f449002c16",
+    "results/workflow/office-markov-001/formal/routes/directed--one-ticket-delay--None--9101--fixed.npz": "7fa42464e708b9dcb63ddd975b24d33ed00a7b52fd2af8ba94b4d1655d629e2c",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1703--9102--final.npz": "f54032bd5da60f6cf5002f273db5be3c695e7a6ccea4ca1588fbb068db6e4635",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1703--9103--final.npz": "27f431aed5a2d14b36b8861b2dcfc71c5b56693ea55bee674111c11d3d6807de",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1701--9103--initial.npz": "f999bf39e2f930ec7adc7b7a9b17980b2b3f31f15f621aca2ea950ec30deefa9",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1703--9103--final.npz": "94b62ef0b99e4eeeb7495e68531a9bf3d5620da27eedcdf33862e78584826af6",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1703--9101--final.npz": "4b7f36e5441cee2ce8dea18540725cc2bcaa6519d4c72fd396c5394842d2c84f",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1702--9103--final.npz": "ca5f995f4ae90a0c0c1a76fb0a5c30404529f20b6bfa44548286f38479a0aab6",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1702--9101--final.npz": "59f560b2800dc7f9d5b7da318c8460298546834ecb8eb5a46421d74edd9fad95",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1701--9102--final.npz": "1a8c809adf2af314ddaf9824ab81018645e6efae9568f24a508e59bc1492b8f1",
+    "results/workflow/office-markov-001/formal/routes/capped_age--one-ticket-delay--None--9103--fixed.npz": "fbbe62008956bb5e98253b3329e143b5c7b94e2b2f8cc34510dac60c36ec2b1c",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1703--9101--initial.npz": "a187325035d7272dbc2345a04e12b454587c37e4ef3dc8845149ac56ecf3f6a0",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1702--9102--initial.npz": "88bedacd89cdc71ca064b68ef340e48423f34c652348d5e6a8e4ac36515adda2",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1702--9103--initial.npz": "b1a0c4da513c910e9552b0172a4ab2176ab932507940b99a953cef46bab13f9e",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1701--9103--final.npz": "b2be998172b631a5a111d91de7fd3edee35820e03ed4fb1f288b87f8c8e3b9c8",
+    "results/workflow/office-markov-001/formal/routes/symmetric--current-category--None--9103--fixed.npz": "b30284c56ad86b4158054353e50ca065929dd67fcdb0901cd2626a59e8ed2d53",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1701--9102--final.npz": "4f7ef39467662739956e38947db827d83ad2ab6f5369c9abb0e774823ab2999c",
+    "results/workflow/office-markov-001/formal/routes/symmetric--one-ticket-delay--None--9103--fixed.npz": "38aaa49c32d93f689f9ca47c6b04a257159afd574074dc5a85ce05381871a5b7",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1702--9102--final.npz": "ec47c81622397c1cd5ac69671a343ea5254c1ee085931c026a0d68e94daa9f7d",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1701--9103--final.npz": "ee3aafbfe7ad06345b8f9b61d18893927b819095584484e1594ebc8da7a4e40e",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1701--9103--initial.npz": "c46eebca7abea2e9d59ea8bf962bd368213a312917b34cec5a7b1dfbcc86dea3",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1701--9102--initial.npz": "804bcb58d4af00243dc1b5f9416c3a668257f13eba298d47b1026e5ce43789dd",
+    "results/workflow/office-markov-001/formal/routes/capped_age--current-category--None--9103--fixed.npz": "56d04c38f90b1be69cd50ac82f4cba4bf2dc07827b90d78042852e0bae5b36bd",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1701--9103--final.npz": "cfa08b81515254ff45ffdeb74946b10de6d4204bc556334866aaaa3ffaa9bb94",
+    "results/workflow/office-markov-001/formal/routes/directed--current-category--None--9103--fixed.npz": "8046bb5a54039bc0c95c2e6f0df79259de74c2e414fe483d5df8aa3122654f8f",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1702--9102--initial.npz": "dcaa1af16fd6cf41f2044c4f9d36951e60c099160d47e1bb940192e73ce324e3",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1701--9102--initial.npz": "28f4fd692f51e6cad5730bec6a7b951a4030b264f3cb19378731715af445fa8f",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1702--9102--final.npz": "99cab7cba2395cbfa87df6e57bd7c9160dc2b317fbf47f7c82f53eb79b0f4551",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1703--9101--final.npz": "5927955a8cfeb11f3ec4d3b92584d397ee7bb04e61d95e1ba42f2242ee59718d",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1703--9101--initial.npz": "507081764131aa1adaf4af9f9be601eb6ef146f1e3944c74364189a0305c7aef",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1703--9103--initial.npz": "38a02cbec92208a401547396fc1a0203d6d003d97f6f75dfd1b231739c9dde92",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1703--9103--final.npz": "9173c4d037388705a42dc4a88a9a88baaec8e6d8e44e358ceba44f96e2594a6e",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1702--9101--final.npz": "564580697a3095062d695ba5ca812df2e9d0ba533620ea47071c3ca33236dfe6",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1702--9101--initial.npz": "da80f7e782449532280a392f6ec19a991c76722fac71eb07b5b0c0edcf24d043",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1702--9103--final.npz": "57faa7460bb4c2f4ed62811f3333c26e97a599ea96742af7b4148801e6b8010d",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1702--9103--final.npz": "64cc98a757f00180e8bbd4d47b2a12fdde5c26b22709bfd1f3d9e8956ffdf83b",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1702--9102--final.npz": "424b58e13e0b88c64e2b757345f0c058c8b219b33e7a962371489a49d6a45b37",
+    "results/workflow/office-markov-001/formal/routes/directed--one-ticket-delay--None--9103--fixed.npz": "b0ac3857b295c9891815e1e8d9347860bde3dabc4b3974968d16fb38da3d3c5f",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1703--9103--initial.npz": "50eff4cf85994ea577e1743fb97ca16aa985cd8494a3a22996b619784049bba5",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1701--9103--initial.npz": "e074e73d33b02b684b4354be2b3045b04ae4e50adf041ea92be578ed34b8ebcc",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1702--9101--initial.npz": "be9c8530e61f374a2dcf70af2145cad7001bae6ae6972cfe57f05d6ace56d737",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1703--9101--final.npz": "e8e35773cb0abbbb466a8f9e4ea1f1a2694163cd0d769ac9a4fa9da972896c69",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1702--9103--initial.npz": "5d3bec5782135ca1848e2d60e5a1957e72e7db8c214372021dd837e436629a5c",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1701--9103--initial.npz": "705ccea6b26f2811e307d7a9fb7cc1857df794aca1c3d5a66411b638a58f82e8",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1701--9101--final.npz": "247c8ed846319fc1d37bea48f7eda10cf52b9d14fcda62150f1b3da8ee6a0334",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1702--9103--initial.npz": "46e239857c35008e73c475ac6a2992b9aca3e9133b23c6637a406132ae337d2f",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1701--9101--initial.npz": "24124ea7525caf7f5fbf260505b556f7d2bfcdb35c1cae63c86a0ae7b06b1fd9",
+    "results/workflow/office-markov-001/formal/routes/symmetric--current-category--None--9101--fixed.npz": "bc6b10348e64168104d70daf836426be0320afdd5280f63f2c37ebfc64aec616",
+    "results/workflow/office-markov-001/formal/routes/capped_age--one-ticket-delay--None--9101--fixed.npz": "f7c9147ba0530db1f5f560b3e8f563a8efb6b0c36de66273e497655c0224ae2d",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1703--9101--initial.npz": "60ca474ef81412e52221ab46e3ae3f1d19bd6228e399eb13c1d924a0fece9fe5",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1701--9102--final.npz": "f7987b0931577a3f65e677133e66210b1f49028a004e5aef1cd656fcb1679a7d",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1701--9101--initial.npz": "d990dd766090a39da53d1af0128017e10bfb85cd276e28d78be5b6684d2b72fc",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1703--9102--initial.npz": "66b5eab020b5bc3d930079f2bb523c132a5e12678ef3b1a3164210be21f690c1",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1701--9101--final.npz": "e14be14f9b1bf127fd6c5e0e8db26f3773ef6021a745d6b230fa2e83e7939b9a",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1702--9102--initial.npz": "b99050c0e1e11b23a1d14d4793b6e70a51c402f9107cc52ce24dc20d3c39d40a",
+    "results/workflow/office-markov-001/formal/routes/capped_age--current-category--None--9101--fixed.npz": "7b7e879b7fd439403e77964cbe810c1a8722e978f4d318122a1ebc9ac027cb47",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1701--9102--initial.npz": "637f4166f0434cc74a08d17fdffe233ce8200711106eb8aa84f9a999cf124a27",
+    "results/workflow/office-markov-001/formal/routes/symmetric--one-ticket-delay--None--9101--fixed.npz": "0639d7e190142f0a219631944adaa988f0529f3626f19ecb5711f463befe23b4",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1703--9102--initial.npz": "bd9d706bb1965458f875280e9d71188a145654a7ee110148b4ca060bef3d6912",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1703--9102--final.npz": "8e165d9993efdfc6e8136e50fcac977e72c8b6696e73a71b256f140d807fb3d5",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1701--9103--initial.npz": "843a69a0b020b66b8a39fd4261f1c155ea467b844dd18f5900965bee03c83fba",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1702--9101--initial.npz": "2a6e295cc79b62f016978d9218ce6830acfaac17158225f14af284b04fb21981",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1701--9101--initial.npz": "42b54403c0efef4fd6b320f39d971cc157d9cbb8aedc97f3930aed449c9537df",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1701--9103--final.npz": "102921ec27865302d3d750ac24188925a39402d3c67a2d08944a14feed39cb94",
+    "results/workflow/office-markov-001/formal/routes/capped_age--one-ticket-delay--None--9102--fixed.npz": "e5ba774912ab5904ed4775a0dae731d690999ab1c8eef102552bbee37cca2db5",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1701--9101--final.npz": "0de89c98d69a5f14567b3693f07bc563bfc5a316a115258280b38313612fd00d",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1701--9103--initial.npz": "0ddd695973124a55b333e52d692e285af21db59f8dcb8660a1ac556d1a2d6c89",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1701--9102--final.npz": "74695e168706a05eb395a528956468a464219c9e043a1e14b19beb3a68edf6ae",
+    "results/workflow/office-markov-001/formal/routes/symmetric--current-category--None--9102--fixed.npz": "9e875259be2e6d3453c65f4ac013967303d2eb46de711cc4c103c825be331734",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1701--9103--final.npz": "38b3bd7951ebe205d8827c3455fab2c2cbd6642b0e8998af03a86d219ed4ca50",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1703--9103--initial.npz": "44633712d693cf722e0b016e6facb920dd82246d326fb83d086be378744212ff",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1702--9102--initial.npz": "1fca7cf2adf1c1267c6be15feba77e00ee04d5973c67554718fd8757dd4c05da",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1702--9103--final.npz": "f242d1037495efb9098d90b0dd1ba5fb058b2ae3538690703e12a59ae9066f4f",
+    "results/workflow/office-markov-001/formal/routes/symmetric--one-ticket-delay--None--9102--fixed.npz": "8f23cea43cab025aee5ac04365f955f7a752a7eae60bdf2562dc44b7be628a34",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1703--9101--final.npz": "584ca99e6e4648efeaa4408855315933449b80097c909ac70e60b6d818a462f4",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1702--9102--initial.npz": "fe3b6d72a95f6bdd230bb64595724fdefc6e50d7bd1ed1df995a5825e26e36a6",
+    "results/workflow/office-markov-001/formal/routes/capped_age--current-category--None--9102--fixed.npz": "ae8fd6933c9a2df6f07da6e2f8f8fd23fb25f70671229e55994fc220023e8164",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1701--9102--final.npz": "ce4a42695f11f8eb9a595938133df056ed4a6f70704d162d569a163056f0d395",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1703--9102--initial.npz": "7f9ed1690784f998926e4541dae758512c864aac9b7a16bcd3196b79e07ccfb3",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1702--9101--final.npz": "f4b8b499a24c6e4cace87f63bb9bba54761b0d35421857ab5da4f1cd10174f0d",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1701--9102--initial.npz": "ca327d239756203035dca060c41e1c9e07f8fdf16d317ac152b47a68132cf829",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1703--9102--initial.npz": "f2b53dcd00f7b03b4d03f5d0042bd69150a56673ec3c0ba05d13d6dc54dc9dda",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1703--9103--final.npz": "f603393c9777271485d45476c4b1f83f668e2d509da09f6b7c254f1c9089ff5f",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1701--9102--initial.npz": "14f50fa70d990f9612d88e4c7f560fe0c02001aed0607fb0ff7b698a2ee7014b",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1703--9103--final.npz": "592a14e95dc9960716329c12f67b7919266e5f3d74ce0ce2050683d639e52ae7",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1703--9102--final.npz": "1c711a17a6dc1c489ee38b9b2194c6696a6d417edaaa50d721537fb276e95e13",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1702--9103--initial.npz": "094fd81100ff94c6d16e986cde2c1bf05dbc0a2be76c3990cb1adcaabe477dd2",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1703--9101--initial.npz": "414ef493cedf892932c81722847c4b445c840762e2ebde3b97c473918e112279",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1702--9101--final.npz": "39363927155acfdc3d2945fa5e6dda804c50b46229060c5de9051dc1b049f60a",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1703--9103--initial.npz": "a0f1d747c79bde30a853452e991ee66afdc0102d5df076decfaa4266ae622df5",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1702--9102--final.npz": "99173c922260ab1d269b5c9427bfa16c5c10ca6b8f7b9841b2f913ad1bc4137d",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1702--9101--initial.npz": "fe14e6dc9a432fd63b18660d5dedc18136405270069b92739ac94afbc1523812",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1702--9103--initial.npz": "f485cc29f62a5c2f8f42c61d2ca27e648849dfcec86d3e3177298e3f40c6f1fd",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1701--9101--initial.npz": "d687c8247121c23453d2d7cdc0eeb604242e40cdda6f8aa85eef1a4d61451cf3",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1703--9101--initial.npz": "03172d1bdb0194583fa114b43c850da39a8a5a7901382aefc7c0e6236d246191",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1703--9102--final.npz": "a0323fb132805e36afaa24ff870fc7975ffa049b683f24541099a392c05b9665",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1703--9102--initial.npz": "ca8d9b3a8f779588c420cb6d4d17e076f53f124e6c0c837352887c8c70e88281",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1701--9101--final.npz": "5e2e17136d41703da3ce6cc1ef1c1f7777b6f03b7ac53f5d2c986c0325c54137",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1703--9103--initial.npz": "31f68ab885c6124da5df877dbf5f0456ed026fe3655364ff46018cb0759f9a95",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1702--9101--initial.npz": "913e56c3b8231d8b0e2ecb0c819b70d2d2599fecb6f348e70b6cc94818fc11bf",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1701--9101--final.npz": "64f621ba47cd014dddea031ce623162d0e8cd5ed17867abdaf7722f3b9b335a4",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1701--9103--final.npz": "25c1df37eeb07495c83f463404606d508767c55a01a598bffdfef2fa8c06a3e7",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1702--9101--final.npz": "1e95e4d9aa0429622bc0a0940bd756a7004c083388668416674fad0e39f27910",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1701--9101--initial.npz": "1dea06cc05f82848d359e01ab4a5c76be708638940423b38f602458e19f198d8",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1703--9103--final.npz": "554421bdb697949fb8bff1f8e0de764766b5bc527348f6fb3e12360f5b81024b",
+    "results/workflow/office-markov-001/formal/routes/directed--current-category--None--9102--fixed.npz": "12a28effbdf232dee0dcd52a03fe0b7fc3ceebe6d582b1e6479018c640443c01",
+    "results/workflow/office-markov-001/formal/routes/capped_age--standard-ppo--1701--9102--final.npz": "3f7621af6758480e239d044199adc8a668638682d89e5ab14f4000fa86f05b76",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1702--9101--initial.npz": "f91195fb8fe637efde0059ded7e710d46a94c06fc4b6ea348d0d4c0c6f1ba0d0",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1703--9103--initial.npz": "e83600396ea82f71988b4e24d368ea205c7dc9c8541f3b34a747f15322492e59",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1702--9103--final.npz": "07b78cd3cddd3f0edf89f61ddc147e00a1c746d22b143a84f6368c54abd0c1aa",
+    "results/workflow/office-markov-001/formal/routes/directed--cppo--1703--9101--final.npz": "9221bcde3911c2f0a1780462696fa6f14afe4450f1a0f5e0298031e725edb6f0",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1703--9102--initial.npz": "9643146ee6f075f119a85dcfccf79ed29c261d962e3bd2be8e2f63c976517722",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1701--9101--initial.npz": "0c2b953d4a1f6a6e05109398400d1fe211a175c02e0d1cea696a77960dc9d3b1",
+    "results/workflow/office-markov-001/formal/routes/directed--standard-ppo--1702--9102--final.npz": "0012c83b0e77b26d0c853b911aa2aed854335976a8f701c56f857658ecb2018c",
+    "results/workflow/office-markov-001/formal/routes/symmetric--standard-ppo--1703--9102--final.npz": "f0a651f7dbb08e07950c12a4013514ac59c34a58f3c02d504570cc1077698962",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1703--9101--final.npz": "01f3ba014219f266fefa14134bea2a94dd22c1569fe3448c13b0c3c5a17e70bf",
+    "results/workflow/office-markov-001/formal/routes/symmetric--cppo--1702--9102--final.npz": "bc4c65979681ae526baf6663b6aceb3bb5c956ad179f43e1dbc0352a5c8817be",
+    "results/workflow/office-markov-001/formal/routes/capped_age--cppo--1702--9103--final.npz": "6faa5268706aa56169e9b5ab4265823831f21d81d92b8bfcea980985f7bb3a50",
+    "results/workflow/office-markov-001/formal/routes/directed--one-ticket-delay--None--9102--fixed.npz": "d0d6bea516b45280feb831749168c173cae47217dd4a67107577855e46197a16",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--exact--9102.npz": "8a4d3ebc70ece2770ca76d07e01d2e3723a5300886c06d3eb3099d247fa8b38c",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1702--9102.npz": "002fc0d9c3821ecc05037cbc413349a60c495c329562c2167819ec332cc0a4d1",
+    "results/workflow/office-markov-001/formal/predictions/directed--counts--1702.npz": "6f387c3f3f625adccbbc220e6b3eae067d70a001951066439934af9119b63d78",
+    "results/workflow/office-markov-001/formal/predictions/directed--counts--1703.npz": "38568d740a1f6bbeb73e7aff4e961a25ee83163958f24d756384269377a1c6b6",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1702--9103.npz": "d24a32acfdc28ebd22b80e83f4f42cd497567739e93217842f8f87280b563378",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--exact--9103.npz": "32dda9c443303e974406a1f2eecbaeb174ffe2745a2608bc6e5ec6d48b64ebc8",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--exact--9101.npz": "03ea97d1185e1922e96eb8584c0f66ee69ca9c8ceee6c90a1126e2e39223d9a7",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1702--9101.npz": "10903af096811bc83fadbfb820bdd67c48ff8e8f00838712e9ec1d125fc40189",
+    "results/workflow/office-markov-001/formal/predictions/directed--counts--1701.npz": "3200d0322c93ec8268939557974e7a147490e3ed9c4a951847e8edff437aa46b",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1701--9101.npz": "5a6aa4617a485918cf2e283219528c8797fa7dec550bbe879006547e2019f616",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--counts--1701.npz": "32f004565fa3d416faeec6347d30912571b72ca8794a948dc30dec718360bdd7",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1701--9102.npz": "a4940430b74fe731b548078114fab19afcc2721454ac04bcceec048a3d7a9ac8",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--counts--1703.npz": "4ac185958cc62a16c7d796c84f62bc502a054fb8234f860544e01483051e0364",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--counts--1702.npz": "cacfbb393a7e104a7db97a942826ef88d2677049dd1a870baf07339a5789eda5",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1701--9103.npz": "0325b206daa2ad5a3746f1505bdaaf2631d9c47be7d04e883d5467b8e3c39f88",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1703--9102.npz": "b3b94dd3ea53d093456b48888b76fdd17496b8284220419d2fa06cae8bb7ff94",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1701--9102.npz": "982b7ed16819ba563073b64b7ef8d0838fc514091888cc3ca55a5104c86da217",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1701--9103.npz": "8276b07769cf99ab271f736fce046d8d23879471f084b73fb73b353d8303cef1",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1703--9103.npz": "3435a2fc80e9e7141a70843920a42ddc56c63f3fd6920edec4db00508d59f5f9",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1703--9101.npz": "8d2e73b981dae0a4156bbbbe6ac4c10e8ec2b624098eb36803351443e61c3383",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1701--9101.npz": "53db9b255b772dafabbc3357eccf661dbe8486b096e43fd0c2df9e2477152129",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1702--9103.npz": "fcba1f6482e9b3816af241f75251e014bc0a6c3fe203e1a4e5262bb4d12132df",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1702--9102.npz": "0e0eac18a6baab6b1577007a31d8ae538bfd36c69ff5902d3986e94f3a7ba49e",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1702--9101.npz": "754ebf19f59077831b417d8c6bd1fc3965c2786c5566d357a45ed351d795be2d",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1703--9101.npz": "e8ec24a36d541d6f4b2059a50e09de1fe48c2070de78b9be1bba09e8c2f87d6f",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--counts--1701.npz": "46221b84c6d3d4d169c355133ea24329d8500c04983331a7443ed91683782d21",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--counts--1703.npz": "66947c931326cb6f5d4012e51b7da371fc48789887f2ba7bff2afd1264bd03f3",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1703--9103.npz": "f59add27b1436b57e87f1407a329f39fa86389b0e066068a81cc3acf0a11de69",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1703--9102.npz": "221e3c63e5283756cdbbb6369982e9680b6f4810144bd65e02a65fb6faca61fd",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--counts--1702.npz": "092591f2898b7e5217fb7215b7a4eababf85925849ed170b2ddc8d856b00f23e",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1703--9103.npz": "43c4501da847e91923d85edd1d49366f6e182f566b77092fd11c5e137c8dd4f1",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1701--9103.npz": "2323090158464f9d508f73ce856ced62e8289af5ce3c8d6c1583e26e4fe3a894",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1701--9102.npz": "9f1cb0972e6224cbb93d10ae290a5142bbd1d51659f2495a908f7385cf449a9b",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1703--9102.npz": "20bdf1284388c1438c2d0784df70ef5e7085fbc16294907433091b70f62176d3",
+    "results/workflow/office-markov-001/formal/predictions/directed--frequency--1701--9101.npz": "29e626ef9c008c908c264960d231535e64d41f1b201479a69d22212e9807c1b2",
+    "results/workflow/office-markov-001/formal/predictions/capped_age--frequency--1703--9101.npz": "4a69834405bafca46feae7e0525f7f3a04ed1c6b706a8f722867b683d8eaf65a",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--exact--9101.npz": "a1615cc490e6904e40c8e70f79694cecaf5bb9ee263a7b2206c67cbe77123099",
+    "results/workflow/office-markov-001/formal/predictions/directed--exact--9101.npz": "3546f3a5fd467ea5add7cd68134b9bdc44b72b0fb0a56e0ecdf8647894cc4c86",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1702--9101.npz": "802bc4612108856c0dbba3e8b3ea39feceb99d0b828c21b06b36dbc73a9bba96",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1702--9103.npz": "db21e434aad66777e3397920be2625ab8d79bd5f99db2414e375e9335ba0b3e0",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--exact--9102.npz": "3db109dfe9827acdd3dbf018caad7f20e549ff4fb3d613aa869180df62026d52",
+    "results/workflow/office-markov-001/formal/predictions/directed--exact--9103.npz": "65dc4c9d18974b14e995d2d2f86352934c0b985f2ece9bd0d04f64ec2fb748bb",
+    "results/workflow/office-markov-001/formal/predictions/directed--exact--9102.npz": "254261ad28fed6ee45c2264349e2298293e1fe53a83588e33d0e0d22c93da02e",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--exact--9103.npz": "3e0b55fc5d140bcdb8b3a06539f114dbb0e2301069efea8ff25b10b03cd45092",
+    "results/workflow/office-markov-001/formal/predictions/symmetric--frequency--1702--9102.npz": "a5cac1bcc0499c19c354644041386a2e74440ef973c0e9222026fb3d889fbe9b",
+    "results/workflow/office-markov-001/formal/plots/prediction-probability-scores.png": "81bcadadb21bae1c5714d4334e47ec0b4bf328d4c2e46cbc4f64e08d8c5d3a63",
+    "results/workflow/office-markov-001/formal/plots/prediction-accuracy.png": "c1b60fc5cdfa33cc8753134d49767a83824719f98612d59b30c616659e3b471b",
+    "results/workflow/office-markov-001/formal/plots/training-reward.png": "aefb5cd28905db6001a2e3828f304ae4437d6f1396c29e07bc4000a3fd705bed",
+    "results/workflow/office-markov-001/formal/plots/routing-hit.png": "31bb92f6fbbf43775d363c261a22be056a2ae91cd8ef0c193709b011f8ffacf6",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1703/summary.json": "9fabf1711c848aff43fa4a5aecb25ce350547264bff1d65a027532755436f1b6",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1703/updates.csv": "34562ed57fd1ab9764405b196ea127bb5308203dbf83388d69cea12e24152297",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1703/agent.pt": "5421ba478a42923758fc7628a2a3ecbfa268b1c536ac932ff02e9c3dfb9cc248",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1703/rollout.npz": "34f7ec90501118fc3c418a64174844b69036ec50f18badcd5701f1608d07a0a7",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1702/summary.json": "16af06d7fcff0ebb2b33716e679756546c8bb5854ab8a837cc7a52d4657b6882",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1702/updates.csv": "618cb6f470bc1532d8dbf83a287395a3aec8339f5b4d6920caad25151ef95a3a",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1702/agent.pt": "28e16c8e70444f2e098911e04b9ddf5b2661798e85397b48497091e0280e628b",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1702/rollout.npz": "a3ad87e8208c0ebb11a2fa265cc770c9cc9f8d8e417089e646fed5fd0d0745eb",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1701/summary.json": "0cf847df9be26c1c760ebfc9c57bb4576c726fb8844ac3f7966ab4f5d7236a5a",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1701/updates.csv": "e4a1b2ca67916c48df35a2af4314483943b9e7a12c1b51751726a24b13dce04b",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1701/agent.pt": "9b3e34dcbec31d8dc61e0199881c1ca255dc24c48ee8523e4bb50436de0328c0",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1701/rollout.npz": "38c5f603a50653781f909bbe0d212e32d518117f301f6c59983bf6500bb346ac",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1702/summary.json": "5c553d278d5f7fc5e3f6a0c27e311d690147f1fde7ebc465f226d22c7935c216",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1702/updates.csv": "ba1b9d4170252aa6dad00f92ed094cef5e2ef321f45cc7a4d70c65ca8612c251",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1702/agent.pt": "8c4b523e015bdb9d6ba1702e8de2d9f29d6917996e66db1ee56bf37f51eb835a",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1702/rollout.npz": "e1e4b1fac5368df3d49e7fc7c382c8cc4e54d36188eaa9f513365adac113ad7d",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1702/summary.json": "6669baa189ec3b0c668cf0c19786fdd654424fffc7f3afe0c4d1555d25ba3f68",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1702/updates.csv": "95a8e652a48c633e3c6a762e8c26f9831dbdd5f7e7e54dba375051bae3cc9636",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1702/agent.pt": "bc25f3c7c3c1971f942fc9466ee978406f74f05587283cc24f0d10e0f513e5b6",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1702/rollout.npz": "1b0183ae8e32a8c566be838125e38b399ba646b1c58fe1664d5519e4fa207b7a",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1701/summary.json": "e57345a25ecd43beb33e2d9c6b4fece52ee33a283e5b76d55eb0b52a682a0678",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1701/updates.csv": "752a3f005aa7f6f54626a26bc308c4bdd3f602964dda2c0ebb25f9c567cfadf4",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1701/agent.pt": "942d567968b0f421e5310aea18821f059be4dcbecaae669ffbd3b7ded02968e0",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1701/rollout.npz": "5b482a2f4f02f829b920fabc6ccc5974afc4ebdeb15e49c8eaea771676de922f",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1701/summary.json": "bdf84aec53bec0a7722554301944e484ab7eab209e3f7e6e86f157e954676860",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1701/updates.csv": "a4f24a6891c1e3e8fdef042341f89985d798dbcfb7fca228f2d81ceeee6ebc7d",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1701/agent.pt": "250af7b5fd831d4745d231e05cefa371f35c067c8a5a2f1e1a66b92119e3fce3",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1701/rollout.npz": "62ab5f1da58bc39d2db1e849a5dccee9b3ace3cedfb6e6c8e7c9896e5f5fd131",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1703/summary.json": "12e47ef8a7fd97c58a15349e44b46c2993166318a02f645473abc76731a7cbe3",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1703/updates.csv": "98488a2dca23878a859a1f1a6efc6b6327bb6a35a7331bb081535a8563585e34",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1703/agent.pt": "380383c8c56870e3b64b0fc271c904876a146418a6bb9c9308ceabcf48a4ebe9",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1703/rollout.npz": "3dfd82f6677709d9a3689b3cfb1a6a68fa208860bc80bba747a89bf6a3c71f15",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1703/summary.json": "ff2d5dffe9eeb8bd94f9febe47281adeb725a6cc5b9b3791ed26c514eaeb52e2",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1703/updates.csv": "56cd5f0f26a18bdae687a3bffa7fe74bf40c7a433f8c4761ecbaf026e605c9bc",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1703/agent.pt": "bebd9b764163bf2c08b773a72728596e97510caabafc8883e152177545564b5f",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1703/rollout.npz": "9474873b2ac86c7b57329b5ca06fabaf9709b577af42a9591a67cd2046af9b4f",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1701/summary.json": "45355caf182edfd7a24d3e90c754fefbff421ed554dd2b88d1757044df32b073",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1701/updates.csv": "e0b56ddced5b87aabba259951c0e26e9d55c8c8f950be24fde391a8a8094c0a8",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1701/agent.pt": "5ce433432c09d7f90f9e44d2ad6e59229a625a2a258dc55b8d792d323fffb336",
+    "results/workflow/office-markov-001/formal/fits/capped_age--cppo--1701/rollout.npz": "c90163a979367d264f70b202472b8bc4c67cfdecc70729451d0312f1c0381045",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1703/summary.json": "17acf9894094be254b12efd9dc7dcb231fba23abf7a5e802534c884a6f292f4a",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1703/updates.csv": "1566b8999e63a74f883f2380f752aab12b92b532bf17f22fe4bd592ab9e659af",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1703/agent.pt": "f25a656ae35d1c333ba777bd88f8a943168e671498feb0b6f9d19ccf48475604",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1703/rollout.npz": "99a570d1bee319cde9fc992f9b82ca347fa605b8f84a079fd1e321a79ceb4504",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1702/summary.json": "b12ee65d4f0704af9339a247911d4661a8bbb904ed490296e07b449b16355d0c",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1702/updates.csv": "403355dd5f4b01c8cf053b9a81b442c45117daaa7e45fa9e7283c8870c0c3ef2",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1702/agent.pt": "827d85ff22e8a61fc947c9576ad980311676971fa05597d8e49e2ebd2173eeb9",
+    "results/workflow/office-markov-001/formal/fits/capped_age--standard-ppo--1702/rollout.npz": "74295a499ad3cc6ffb3b312dc9160439dd2e24f0b31e06a00cce75c419376a0e",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1701/summary.json": "51c4eadefc4e0ec6428de5fd9e08c2b1fcf8240da38d3e539569324d9c21ee66",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1701/updates.csv": "f527cc5eb0c27cf36ae16861b3255128949089578a1d1b14014dcf78b50d067f",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1701/agent.pt": "4267f680d1998442367243159cb344e5a7a2d31a43de59fc44171a658a482beb",
+    "results/workflow/office-markov-001/formal/fits/directed--standard-ppo--1701/rollout.npz": "0d469b4fc775769e2848826cbfda172e94e332d92adeff9f5872db64aae4ed8a",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1701/summary.json": "efce67e181bfe5fd7ad1ee085bfc86968d3c3016829c21db387b955967912aad",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1701/updates.csv": "4532cb1cf8fcbe811cf101d6a42c0d8514eaf056844283fda69afb80d8fc69e1",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1701/agent.pt": "af4733c0394b2d8f1ea80bb4b2de756df70867e520d8436adce687364f30c81c",
+    "results/workflow/office-markov-001/formal/fits/directed--cppo--1701/rollout.npz": "05d0d4ddd7a623a88911ba9696a497d29dff3dc55dd1d565cbe0aa939dc466b8",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1703/summary.json": "6421cd0dc34fc58effafb22abc80e1546edb6afb1a228b058d1f5441b03e9ae8",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1703/updates.csv": "e33c88c0cd2f72ec55d70a79a5efc1e1c33ec8fa4ec2410c16c20bc6d5ef9499",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1703/agent.pt": "04a24c7437325d8cdc92a08257eb7381ba0ce47e88ae13460b729410290a7039",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1703/rollout.npz": "2724c8459913ee7c0ad988895e73da9145f53d85c79812f6ff746823239de027",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1703/summary.json": "c21c1af1b10619dcb10b4ab6f04e97618176e6351a4348b7de103a366d886807",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1703/updates.csv": "f244265640e81e619eef9d5752af2dd1f77916ba0aa2e99b850b1caf9e86fbaa",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1703/agent.pt": "d7bc11033b4e5a0d4dd4ad87c3a4a1984b88f2ba30f3eb24c090efe5a151d517",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1703/rollout.npz": "8949731bf1d45884feb2ede7e2c64f192943c87718b077a91516aaa7f3cc92f3",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1702/summary.json": "8f80b2d23e896a2c4860da89e5d6f07c026ede023213f68b5e78cf4266dcb65e",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1702/updates.csv": "b0682d766e835c16c4590e0563e52e55606b9017ff10c06c1289bc5f86ee5f19",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1702/agent.pt": "42e5748391f0be09ff9493a3cb964e360e0ee2e02137a29cd29dee20ba0b06c8",
+    "results/workflow/office-markov-001/formal/fits/symmetric--standard-ppo--1702/rollout.npz": "c513e7422cb1ee98638dfa34045d604670845084f02a64a18b12d38472bb7092",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1702/summary.json": "136a96af61aa249b4f952d7e05a7ba60094c5cf23320ac04ca5d23602281afc3",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1702/updates.csv": "e3f0a96e772c8df10fde2d44853c382eaa4fb993bc26a356c99f2fd4d467320b",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1702/agent.pt": "65ff0f241a5b681658a80e35e2fa9b8cbcf48e7182fd472592854deeab87d723",
+    "results/workflow/office-markov-001/formal/fits/symmetric--cppo--1702/rollout.npz": "a7754136c803dbba1e56b9cbc62f98b1a2877e4b5d455fedd9c30723592dba35",
+    "results/workflow/office-markov-001/formal/manifest.json": "1cd350b37c102992695a620e45f1097b8eaf683f9b9a73816f50d620e8c9c93b"
+  },
+  "manifest": {
+    "path": "results/workflow/office-markov-001/formal/manifest.json",
+    "sha256": "1cd350b37c102992695a620e45f1097b8eaf683f9b9a73816f50d620e8c9c93b"
+  },
+  "implementation_sha256": {
+    "scripts/office_markov_dynamics.py": "5be1a7351fdc69022dce3432397fafa2377f36d86688a81696c9fcd71003afad",
+    "scripts/plot_office_markov_dynamics.py": "fb33a4acfdb0ddabcd1eb820c9b36235deb964e7e0892f2d5e91dc3f0fdd7768",
+    "scripts/benchmark_ticket_routing.py": "7d924a66ae5263bdce99a47a8bda285686939b3ae17b93fe0585a814621e3807",
+    "results/decision_training/office_600ep/run_project_models.py": "7cd7b16b79b3d76d6626416cfe7dcf98787cbab4a171aafd38ce3107d2cd1a2a",
+    "rl_framework/config.py": "72683f38d2a377fbffb6706de7e9ae056ce31a9cd2c446f355b41ca9e15851d5",
+    "rl_framework/ppo_agent.py": "8e2315333aa33b6dfdb20a4d7cc156b967500fd71b7a22271d359d1455f48a3d",
+    "rl_framework/utils.py": "7ad2d617155bc76d80db47e204b11f2011a0af2a46b787580a0865318da381b3",
+    "scripts/verify_office_markov_dynamics.py": "c4362f65546c97ae8cf1c0531aaf941b8786f84791637611e9c919d0550b94c1"
+  },
+  "verdict": "PASS",
+  "observed": {
+    "trajectory_banks": 18,
+    "fit_count": 18,
+    "training_interactions": 172800,
+    "prediction_records": 36,
+    "routing_records": 126,
+    "total_exact_test_targets": 8640,
+    "two_histories": {
+      "histories": [
+        [
+          "expense",
+          "expense",
+          "expense"
+        ],
+        [
+          "expense",
+          "leave",
+          "expense"
+        ]
+      ],
+      "clock": 3,
+      "capped_age_q0": [
+        0.6655092592592593,
+        0.08362268518518519,
+        0.08362268518518519,
+        0.08362268518518519,
+        0.08362268518518519
+      ],
+      "capped_age_qH": [
+        [
+          0.5833333333333333,
+          0.10416666666666667,
+          0.10416666666666667,
+          0.10416666666666667,
+          0.10416666666666667
+        ],
+        [
+          0.8333333333333334,
+          0.041666666666666664,
+          0.041666666666666664,
+          0.041666666666666664,
+          0.041666666666666664
+        ]
+      ],
+      "directed_qH": [
+        0.7,
+        0.21,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "argmax_category": "expense"
+    },
+    "capped_age_theoretical_log_loss_gain": 0.02573415789571105,
+    "estimated_formal_fit_seconds": null,
+    "symmetric_archive_comparison": [
+      {
+        "archive_pair": 0,
+        "archive_interval": 16,
+        "policy": "CPPO",
+        "init_seed": 42,
+        "path_seed": 1701,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.5804036458333334,
+            "current": 0.5804036458333334,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.5886442641946698,
+            "current": 0.5886442641946698,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.572136836886465,
+            "current": 0.572136836886465,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.041666666666666664,
+            "current": 0.041666666666666664,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.5482939402703929,
+            "current": 0.5482939402703929,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.4146875,
+            "current": 0.4146875,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.43625,
+            "current": 0.43625,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 0,
+        "archive_interval": 16,
+        "policy": "Standard PPO",
+        "init_seed": 42,
+        "path_seed": 1701,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.5836588541666666,
+            "current": 0.5836588541666666,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.5851680185399768,
+            "current": 0.5851680185399768,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.5820525532969757,
+            "current": 0.5820525532969757,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.041666666666666664,
+            "current": 0.041666666666666664,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.615511144278571,
+            "current": 0.615511144278571,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.39239583333333333,
+            "current": 0.39239583333333333,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.555,
+            "current": 0.555,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 1,
+        "archive_interval": 16,
+        "policy": "CPPO",
+        "init_seed": 43,
+        "path_seed": 1702,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.3916015625,
+            "current": 0.3916015625,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.4,
+            "current": 0.4,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.39165701042873696,
+            "current": 0.39165701042873696,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.3886960832920178,
+            "current": 0.3886960832920178,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.010416666666666666,
+            "current": 0.010416666666666666,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.3827824127214778,
+            "current": 0.3827824127214778,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.3753125,
+            "current": 0.3753125,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.325625,
+            "current": 0.325625,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 1,
+        "archive_interval": 16,
+        "policy": "Standard PPO",
+        "init_seed": 43,
+        "path_seed": 1702,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.61328125,
+            "current": 0.61328125,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.6060254924681344,
+            "current": 0.6060254924681344,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.6202280614774417,
+            "current": 0.6202280614774417,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.057291666666666664,
+            "current": 0.057291666666666664,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.6545181511076711,
+            "current": 0.6545181511076711,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.4373958333333333,
+            "current": 0.4373958333333333,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.5875,
+            "current": 0.5875,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 2,
+        "archive_interval": 16,
+        "policy": "CPPO",
+        "init_seed": 44,
+        "path_seed": 1703,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.5804036458333334,
+            "current": 0.5804036458333334,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.5886442641946698,
+            "current": 0.5886442641946698,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.572136836886465,
+            "current": 0.572136836886465,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.041666666666666664,
+            "current": 0.041666666666666664,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.5744407131460321,
+            "current": 0.5744407131460321,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.53625,
+            "current": 0.53625,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.616875,
+            "current": 0.616875,
+            "difference": 0.0
+          }
+        }
+      },
+      {
+        "archive_pair": 2,
+        "archive_interval": 16,
+        "policy": "Standard PPO",
+        "init_seed": 44,
+        "path_seed": 1703,
+        "rollout_reward_mismatches": 0,
+        "metrics": {
+          "greedy_hit": {
+            "archived": 0.6083984375,
+            "current": 0.6083984375,
+            "difference": 0.0
+          },
+          "macro_hit": {
+            "archived": 0.6,
+            "current": 0.6,
+            "difference": 0.0
+          },
+          "switch_hit": {
+            "archived": 0.608342989571263,
+            "current": 0.608342989571263,
+            "difference": 0.0
+          },
+          "stay_hit": {
+            "archived": 0.6113039167079821,
+            "current": 0.6113039167079821,
+            "difference": 0.0
+          },
+          "greedy_perfect_episode": {
+            "archived": 0.052083333333333336,
+            "current": 0.052083333333333336,
+            "difference": 0.0
+          },
+          "expected_sample_reward": {
+            "archived": 0.6225312629224694,
+            "current": 0.6225312629224694,
+            "difference": 0.0
+          },
+          "steps": {
+            "archived": 9600.0,
+            "current": 9600,
+            "difference": 0.0
+          },
+          "ppo_updates": {
+            "archived": 600.0,
+            "current": 600,
+            "difference": 0.0
+          },
+          "adam_updates": {
+            "archived": 3600.0,
+            "current": 3600,
+            "difference": 0.0
+          },
+          "rollout_mean_reward": {
+            "archived": 0.4234375,
+            "current": 0.4234375,
+            "difference": 0.0
+          },
+          "last_1600_mean_reward": {
+            "archived": 0.52875,
+            "current": 0.52875,
+            "difference": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "errors": []
+}
