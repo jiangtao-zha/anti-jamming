@@ -149,29 +149,29 @@ def visible_history(categories, episodes, steps):
     return np.where(positions >= 0, categories[episodes[:, None], positions.clip(min=0)], -1)
 
 
-def markov_posterior(past, steps, *, last_only=False):
-    """Filter joint category and capped age on the previous eight causal slots."""
+def markov_posterior(past, steps, *, last_only=False, transition=TRANSITION, clock_prior=CLOCK_PRIOR):
+    """Filter category and the three category-major hidden phases on the causal window."""
     positions = steps[:, None] - np.arange(WINDOW, 0, -1)
     if last_only:
         last_slot = np.max(np.where(past >= 0, positions, -1), axis=1)
         past = np.where((positions == last_slot[:, None]) & (positions >= 0), past, -1)
-    probabilities = CLOCK_PRIOR[np.maximum(steps - WINDOW, 0)].copy()
+    probabilities = clock_prior[np.maximum(steps - WINDOW, 0)].copy()
     for column in range(WINDOW):
         active = positions[:, column] >= 0
         observed = past[active, column, None]
         compatible = (observed < 0) | (observed == STATE_CATEGORY)
         filtered = probabilities[active] * compatible
-        probabilities[active] = (filtered / filtered.sum(axis=1, keepdims=True)) @ TRANSITION
+        probabilities[active] = (filtered / filtered.sum(axis=1, keepdims=True)) @ transition
     return probabilities.reshape(len(past), len(CORRECT_DESK), 3).sum(axis=2)
 
 
-def analytic_evidence(categories, masks):
+def analytic_evidence(categories, masks, *, predict=markov_posterior):
     predictions, records = [], []
     for scenario, mask in zip(SCENARIOS, masks, strict=True):
         episode, step = np.nonzero(mask)
         past = visible_history(np.where(mask, -1, categories.astype(np.int16, copy=False)), episode, step)
-        q = markov_posterior(past, step)
-        last = markov_posterior(past, step, last_only=True)
+        q = predict(past, step)
+        last = predict(past, step, last_only=True)
         predictions.append(q)
         if mask.any():
             truth = categories[mask]
