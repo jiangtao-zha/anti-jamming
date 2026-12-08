@@ -60,6 +60,15 @@ def office_example(case, route, fraction):
     return budget, consumed, complete, complete.astype(float) - 0.05 * consumed
 
 
+def squash_unit(latent):
+    return 0.5 * (latent.tanh() + 1.0)
+
+
+def log_unit_jacobian(latent):
+    """Log derivative of the fixed transformation, evaluated before rounding."""
+    return math.log(2) - 2 * (latent + softplus(-2 * latent))
+
+
 def parameter_scan():
     rows = []
     for case, name in enumerate(CASES):
@@ -86,7 +95,7 @@ def exercise_numerics():
     z = normal.sample((8192,))
     z[:2] = torch.tensor([-20.0, 20.0])
     route = two_routes.sample((len(z),))
-    normalized = 0.5 * (z.tanh() + 1.0)
+    normalized = squash_unit(z)
     endings = (normalized == 0) | (normalized == 1)
     if not endings.any():
         raise ValueError("Boundary probes must include rounded endpoints")
@@ -99,14 +108,14 @@ def exercise_numerics():
 
     # For interior actions, compare the complete density against an independent Torch distribution.
     interior = z.abs() < 2
-    stable_log_jacobian = math.log(2) - 2 * (z + softplus(-2 * z))
+    stable_log_jacobian = log_unit_jacobian(z)
     joint = two_routes.log_prob(route) + normal.log_prob(z) - stable_log_jacobian
     oracle = TransformedDistribution(normal, [TanhTransform(), AffineTransform(0.5, 0.5)])
     objective_check = oracle.log_prob(normalized[interior]) + two_routes.log_prob(route[interior])
     torch.testing.assert_close(joint[interior], objective_check, rtol=0, atol=3e-6)
     # Save the latent sample in the fixture. Recompute its likelihood without re-inverting the rounded action.
     retained = z.clone()
-    replayed_jacobian = math.log(2) - 2 * (retained + softplus(-2 * retained))
+    replayed_jacobian = log_unit_jacobian(retained)
     replayed = two_routes.log_prob(route.clone()) + normal.log_prob(retained) - replayed_jacobian
     new_log_ratio = replayed - joint
     torch.testing.assert_close(new_log_ratio, torch.zeros_like(new_log_ratio), rtol=0, atol=0)

@@ -1,0 +1,36 @@
+{
+  "scope": "independent two-category synthetic office simulation",
+  "settings": {
+    "horizon": 12,
+    "rollout_steps": 128,
+    "updates": 64,
+    "epochs": 4,
+    "minibatch": 64,
+    "learning_rate": 0.003,
+    "gamma": 0.98,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "hidden": 24
+  },
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "test_seed": 20261209,
+  "test_episodes": 32,
+  "cases": {
+    "short request": 3.0,
+    "long request": 7.0
+  },
+  "budget_range": [
+    1.0,
+    9.0
+  ],
+  "default_fraction": 0.75,
+  "reserved_budget_unit_cost": 0.05,
+  "device": "cpu",
+  "python": "3.12.13",
+  "torch": "2.12.0",
+  "numpy": "2.4.5"
+}

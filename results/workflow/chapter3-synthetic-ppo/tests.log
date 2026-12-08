@@ -1,0 +1,12 @@
+test_budget_effect_and_valid_range (test_synthetic_office_ppo.SyntheticOfficePPOTest.test_budget_effect_and_valid_range) ... ok
+test_clipped_loss_matches_ppo_and_handles_large_clipped_ratio (test_synthetic_office_ppo.SyntheticOfficePPOTest.test_clipped_loss_matches_ppo_and_handles_large_clipped_ratio) ... ok
+test_conditional_density_and_ppo_ratio_at_both_endpoints (test_synthetic_office_ppo.SyntheticOfficePPOTest.test_conditional_density_and_ppo_ratio_at_both_endpoints) ... ok
+test_discrete_policy_replays_only_route_and_always_uses_default (test_synthetic_office_ppo.SyntheticOfficePPOTest.test_discrete_policy_replays_only_route_and_always_uses_default) ... ok
+test_gae_masks_terminal_but_bootstraps_nonterminal_rollout (test_synthetic_office_ppo.SyntheticOfficePPOTest.test_gae_masks_terminal_but_bootstraps_nonterminal_rollout) ... ok
+test_selected_route_receives_its_continuous_gradient (test_synthetic_office_ppo.SyntheticOfficePPOTest.test_selected_route_receives_its_continuous_gradient) ... ok
+test_small_ppo_run_updates_all_joint_heads (test_synthetic_office_ppo.SyntheticOfficePPOTest.test_small_ppo_run_updates_all_joint_heads) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.533s
+
+OK
