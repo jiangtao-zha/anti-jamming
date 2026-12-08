@@ -1,0 +1,72 @@
+{
+  "task_id": "OFFICE-MARKOV-001",
+  "run_id": "office-markov-001",
+  "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+  "max_fixes": 4,
+  "wall_budget_seconds": 2400,
+  "started_at": 1796652980.2963572,
+  "block_reason": "Original 2,400-second workflow wall deadline elapsed during interruption after the formal independent PASS",
+  "plan_review": {
+    "path": "results/workflow/office-markov-001/plan_review.json",
+    "sha256": "f59ea4794c53e7bd9913e15504328887408e83badf4a907da67b803d09d6ff1d"
+  },
+  "feedback": [
+    {
+      "feedback_id": "F-OFFICE-SMOKE-001",
+      "task_id": "OFFICE-MARKOV-001",
+      "run_id": "office-markov-001",
+      "input_version": "14745404e83dd01c0d773032a230c2ce09ca36c0",
+      "error_type": "implementation",
+      "description": "Draft verifier inherited storage dtype for independently recomputed forecast scores.",
+      "root_cause_or_hypothesis": "Integer score corruption can truncate the correct recomputation in the same way.",
+      "reverify": "Inject integer log-loss scores in memory and require rejection, then verify the intact smoke bundle.",
+      "owner": "executor",
+      "target": "scripts/verify_office_markov_dynamics.py",
+      "evidence": {
+        "path": "results/workflow/office-markov-001/score_precision_failure.json",
+        "sha256": "156f4ccf56a9f08e846255c5df9fcc683c4a829cc4281365f74c88ab9a2dc779"
+      },
+      "status": "CLOSED",
+      "history": [
+        {
+          "state": "OPEN",
+          "actor": "orchestrator/root",
+          "note": "Draft verifier inherited storage dtype for independently recomputed forecast scores.",
+          "evidence": {
+            "path": "results/workflow/office-markov-001/score_precision_failure.json",
+            "sha256": "156f4ccf56a9f08e846255c5df9fcc683c4a829cc4281365f74c88ab9a2dc779"
+          }
+        },
+        {
+          "state": "FIXING",
+          "actor": "executor/markov_executor",
+          "note": "Allocate score buffers independently of the reviewed stored dtype.",
+          "evidence": null
+        },
+        {
+          "state": "VERIFYING",
+          "actor": "executor/markov_executor",
+          "note": "Independent Float64 scoring buffers and targeted integer corruption regression.",
+          "evidence": {
+            "path": "results/workflow/office-markov-001/score_precision_repair.json",
+            "sha256": "5328546bdeaf2f605e15ddb91fc427971fd622d9dcd6f0209b217df172431da0"
+          }
+        },
+        {
+          "state": "CLOSED",
+          "actor": "critic/markov_critic",
+          "note": "Independent verifier rejected integer corruptions and preserved the sealed smoke evidence.",
+          "evidence": {
+            "path": "results/workflow/office-markov-001/score_precision_review.json",
+            "sha256": "bb1bcd7bfdcf163fd52d48d46a35c5b19061f4117376c8f2baa2bde276e0476f"
+          }
+        }
+      ]
+    }
+  ],
+  "acceptance": null,
+  "block_evidence": {
+    "path": "results/workflow/office-markov-001/release_check.json",
+    "sha256": "293607c63462bab70e3a7300d6b0020cd849fe908d9fb1656ccbcc38adeb79ff"
+  }
+}
