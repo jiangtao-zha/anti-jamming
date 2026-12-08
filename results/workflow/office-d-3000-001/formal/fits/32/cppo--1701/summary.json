@@ -1,0 +1,74 @@
+{
+  "interval": 32,
+  "policy": "CPPO",
+  "init_seed": 42,
+  "path_seed": 1701,
+  "episodes": 3000,
+  "steps": 48000,
+  "ppo_updates": 1500,
+  "adam_updates": 18000,
+  "nonterminal_cuts": 0,
+  "internal_terminals": 1500,
+  "seconds": 25.247972541023046,
+  "reward_total": 36555,
+  "training_reward_rate": 0.7615625,
+  "projection_adam_steps": [
+    18000,
+    18000
+  ],
+  "projection_initial_sha256": "89dff51f435cd8405bad8bf42110263cd42997e9aeeddb42b6191cfd6695ad5f",
+  "projection_final_sha256": "a7b072d129500176b1e60fed4181ec098a495a30f7049edc5749762f8d379ff5",
+  "checkpoint": {
+    "file": "complete_cppo.pt",
+    "frozen_weights_sha256": "362b4977c182a9adad35a9f60ddc376e423c773feca5fd0e2e8045bcc66be089",
+    "chapter4_load_frozen_pair": 0
+  },
+  "heldout": {
+    "by_holdout": {
+      "90619": {
+        "overall": {
+          "hits": 3056,
+          "tickets": 3056,
+          "accuracy": 1.0
+        },
+        "first": {
+          "hits": 191,
+          "tickets": 191,
+          "accuracy": 1.0
+        },
+        "stay": {
+          "hits": 2092,
+          "tickets": 2092,
+          "accuracy": 1.0
+        },
+        "switch": {
+          "hits": 773,
+          "tickets": 773,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "pooled": {
+      "overall": {
+        "hits": 3056,
+        "tickets": 3056,
+        "accuracy": 1.0
+      },
+      "first": {
+        "hits": 191,
+        "tickets": 191,
+        "accuracy": 1.0
+      },
+      "stay": {
+        "hits": 2092,
+        "tickets": 2092,
+        "accuracy": 1.0
+      },
+      "switch": {
+        "hits": 773,
+        "tickets": 773,
+        "accuracy": 1.0
+      }
+    }
+  }
+}

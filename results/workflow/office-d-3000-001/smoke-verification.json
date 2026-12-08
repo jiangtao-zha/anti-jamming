@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "stage": "smoke",
+  "episodes_per_fit": 48,
+  "test_steps": 3056,
+  "holdout_sha256": "df4dda0bc8b90e43f12b35a7cea495eb1a32ac08c5350d451a8c7db49ead3d0e",
+  "manifest_sha256": "120ddc26c98320642b14a1eed3c8306bd0cb3ff439cbaae57850ab2192756502",
+  "fits": [
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 16,
+      "ppo_updates": 96,
+      "adam_updates": 288,
+      "nonterminal_cuts": 48,
+      "internal_terminals": 0,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "061756dde380ea3855f3244630061e4d480c017778a671e7926a6bb75a3cd8d6",
+      "chapter4_load_frozen_pair": 0
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 16,
+      "ppo_updates": 96,
+      "adam_updates": 288,
+      "nonterminal_cuts": 48,
+      "internal_terminals": 0,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "fe4b0840486c4c97e8c953da47abaf42679e180579c67dd9fe832eb83de1a985"
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 48,
+      "adam_updates": 288,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 0,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "5b96fe22aceb31b7173a6c8ac14845d971cb531f2a0aa2850150c7d3ebabd5a8",
+      "chapter4_load_frozen_pair": 0
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 48,
+      "adam_updates": 288,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 0,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "2379c005c8a22e065ca6ff1351034d708363bf882a4e857eed1810f8e629c0fb"
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 24,
+      "adam_updates": 288,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 24,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "827de41bf57096d95d7ff668ee8df5dea947540eb36aa2d4ab9877af4fee14c8",
+      "chapter4_load_frozen_pair": 0
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 24,
+      "adam_updates": 288,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 24,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "57c92d379fec7616080e848f3a10a85f6e344dbb3c293ac4f1b5d5109fafd4d6"
+    }
+  ],
+  "seconds": 1.0893724169582129
+}

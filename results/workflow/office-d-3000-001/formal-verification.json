@@ -1,0 +1,290 @@
+{
+  "passed": true,
+  "stage": "formal",
+  "episodes_per_fit": 3000,
+  "test_steps": 3056,
+  "holdout_sha256": "df4dda0bc8b90e43f12b35a7cea495eb1a32ac08c5350d451a8c7db49ead3d0e",
+  "manifest_sha256": "e6ae84eb730e1806b265290ca141b7564c36c3ed0f6ed376b660914b2add2fce",
+  "fits": [
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 2000,
+      "ppo_updates": 6000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 3000,
+      "internal_terminals": 0,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "0f5671a6263d936ea2e0aa0f420f45ab2c01535b9da7474f0041e7dcedb6852e",
+      "chapter4_load_frozen_pair": 0
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 2000,
+      "ppo_updates": 6000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 3000,
+      "internal_terminals": 0,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "41ff7108b5016d7f62647f7a7a5b79857ef167e2440bf2f5b3075087bdcf4cc2"
+    },
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "archive_prefix_episodes": 2000,
+      "ppo_updates": 6000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 3000,
+      "internal_terminals": 0,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "f287b8116298173b8ee14281bbaf37468ddab5e48a023bd95ae51e943ec9dcc2",
+      "chapter4_load_frozen_pair": 1
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "archive_prefix_episodes": 2000,
+      "ppo_updates": 6000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 3000,
+      "internal_terminals": 0,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "b1fa2f55948da41d89f27a23d26e7f9e4572d60efb6fbfeefafba3dfe1085a10"
+    },
+    {
+      "interval": 8,
+      "policy": "CPPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "archive_prefix_episodes": 2000,
+      "ppo_updates": 6000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 3000,
+      "internal_terminals": 0,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "c9fa614a461b62308d090d1a5dfe3173957f4d936e81261bb13d3e265b3a622d",
+      "chapter4_load_frozen_pair": 2
+    },
+    {
+      "interval": 8,
+      "policy": "Standard PPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "archive_prefix_episodes": 2000,
+      "ppo_updates": 6000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 3000,
+      "internal_terminals": 0,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "1e613f766e0deb16b28b50661c6162ac3a2d9998efed2c2c50716a0dea071c47"
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 3000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 0,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "3b9c560361385d31960760e87d5209f71e21558685079274d435136650bd986d",
+      "chapter4_load_frozen_pair": 0
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 3000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 0,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "cd561e52a912e348451883bd4bf880305f1933e70db2d246b3906d5258603265"
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 3000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 0,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "fcda9e5af7a1e36654e5e25190f05e0f16390395f78e17d37d8afb1425c25ce5",
+      "chapter4_load_frozen_pair": 1
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 3000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 0,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "0452ad0dea36aec2ae07b0356ba67175781cb6b4564fe00ca70495f405e26a23"
+    },
+    {
+      "interval": 16,
+      "policy": "CPPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 3000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 0,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "9542f68b114a11b4ead28cf9ca2d16c5a157c1ed02f134086e7069295dcb53cd",
+      "chapter4_load_frozen_pair": 2
+    },
+    {
+      "interval": 16,
+      "policy": "Standard PPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 3000,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 0,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "143839c9aeaab571a5c92a600f7823013ff59e5ee84cc99dd3189a7cd34bc212"
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 1500,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 1500,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "362b4977c182a9adad35a9f60ddc376e423c773feca5fd0e2e8045bcc66be089",
+      "chapter4_load_frozen_pair": 0
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "pair": [
+        42,
+        1701
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 1500,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 1500,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "94a9ef6b7d295ea78a059da344627036f4f19ff31a11fbc15c7a4378ce143f5b"
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 1500,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 1500,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "5cff16e97ce632ab6dd8d387562b9e3b26449346a0489e8ebb592516ba8d67ab",
+      "chapter4_load_frozen_pair": 1
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "pair": [
+        43,
+        1702
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 1500,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 1500,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "b02757fd91fc647e2efd4f3766b70e868b55876161d00c16f7220d069a958ca2"
+    },
+    {
+      "interval": 32,
+      "policy": "CPPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 1500,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 1500,
+      "file": "complete_cppo.pt",
+      "frozen_weights_sha256": "ea1bf0a3080029cd4751d28bfa41cb09a190e86c8a88e049d411e2365c8bc79d",
+      "chapter4_load_frozen_pair": 2
+    },
+    {
+      "interval": 32,
+      "policy": "Standard PPO",
+      "pair": [
+        44,
+        1703
+      ],
+      "archive_prefix_episodes": 0,
+      "ppo_updates": 1500,
+      "adam_updates": 18000,
+      "nonterminal_cuts": 0,
+      "internal_terminals": 1500,
+      "file": "standard_ppo.pt",
+      "frozen_weights_sha256": "d45731beaad9ada21e29e2030c306987e0d95a75e167c2b3240bb1b574b043ca"
+    }
+  ],
+  "seconds": 1.320576332975179
+}

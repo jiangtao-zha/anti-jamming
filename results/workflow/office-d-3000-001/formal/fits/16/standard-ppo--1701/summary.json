@@ -1,0 +1,70 @@
+{
+  "interval": 16,
+  "policy": "Standard PPO",
+  "init_seed": 42,
+  "path_seed": 1701,
+  "episodes": 3000,
+  "steps": 48000,
+  "ppo_updates": 3000,
+  "adam_updates": 18000,
+  "nonterminal_cuts": 0,
+  "internal_terminals": 0,
+  "seconds": 12.975517459213734,
+  "reward_total": 22437,
+  "training_reward_rate": 0.4674375,
+  "projection_adam_steps": [],
+  "projection_initial_sha256": null,
+  "projection_final_sha256": null,
+  "checkpoint": {
+    "file": "standard_ppo.pt",
+    "frozen_weights_sha256": "cd561e52a912e348451883bd4bf880305f1933e70db2d246b3906d5258603265"
+  },
+  "heldout": {
+    "by_holdout": {
+      "90619": {
+        "overall": {
+          "hits": 1276,
+          "tickets": 3056,
+          "accuracy": 0.4175392670157068
+        },
+        "first": {
+          "hits": 82,
+          "tickets": 191,
+          "accuracy": 0.4293193717277487
+        },
+        "stay": {
+          "hits": 875,
+          "tickets": 2092,
+          "accuracy": 0.4182600382409178
+        },
+        "switch": {
+          "hits": 319,
+          "tickets": 773,
+          "accuracy": 0.4126778783958603
+        }
+      }
+    },
+    "pooled": {
+      "overall": {
+        "hits": 1276,
+        "tickets": 3056,
+        "accuracy": 0.4175392670157068
+      },
+      "first": {
+        "hits": 82,
+        "tickets": 191,
+        "accuracy": 0.4293193717277487
+      },
+      "stay": {
+        "hits": 875,
+        "tickets": 2092,
+        "accuracy": 0.4182600382409178
+      },
+      "switch": {
+        "hits": 319,
+        "tickets": 773,
+        "accuracy": 0.4126778783958603
+      }
+    }
+  }
+}
