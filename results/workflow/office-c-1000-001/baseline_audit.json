@@ -1,0 +1,59 @@
+{
+  "task_id": "OFFICE-C-1000",
+  "run_id": "office-c-1000-001",
+  "input_version": "1e9364af24ac9c0a1e8b69754077815fcb8e5fbb",
+  "radar": {
+    "status": "BLOCKED",
+    "scope": "metadata and archive availability check",
+    "short_run_archive": [
+      "results/phase1/task040_markov_replay/smoke.708nXy/evaluation/holdout_summary.csv",
+      "results/phase1/task040_markov_replay/smoke.708nXy/evaluation/markov-training-rewards-200.png",
+      "results/phase1/task040_markov_replay/smoke.708nXy/evaluation/training_checkpoints.csv",
+      "results/phase1/task040_markov_replay/smoke.708nXy/validation.txt"
+    ],
+    "public_entry_present": false,
+    "local_entry_candidate": "cb1f970e7f76fa20771da56ec623b5e9514cfe2d",
+    "local_entry_present": true,
+    "public_phase1_checkpoints": [],
+    "local_candidate_phase1_checkpoints": [],
+    "on_disk_phase1_checkpoints": [],
+    "gap": "No matched dynamic complete-observation checkpoint and corresponding holdout/evaluation manifest found in the audited trees and artifacts."
+  },
+  "office": {
+    "scope": "Synthetic office-ticket Scheme C only",
+    "reference_folder": "results/workflow/office-markov-001/formal",
+    "reference_sha256": {
+      "manifest.json": "1cd350b37c102992695a620e45f1097b8eaf683f9b9a73816f50d620e8c9c93b",
+      "metadata.json": "f6b067e1ab0f4139e567ddec2ba1282efb3155e1e7dd55a9c12b6adbe72b93bd",
+      "transitions.json": "d4293c414693e50f1fe94e9f299a3f6faed3ed83548d83251a11f136737ca1aa",
+      "prototypes.npz": "e05bcf9ce7caa52fe37f53ec020ceefaff79263c6fb93f37585414cb7f52e755",
+      "tracks/capped_age--holdout-9101.npz": "7e5e3eb0c7d43bd88285cfbc7e1849daead4e8b13797ec17f610a2113799169d",
+      "tracks/capped_age--holdout-9102.npz": "9c2d8ff888d4265de4fc0734afd2f821e95677ee35a36afb8437673c8bd03089",
+      "tracks/capped_age--holdout-9103.npz": "3e1656705e2044516bdf4ec98bf074bddddda048767ed73a0266d79611ecfed5"
+    },
+    "heldout_counts": {
+      "9101": {
+        "episodes": 64,
+        "tickets": 1024,
+        "first": 64,
+        "switch": 293,
+        "stay": 667
+      },
+      "9102": {
+        "episodes": 64,
+        "tickets": 1024,
+        "first": 64,
+        "switch": 273,
+        "stay": 687
+      },
+      "9103": {
+        "episodes": 64,
+        "tickets": 1024,
+        "first": 64,
+        "switch": 272,
+        "stay": 688
+      }
+    },
+    "note": "Previous evaluation tracks, reused exactly and held out from these training fits."
+  }
+}
