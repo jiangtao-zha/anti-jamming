@@ -1,0 +1,42 @@
+{
+  "method": "standard-ppo",
+  "seed": 43,
+  "path": 1702,
+  "episodes": 6000,
+  "steps": 96000,
+  "initial_weight_sha256": "80436c1c07ec965be7639e5cca3e726b5e9f092b73648c7ca90abbde58d09d65",
+  "archived_3000_sha256": "b577a90224f7d46b0ba1d04787d4c9efbf82f0413612541daa0f0f33cae4daf2",
+  "ppo_updates": 12000,
+  "adam_updates": 36000,
+  "checkpoints": [
+    {
+      "episode": 900,
+      "file": "checkpoint-0900.pt",
+      "model_sha256": "c0bc84d9ef95cdbc9ee803f5e076fcfe6f1c50fa1d05bb99a2e93a8828e379e4",
+      "file_sha256": "4b64fd7763744e4ab48556266bbb91b7975e88d5d90c592545b3c18f14df5cd9",
+      "includes_optimizer": false
+    },
+    {
+      "episode": 1500,
+      "file": "checkpoint-1500.pt",
+      "model_sha256": "c6d61bdbd76bc473c4731c81e7b909e4aa9fb549b27d15de425d9b4dd70fe6a0",
+      "file_sha256": "ead0defab9ce591a2e92a1ff295161a196ec8b79a1f03c6cc777ebe71cce38ff",
+      "includes_optimizer": false
+    },
+    {
+      "episode": 3000,
+      "file": "checkpoint-3000.pt",
+      "model_sha256": "b577a90224f7d46b0ba1d04787d4c9efbf82f0413612541daa0f0f33cae4daf2",
+      "file_sha256": "2b7822ff1dd7b8a1452233287c70c14bdae6241cde84bafc591a880e842a3d71",
+      "includes_optimizer": true
+    },
+    {
+      "episode": 6000,
+      "file": "checkpoint-6000.pt",
+      "model_sha256": "c0cf6f8c573def89a4314850b5d1a07c5d01d7c2ba9b262cde0b261a8e61cba7",
+      "file_sha256": "d72d32ecb4ee5576a49054e6b7e8dbc699dd24229760630f8b8f870209903ac2",
+      "includes_optimizer": true
+    }
+  ],
+  "seconds": 33.84192966693081
+}
