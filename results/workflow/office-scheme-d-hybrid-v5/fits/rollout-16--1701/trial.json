@@ -1,0 +1,134 @@
+{
+  "arm": "rollout-16",
+  "seed": 42,
+  "path": 1701,
+  "plan": {
+    "head_lr": 0.0003,
+    "split": true,
+    "rollout_steps": 16,
+    "kl_weight": 0.0,
+    "lr_end_factor": 1.0,
+    "max_grad_norm": 0.5
+  },
+  "validation": {
+    "count": 3056,
+    "reward": 0.5079841371744637,
+    "route_accuracy": 0.8046465968586387,
+    "completion": 0.8046465968586387,
+    "budget_minutes": 19.777497312278335,
+    "used_minutes": 9.919689381398221,
+    "unused_minutes": 9.857807930880114,
+    "service_value": 0.8046465968586387,
+    "capacity_cost": 0.29666245968417504,
+    "budget_only_gain": 0.022395815261308877,
+    "same_route_fixed_reward": 0.4855883219131549,
+    "by_ticket": {
+      "expense": {
+        "count": 597,
+        "reward": -0.16210895061492916,
+        "route_accuracy": 0.0,
+        "completion": 0.0,
+        "budget_minutes": 10.807263374328613,
+        "used_minutes": 0.0,
+        "unused_minutes": 10.807263374328613,
+        "service_value": 0.0,
+        "capacity_cost": 0.1621089506149292
+      },
+      "leave": {
+        "count": 634,
+        "reward": 0.837894250154495,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 10.807049989700317,
+        "used_minutes": 5.684673717267758,
+        "unused_minutes": 5.122376272432558,
+        "service_value": 1.0,
+        "capacity_cost": 0.16210574984550474
+      },
+      "building access": {
+        "count": 624,
+        "reward": 0.7058175039291381,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 19.61216640472412,
+        "used_minutes": 11.310193310397667,
+        "unused_minutes": 8.301973094326454,
+        "service_value": 1.0,
+        "capacity_cost": 0.29418249607086183
+      },
+      "contract": {
+        "count": 627,
+        "reward": 0.40981254160404207,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 39.34583055973053,
+        "used_minutes": 22.764898552266335,
+        "unused_minutes": 16.580932007464195,
+        "service_value": 1.0,
+        "capacity_cost": 0.5901874583959579
+      },
+      "account": {
+        "count": 574,
+        "reward": 0.7327021360397339,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 17.819857597351074,
+        "used_minutes": 9.371664799383405,
+        "unused_minutes": 8.44819279796767,
+        "service_value": 1.0,
+        "capacity_cost": 0.2672978639602661
+      }
+    },
+    "switch": {
+      "count": 797,
+      "reward": 0.5020882194972548,
+      "route_accuracy": 0.8042659974905897,
+      "completion": 0.8042659974905897,
+      "budget_minutes": 20.14518519955567,
+      "used_minutes": 10.210123476608995,
+      "unused_minutes": 9.935061722946674,
+      "service_value": 0.8042659974905897,
+      "capacity_cost": 0.302177777993335
+    },
+    "stay": {
+      "count": 2068,
+      "reward": 0.5107236695061915,
+      "route_accuracy": 0.8065764023210832,
+      "completion": 0.8065764023210832,
+      "budget_minutes": 19.723515520992777,
+      "used_minutes": 9.885769646375064,
+      "unused_minutes": 9.837745874617713,
+      "service_value": 0.8065764023210832,
+      "capacity_cost": 0.29585273281489166
+    },
+    "by_category_policy": {
+      "desk": [
+        4,
+        4,
+        0,
+        3,
+        2
+      ],
+      "fraction": [
+        0.8807263374328613,
+        0.8807049989700317,
+        0.880608320236206,
+        0.8806623220443726,
+        0.8788809776306152
+      ],
+      "latent_scale": [
+        1.6487212181091309,
+        1.6487212181091309,
+        1.6487212181091309,
+        1.6487212181091309,
+        1.6487212181091309
+      ]
+    }
+  },
+  "initial_weight_sha256": "145ae2a39f934cfa2d1776e77cc074b1f18b3092b3d7b1944296dabeb7c116b3",
+  "final_weight_sha256": "5aee42d0a9f8006f87de35749c59578ec8516af7ab3b906368c69ee8cbda72c7",
+  "checkpoint_sha256": "21446d8cd46a650fcd5d5bc51aa4229fb9350eeac13742dda9c2010b5da854e1",
+  "ppo_updates": 3000,
+  "adam_updates": 18000,
+  "seconds": 36.92523275013082
+}

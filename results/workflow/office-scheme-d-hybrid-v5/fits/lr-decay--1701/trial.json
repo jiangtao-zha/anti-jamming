@@ -1,0 +1,134 @@
+{
+  "arm": "lr-decay",
+  "seed": 42,
+  "path": 1701,
+  "plan": {
+    "head_lr": 0.0003,
+    "split": true,
+    "rollout_steps": 8,
+    "kl_weight": 0.0,
+    "lr_end_factor": 0.2,
+    "max_grad_norm": 0.5
+  },
+  "validation": {
+    "count": 3056,
+    "reward": 0.6996098568186399,
+    "route_accuracy": 1.0,
+    "completion": 0.99967277486911,
+    "budget_minutes": 20.01068959603603,
+    "used_minutes": 11.681415714210134,
+    "unused_minutes": 8.329273881825895,
+    "service_value": 0.9997702007591802,
+    "capacity_cost": 0.3001603439405404,
+    "budget_only_gain": 0.057523020047197074,
+    "same_route_fixed_reward": 0.6420868367714428,
+    "by_ticket": {
+      "expense": {
+        "count": 597,
+        "reward": 0.7646634387969972,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 15.689104080200195,
+        "used_minutes": 9.018348230710522,
+        "unused_minutes": 6.670755849489671,
+        "service_value": 1.0,
+        "capacity_cost": 0.23533656120300292
+      },
+      "leave": {
+        "count": 634,
+        "reward": 0.8385052752494814,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 10.76631498336792,
+        "used_minutes": 5.684673717267758,
+        "unused_minutes": 5.081641266100161,
+        "service_value": 1.0,
+        "capacity_cost": 0.1614947247505188
+      },
+      "building access": {
+        "count": 624,
+        "reward": 0.7064884495735168,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 19.567436695098877,
+        "used_minutes": 11.310193310397667,
+        "unused_minutes": 8.25724338470121,
+        "service_value": 1.0,
+        "capacity_cost": 0.29351155042648314
+      },
+      "contract": {
+        "count": 627,
+        "reward": 0.4297566109895707,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 38.016225934028625,
+        "used_minutes": 22.764898552266335,
+        "unused_minutes": 15.251327381762291,
+        "service_value": 1.0,
+        "capacity_cost": 0.5702433890104294
+      },
+      "account": {
+        "count": 574,
+        "reward": 0.7658277305635013,
+        "route_accuracy": 1.0,
+        "completion": 0.9982578397212544,
+        "budget_minutes": 15.52992057800293,
+        "used_minutes": 9.371458840043719,
+        "unused_minutes": 6.158461737959211,
+        "service_value": 0.9987765392335455,
+        "capacity_cost": 0.23294880867004394
+      }
+    },
+    "switch": {
+      "count": 797,
+      "reward": 0.6947207120535813,
+      "route_accuracy": 1.0,
+      "completion": 1.0,
+      "budget_minutes": 20.351952529761245,
+      "used_minutes": 11.99274944739663,
+      "unused_minutes": 8.359203082364616,
+      "service_value": 1.0,
+      "capacity_cost": 0.3052792879464187
+    },
+    "stay": {
+      "count": 2068,
+      "reward": 0.7004470879181443,
+      "route_accuracy": 1.0,
+      "completion": 0.9995164410058027,
+      "budget_minutes": 19.947554987277005,
+      "used_minutes": 11.625294724463501,
+      "unused_minutes": 8.322260262813506,
+      "service_value": 0.9996604127272992,
+      "capacity_cost": 0.2992133248091551
+    },
+    "by_category_policy": {
+      "desk": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "fraction": [
+        0.8555690050125122,
+        0.876631498336792,
+        0.8783718347549438,
+        0.8465698957443237,
+        0.7516622543334961
+      ],
+      "latent_scale": [
+        0.152499258518219,
+        0.3231513798236847,
+        0.049787066876888275,
+        1.6487212181091309,
+        0.049787066876888275
+      ]
+    }
+  },
+  "initial_weight_sha256": "145ae2a39f934cfa2d1776e77cc074b1f18b3092b3d7b1944296dabeb7c116b3",
+  "final_weight_sha256": "d203940dc10987fac6f22f792baf0f0d069f69d9903939c7a9df310fecb9a290",
+  "checkpoint_sha256": "418e7c1943f389072884adfa909ea154ed55af19bde4789ba29063164d17dbd0",
+  "ppo_updates": 6000,
+  "adam_updates": 18000,
+  "seconds": 38.750771541846916
+}
