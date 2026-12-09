@@ -1,0 +1,196 @@
+{
+  "selected_candidate": "paired-advantage",
+  "selection_receipt_sha256": "1b7663b358b8f7f52a8c0863c5aaa6b5fa2d83e29707abb6319cac1180b82bfa",
+  "test_steps": 3056,
+  "theoretical": {
+    "expected_default": 0.6443308378122131,
+    "expected_best": 0.7313740899890149,
+    "expected_headroom": 0.08704325217680176,
+    "optimum_on_test": {
+      "count": 3056,
+      "reward": 0.7375235651903362,
+      "route_accuracy": 1.0,
+      "completion": 0.987565445026178,
+      "budget_minutes": 16.91029052961064,
+      "used_minutes": 11.363062028393344,
+      "unused_minutes": 5.547228501217298,
+      "service_value": 0.9911779231344957,
+      "capacity_cost": 0.25365435794415964,
+      "budget_only_gain": 0.08678752699131553,
+      "same_route_fixed_reward": 0.6507360381990206,
+      "by_state": {
+        "expense": {
+          "count": 666,
+          "reward": 0.7943725524237012,
+          "route_accuracy": 1.0,
+          "completion": 0.993993993993994,
+          "budget_minutes": 13.426602757939914,
+          "used_minutes": 9.008683355871746,
+          "unused_minutes": 4.417919402068169,
+          "service_value": 0.9957715937928,
+          "capacity_cost": 0.2013990413690987
+        },
+        "leave": {
+          "count": 640,
+          "reward": 0.8655343849003859,
+          "route_accuracy": 1.0,
+          "completion": 0.9953125,
+          "budget_minutes": 8.744442215497386,
+          "used_minutes": 5.620910361113173,
+          "unused_minutes": 3.1235318543842125,
+          "service_value": 0.9967010181328465,
+          "capacity_cost": 0.1311666332324608
+        },
+        "building access": {
+          "count": 535,
+          "reward": 0.7399665265949035,
+          "route_accuracy": 1.0,
+          "completion": 0.9925233644859813,
+          "budget_minutes": 16.984195253085783,
+          "used_minutes": 11.347244555233342,
+          "unused_minutes": 5.636950697852446,
+          "service_value": 0.9947294553911903,
+          "capacity_cost": 0.25476292879628676
+        },
+        "contract": {
+          "count": 579,
+          "reward": 0.48943861328934285,
+          "route_accuracy": 1.0,
+          "completion": 0.9568221070811744,
+          "budget_minutes": 31.989230368631382,
+          "used_minutes": 22.529351814606482,
+          "unused_minutes": 9.459878554024904,
+          "service_value": 0.9692770688188138,
+          "capacity_cost": 0.47983845552947074
+        },
+        "account": {
+          "count": 636,
+          "reward": 0.7729730191013084,
+          "route_accuracy": 1.0,
+          "completion": 0.9968553459119497,
+          "budget_minutes": 14.985815345826015,
+          "used_minutes": 9.454530306509527,
+          "unused_minutes": 5.531285039316489,
+          "service_value": 0.9977602492886987,
+          "capacity_cost": 0.22478723018739022
+        }
+      },
+      "by_state_policy": {
+        "desk": [
+          1,
+          4,
+          0,
+          3,
+          2
+        ],
+        "fraction": [
+          0.7141626723712446,
+          0.6744442215497386,
+          0.7492097626542893,
+          0.6920315479136252,
+          0.721434185879223
+        ]
+      }
+    }
+  },
+  "by_method": {
+    "joint-cppo": {
+      "reward": {
+        "mean": 0.5129198453380178,
+        "sd": 0.09276714494896297,
+        "min": 0.4078355729924044,
+        "max": 0.5834540620235561
+      },
+      "expected_reward": {
+        "mean": 0.49864311899937114,
+        "sd": 0.09847355565627657,
+        "min": 0.38667935373804524,
+        "max": 0.5718042802810669
+      },
+      "route_accuracy": {
+        "mean": 0.8105366492146597,
+        "sd": 0.0,
+        "min": 0.8105366492146597,
+        "max": 0.8105366492146597
+      },
+      "completion": {
+        "mean": 0.674847294938918,
+        "sd": 0.1516611115256434,
+        "min": 0.5111256544502618,
+        "max": 0.8105366492146597
+      },
+      "budget_minutes": {
+        "mean": 12.64533375055378,
+        "sd": 2.325329035569152,
+        "min": 10.536039311458303,
+        "max": 15.138839146073575
+      }
+    },
+    "standard-ppo": {
+      "reward": {
+        "mean": 0.6507360381990206,
+        "sd": 0.0,
+        "min": 0.6507360381990206,
+        "max": 0.6507360381990206
+      },
+      "expected_reward": {
+        "mean": 0.6443308378122131,
+        "sd": 0.0,
+        "min": 0.6443308378122131,
+        "max": 0.6443308378122131
+      },
+      "route_accuracy": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "completion": {
+        "mean": 0.8030104712041884,
+        "sd": 0.0,
+        "min": 0.8030104712041884,
+        "max": 0.8030104712041884
+      },
+      "budget_minutes": {
+        "mean": 13.723155831662261,
+        "sd": 0.0,
+        "min": 13.723155831662261,
+        "max": 13.723155831662261
+      }
+    }
+  },
+  "paired": [
+    {
+      "seed": 42,
+      "test_gain": -0.0672819761754645,
+      "expected_gain": -0.07252655753114623,
+      "completion_gain": 0.007526178010471285,
+      "budget_only_gain": 0.03556777714035376
+    },
+    {
+      "seed": 43,
+      "test_gain": -0.10326613720092748,
+      "expected_gain": -0.10688511483321184,
+      "completion_gain": -0.10013089005235598,
+      "budget_only_gain": 0.018934767408173053
+    },
+    {
+      "seed": 44,
+      "test_gain": -0.24290046520661618,
+      "expected_gain": -0.2576514840741679,
+      "completion_gain": -0.29188481675392663,
+      "budget_only_gain": -0.14005071189079793
+    }
+  ],
+  "paired_test_gain": {
+    "mean": -0.13781619286100272,
+    "sd": 0.09276714494896297,
+    "min": -0.24290046520661618,
+    "max": -0.0672819761754645
+  },
+  "training_replay": {
+    "verified_fits": 6,
+    "train_steps": 288000,
+    "replayed_validation_steps": 27504
+  }
+}
