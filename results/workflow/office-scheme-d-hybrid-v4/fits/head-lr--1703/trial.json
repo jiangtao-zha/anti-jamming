@@ -1,0 +1,122 @@
+{
+  "arm": "head-lr",
+  "seed": 44,
+  "path": 1703,
+  "checkpoint_sha256": "c271827ba6647f34b9d524500350e0685ea0058b978702d3d17a0d96a5f9efcc",
+  "validation": {
+    "count": 3056,
+    "reward": 0.6843010664674726,
+    "route_accuracy": 1.0,
+    "completion": 0.9646596858638743,
+    "budget_minutes": 19.331606031809958,
+    "used_minutes": 11.437476310766296,
+    "unused_minutes": 7.8941297210436625,
+    "service_value": 0.974275156944622,
+    "capacity_cost": 0.28997409047714934,
+    "budget_only_gain": 0.03130009473487418,
+    "same_route_fixed_reward": 0.6530009717325985,
+    "by_ticket": {
+      "expense": {
+        "count": 586,
+        "reward": 0.7600950145721435,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 15.99366569519043,
+        "used_minutes": 8.939492957076695,
+        "unused_minutes": 7.054172738113733,
+        "service_value": 1.0,
+        "capacity_cost": 0.23990498542785643
+      },
+      "leave": {
+        "count": 643,
+        "reward": 0.7743203528723792,
+        "route_accuracy": 1.0,
+        "completion": 0.8320373250388803,
+        "budget_minutes": 6.8944419622421265,
+        "used_minutes": 5.465038767163881,
+        "unused_minutes": 1.429403195078246,
+        "service_value": 0.877736982306011,
+        "capacity_cost": 0.10341662943363189
+      },
+      "building access": {
+        "count": 582,
+        "reward": 0.7325085949897766,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 17.832760334014893,
+        "used_minutes": 11.534706326768543,
+        "unused_minutes": 6.2980540072463524,
+        "service_value": 1.0,
+        "capacity_cost": 0.2674914050102234
+      },
+      "contract": {
+        "count": 595,
+        "reward": 0.41215428978204727,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 39.18971401453018,
+        "used_minutes": 22.640966225028,
+        "unused_minutes": 16.548747789502183,
+        "service_value": 1.0,
+        "capacity_cost": 0.5878457102179527
+      },
+      "account": {
+        "count": 650,
+        "reward": 0.7328747522830962,
+        "route_accuracy": 1.0,
+        "completion": 1.0,
+        "budget_minutes": 17.80834984779358,
+        "used_minutes": 9.255062799226971,
+        "unused_minutes": 8.553287048566608,
+        "service_value": 1.0,
+        "capacity_cost": 0.26712524771690366
+      }
+    },
+    "switch": {
+      "count": 807,
+      "reward": 0.6814548192511941,
+      "route_accuracy": 1.0,
+      "completion": 0.966542750929368,
+      "budget_minutes": 19.612866243834535,
+      "used_minutes": 11.763510688778974,
+      "unused_minutes": 7.8493555550555625,
+      "service_value": 0.9756478129087122,
+      "capacity_cost": 0.294192993657518
+    },
+    "stay": {
+      "count": 2058,
+      "reward": 0.6877395775633526,
+      "route_accuracy": 1.0,
+      "completion": 0.967930029154519,
+      "budget_minutes": 19.263348837027397,
+      "used_minutes": 11.319891541984205,
+      "unused_minutes": 7.943457295043192,
+      "service_value": 0.9766898101187634,
+      "capacity_cost": 0.28895023255541097
+    },
+    "by_category_policy": {
+      "desk": [
+        1,
+        4,
+        0,
+        3,
+        2
+      ],
+      "fraction": [
+        0.8746041059494019,
+        0.48944419622421265,
+        0.7916380167007446,
+        0.8766593337059021,
+        0.8782416582107544
+      ],
+      "latent_scale": [
+        1.6487212181091309,
+        0.049787066876888275,
+        0.06846479326486588,
+        1.6487212181091309,
+        1.6487212181091309
+      ]
+    }
+  },
+  "seconds": 34.430301000131294
+}
