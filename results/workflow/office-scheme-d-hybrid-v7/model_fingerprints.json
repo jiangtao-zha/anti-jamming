@@ -1,0 +1,182 @@
+[
+  {
+    "method": "cppo",
+    "seed": 42,
+    "path": 1701,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/cppo--1701/checkpoint-3000.pt",
+    "checkpoint_sha256": "fa4bed06b78b12b3a9162843ae42b7c45844411819f6bfc95a98ca67f99be19b",
+    "model_sha256": "cfd869e97c9bbce10fce5ecda49f14301810d66e9b19bbf47b1cf4958d02b9c7",
+    "original_v4_v5_sha256": "cfd869e97c9bbce10fce5ecda49f14301810d66e9b19bbf47b1cf4958d02b9c7",
+    "archived_lr": [
+      0.0001,
+      0.0001,
+      0.0003
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "b1bfa713f535703de8f371755dfccb1ec8a4766c65b535ed9870a83be46dc15f",
+    "rollout_sha256": "1c890393c411072521b74718a52efbf9c4cd3b389e1dbe5419ec725253508874"
+  },
+  {
+    "method": "cppo",
+    "seed": 43,
+    "path": 1702,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/cppo--1702/checkpoint-3000.pt",
+    "checkpoint_sha256": "61a57ce3b3bf0e77d461221402dd5cc7097adf133a265589e5e6f7230933122a",
+    "model_sha256": "ebd83d9d2f897b729ed1ca06ea2563ec430a11eedbb7e253186f14dcd7b7ee34",
+    "original_v4_v5_sha256": "ebd83d9d2f897b729ed1ca06ea2563ec430a11eedbb7e253186f14dcd7b7ee34",
+    "archived_lr": [
+      0.0001,
+      0.0001,
+      0.0003
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "e10ac72b332c53bfe04cf3ef78b9abc138fde998cb2b168551c454358824ceaa",
+    "rollout_sha256": "0e5c24bce80d27d783ea9871549fbf396032b6585b5517c726baa9960e3d2075"
+  },
+  {
+    "method": "cppo",
+    "seed": 44,
+    "path": 1703,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/cppo--1703/checkpoint-3000.pt",
+    "checkpoint_sha256": "c2cd6136ae73a170a1abc9762ccbdec7979c2c01a6fc68adff70925148077c59",
+    "model_sha256": "f29a9d45ef0bf9e4e2dc0c23f4c248a215ce981940249087ba974a0aecbbd21a",
+    "original_v4_v5_sha256": "f29a9d45ef0bf9e4e2dc0c23f4c248a215ce981940249087ba974a0aecbbd21a",
+    "archived_lr": [
+      0.0001,
+      0.0001,
+      0.0003
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "ccd43ec44ea8fab911e21762b12d997adc6393be84ea2eb54b2d558ab196cad9",
+    "rollout_sha256": "de5cf554e98ef9a48f55be01d515df15b89efc83a42e5b2efaef6e746952fb26"
+  },
+  {
+    "method": "cppo",
+    "seed": 45,
+    "path": 1704,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/cppo--1704/checkpoint-3000.pt",
+    "checkpoint_sha256": "5cb514f2d78818d2938a65cbc7485458bab9464536e9642581358033150272da",
+    "model_sha256": "3c24e82bd05fe720bb6951a8fde25686ff633718159cf96bdad647244187a336",
+    "original_v4_v5_sha256": null,
+    "archived_lr": [
+      0.0001,
+      0.0001,
+      0.0003
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "369fbc8717dc3e2235704a7232e09f18929818c0946393a29a7c5f30f0670a34",
+    "rollout_sha256": "0f0ee4c959fd907c127356aa5c1ddd7cd10b9f62099a0f90b8ac4da06f43036d"
+  },
+  {
+    "method": "cppo",
+    "seed": 46,
+    "path": 1705,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/cppo--1705/checkpoint-3000.pt",
+    "checkpoint_sha256": "2a8d992eb2aba53a9c781127f3cf7ac6a8b13cb005a25a1591d83b3653196983",
+    "model_sha256": "470cd268e69a28067b7912c07d80ff2c71cec29cd444b65ded33c3e9b7f3d7b6",
+    "original_v4_v5_sha256": null,
+    "archived_lr": [
+      0.0001,
+      0.0001,
+      0.0003
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "f88e18c3bc2e362157ec453e38fa29a5cd99abd2450894b01464e7c20427c713",
+    "rollout_sha256": "11c3aee2ed7df0a16a7ee0ecdc775f4dfc0518afe2f33660c6422cb3ffb5b7c6"
+  },
+  {
+    "method": "standard-ppo",
+    "seed": 42,
+    "path": 1701,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/standard-ppo--1701/checkpoint-3000.pt",
+    "checkpoint_sha256": "3e89baba3c595c1bc7edf5f4aeee165c90b17b3f479d6360bb9bc560a2f920de",
+    "model_sha256": "080e87040172e3086469505e9928a22ad40915a3232ce90685375bc7089d656f",
+    "original_v4_v5_sha256": "080e87040172e3086469505e9928a22ad40915a3232ce90685375bc7089d656f",
+    "archived_lr": [
+      0.0001
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "89bc5be3ad68974f03092634a756d3907006dc77a66b461b9faeade14d5114c0",
+    "rollout_sha256": "03a788573e940dc99c8488bd4884960c5f7e9336ad5a35b67516a8ed3ee818a3"
+  },
+  {
+    "method": "standard-ppo",
+    "seed": 43,
+    "path": 1702,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/standard-ppo--1702/checkpoint-3000.pt",
+    "checkpoint_sha256": "2b7822ff1dd7b8a1452233287c70c14bdae6241cde84bafc591a880e842a3d71",
+    "model_sha256": "b577a90224f7d46b0ba1d04787d4c9efbf82f0413612541daa0f0f33cae4daf2",
+    "original_v4_v5_sha256": "b577a90224f7d46b0ba1d04787d4c9efbf82f0413612541daa0f0f33cae4daf2",
+    "archived_lr": [
+      0.0001
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "05e49fe8c01f8428d620ace1506ba9c93b2f9b8b8a8938dcab8f71dd5cf69b3e",
+    "rollout_sha256": "5fbdb70a67354fe17be8d9ecfdccfb48b3bb48fd60c001557e9e9a19d54b1413"
+  },
+  {
+    "method": "standard-ppo",
+    "seed": 44,
+    "path": 1703,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/standard-ppo--1703/checkpoint-3000.pt",
+    "checkpoint_sha256": "d0cf9208a793bbd7543ce90db62de37caa944f59a77e0cd4f1c8f6181974f60d",
+    "model_sha256": "40207becbd64f0ceb450eb7d313357b538b6c1d2355d393e08abb6613b37aaa5",
+    "original_v4_v5_sha256": "40207becbd64f0ceb450eb7d313357b538b6c1d2355d393e08abb6613b37aaa5",
+    "archived_lr": [
+      0.0001
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "1da06e1531d301891826394d0f1661fe1f9b3a33d1d870e9e7e51488a9dcfd0b",
+    "rollout_sha256": "b7de8be13ed3537f31fa253d85025093259081573fbdd41e02ca9e3c4ebf8d20"
+  },
+  {
+    "method": "standard-ppo",
+    "seed": 45,
+    "path": 1704,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/standard-ppo--1704/checkpoint-3000.pt",
+    "checkpoint_sha256": "629145e93b41c712eefab649021fe4a418968ac8867c0eeff3c027a4edf4b72c",
+    "model_sha256": "b8517c58c0c7758aace72101405c87ad34485872ac1c814c101016f20f808c9f",
+    "original_v4_v5_sha256": null,
+    "archived_lr": [
+      0.0001
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "ac5227be789040f7387d3f36d2922be22170f899cc9c81a96c2eb5cd184e7768",
+    "rollout_sha256": "aa2b1806a5aeb6017166e04f8b5d3936efdec533e51ee3d1f13e1b6ec344cf7e"
+  },
+  {
+    "method": "standard-ppo",
+    "seed": 46,
+    "path": 1705,
+    "episode": 3000,
+    "checkpoint": "results/workflow/office-scheme-d-hybrid-v6/fits/standard-ppo--1705/checkpoint-3000.pt",
+    "checkpoint_sha256": "dd4f7a75fd2f1a7b2e5f9bb55349a25a76e744b8219f6d0c00af766cfb656574",
+    "model_sha256": "c654622750a3d07344036963a066af5056720fbfcf86c324c263ed400bec1fa4",
+    "original_v4_v5_sha256": null,
+    "archived_lr": [
+      0.0001
+    ],
+    "adam_steps": 18000,
+    "forward_matches_v6_bitwise": true,
+    "snapshot_sha256": "4c84e4640e5c2f724fe0bd9612eadd62927e13db870bbd03180e26c1f1992bfe",
+    "rollout_sha256": "4e7949b6fbc53532c54a023d060e838b40544e150a2eaa269164b74ef0ccac6f"
+  }
+]

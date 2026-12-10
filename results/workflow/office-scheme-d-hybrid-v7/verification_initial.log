@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jiangtao/anti_jamming/results/local_git/office-scheme-d-hybrid-v7/scripts/verify_office_scheme_d_hybrid_v7.py", line 151, in <module>
+    verify(parser.parse_args().run)
+  File "/Users/jiangtao/anti_jamming/results/local_git/office-scheme-d-hybrid-v7/scripts/verify_office_scheme_d_hybrid_v7.py", line 72, in verify
+    reference = check_score(raw, "category_expected_optimum", category, required)["reward"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/local_git/office-scheme-d-hybrid-v7/scripts/verify_office_scheme_d_hybrid_v7.py", line 32, in check_score
+    budget = low + fraction * (high - low)
+                   ~~~~~~~~~^~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (1024,16) (16,1024)

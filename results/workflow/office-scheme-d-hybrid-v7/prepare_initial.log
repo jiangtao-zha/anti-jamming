@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jiangtao/anti_jamming/results/local_git/office-scheme-d-hybrid-v7/scripts/office_scheme_d_hybrid_v7.py", line 358, in <module>
+    main()
+  File "/Users/jiangtao/anti_jamming/results/local_git/office-scheme-d-hybrid-v7/scripts/office_scheme_d_hybrid_v7.py", line 352, in main
+    prepare(args.run)
+  File "/Users/jiangtao/anti_jamming/results/local_git/office-scheme-d-hybrid-v7/scripts/office_scheme_d_hybrid_v7.py", line 172, in prepare
+    models = list(load_models(signals, labels))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/local_git/office-scheme-d-hybrid-v7/scripts/office_scheme_d_hybrid_v7.py", line 93, in load_models
+    require(rates == ([.0001, .0003] if method == v6.CPPO else [.0001]) and adam_steps == {18000},
+  File "/Users/jiangtao/anti_jamming/results/local_git/office-scheme-d-hybrid-v7/scripts/agent_workflow.py", line 43, in require
+    raise WorkflowError(message)
+scripts.agent_workflow.WorkflowError: Archived optimizer configuration differs

@@ -1,0 +1,75 @@
+{
+  "reference_commit": "ad6e40549f407c63b93a3c58884ec2a889620eb8",
+  "code_sha256": "ae82e55444a756a52ff81d2b1dc999003fe8b7c773e6a7fdb69f98bb659653a8",
+  "training_in_v7": false,
+  "checkpoint_episode": 3000,
+  "seed_pairs": [
+    [
+      42,
+      1701
+    ],
+    [
+      43,
+      1702
+    ],
+    [
+      44,
+      1703
+    ],
+    [
+      45,
+      1704
+    ],
+    [
+      46,
+      1705
+    ]
+  ],
+  "primary_group": "A",
+  "conditions": [
+    {
+      "group": "A",
+      "bias_pct": 0
+    },
+    {
+      "group": "B",
+      "bias_pct": -5
+    },
+    {
+      "group": "C",
+      "bias_pct": 5
+    },
+    {
+      "group": "D",
+      "bias_pct": -10
+    },
+    {
+      "group": "E",
+      "bias_pct": 10
+    }
+  ],
+  "test": {
+    "seed": 90683,
+    "episodes": 1024,
+    "steps_per_episode": 16,
+    "state_entropy": [
+      90683,
+      41027,
+      6
+    ],
+    "demand_entropy": [
+      90683,
+      41027,
+      1
+    ]
+  },
+  "bias_basis": "Uniform multiplicative physical reservation minutes",
+  "theory_basis": "Category-conditional demand, uniform 20 percent category weights for population expectation",
+  "purpose": "Reproduce the previously reported V7 frozen evaluation with the original PyTorch checkpoint files",
+  "prepared_sha256": {
+    "environment_check.json": "5a8d1da6cc57264bf1c228b5dd92dc1b9284872ea46fc82c19ce13c50d3d2230",
+    "model_fingerprints.json": "bb3f0c990ea8e2aae22e5c9f8f0a9d67618c34b725a3b5f4f8d10e4d15ab745d",
+    "prior_parameters.csv": "390720004181b29b83038fffc2f3e923e7f2622dda8d527da0f5963c4701146d",
+    "historical_training.csv": "c96019a2ee1d79156faa8f91ed2d0f493c8e9b8cfeb09090a82f3dad808aefc8"
+  }
+}
