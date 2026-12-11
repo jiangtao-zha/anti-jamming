@@ -1,0 +1,13 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V1",
+  "run_id": "chapter4-scheme-d-gru-cppo-v1",
+  "input_version": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
+  "verdict": "BLOCKED",
+  "reason": "User explicitly requested a single Agent. Existing agent_workflow requires distinct native Planner/Critic identities; no such actors were created or impersonated. Scientific stages and separate programmatic verification all passed.",
+  "scientific_acceptance": {
+    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/scientific_acceptance.json",
+    "sha256": "e1417cc016b0812091d09ca3da1da5085f13a449809fb9da1c637c6cd754ecb4"
+  },
+  "task_sha256": "998afd26076d28ce340e68ae19417d354d756fdb1cec306e10236de27f665070",
+  "plan_sha256": "bd1796a7c273d0cc7e68940a47f3819008fe082986ef1ae2221d58344c6c3723"
+}

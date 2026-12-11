@@ -1,0 +1,27 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V1",
+  "run_id": "chapter4-scheme-d-gru-cppo-v1",
+  "input_version": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
+  "stage": 1,
+  "producer": "single-agent:scheme_d_gru_cppo_v1",
+  "reviewer": "single-agent:separate-recomputation-program",
+  "native_independent_agent": false,
+  "verdict": "PASS",
+  "checks": [
+    "18 source fingerprints, 6 trajectory fingerprints, exact V7 kernel/resources",
+    "5 original checkpoints reloaded and forward signatures verified",
+    "81920 original V7 choices/rewards independently reconstructed",
+    "zero-mask interface and frozen state verified"
+  ],
+  "subjects": {
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/config.json": "8885718392c453fa7ffffea16ee4eadd8570cb10bb1a26098d61e60d4a8db061",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/environment_check.json": "f357ea0fab2ae7dd4cc381f900e1492176a709f76412b791b217110ca603ef06",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/model_fingerprints.json": "8056e4ceea8c5325ff02ecea6db8f8acb6b937b6c7dac851cc3268d9f6e5f666",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/v7_reproduction.csv": "5b251aee658a9c1d93d31c1220bbe8b2bf8ded039782a64de093b1cd7aef6e9e",
+    "TASK.md": "998afd26076d28ce340e68ae19417d354d756fdb1cec306e10236de27f665070",
+    "PLAN.md": "bd1796a7c273d0cc7e68940a47f3819008fe082986ef1ae2221d58344c6c3723",
+    "scripts/chapter4/scheme_d_gru_cppo_v1.py": "56b9342cbb89e88875ca32bbf26990eae4ab5a727729882d1040762a26bee39e"
+  },
+  "verifier_code_sha256": "fd93a87999646639a1ae4279f9a4d0a64ad72c91722a73dc87921323df8b5951",
+  "seconds": 0.15917116589844227
+}

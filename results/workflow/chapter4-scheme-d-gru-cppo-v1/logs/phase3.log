@@ -1,0 +1,21 @@
+GRU 42 shared: 42 epochs; selected 34; val=0.650511
+GRU 42 partial: 42 epochs; selected 34; val=1.459747
+GRU 42 complete: 42 epochs; selected 34; val=1.573228
+GRU 43 shared: 34 epochs; selected 26; val=0.512754
+GRU 43 partial: 48 epochs; selected 40; val=1.278235
+GRU 43 complete: 39 epochs; selected 31; val=1.473350
+GRU 44 shared: 26 epochs; selected 19; val=0.500363
+GRU 44 partial: 28 epochs; selected 20; val=1.303170
+GRU 44 complete: 28 epochs; selected 20; val=1.432285
+GRU 45 shared: 41 epochs; selected 33; val=0.840374
+GRU 45 partial: 37 epochs; selected 29; val=1.623047
+GRU 45 complete: 37 epochs; selected 29; val=1.794446
+GRU 46 shared: 45 epochs; selected 41; val=0.487934
+GRU 46 partial: 41 epochs; selected 33; val=1.236115
+GRU 46 complete: 48 epochs; selected 48; val=1.371358
+Evaluated seed=42: ('gru', 'task_gru', 'markov')
+Evaluated seed=43: ('gru', 'task_gru', 'markov')
+Evaluated seed=44: ('gru', 'task_gru', 'markov')
+Evaluated seed=45: ('gru', 'task_gru', 'markov')
+Evaluated seed=46: ('gru', 'task_gru', 'markov')
+Stage 3: 15 GRU fits, same masks, analytical reference; no CPPO updates.

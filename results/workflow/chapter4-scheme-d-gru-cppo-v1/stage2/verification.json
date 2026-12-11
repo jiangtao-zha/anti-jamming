@@ -1,0 +1,43 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V1",
+  "run_id": "chapter4-scheme-d-gru-cppo-v1",
+  "input_version": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
+  "stage": 2,
+  "producer": "single-agent:scheme_d_gru_cppo_v1",
+  "reviewer": "single-agent:separate-recomputation-program",
+  "native_independent_agent": false,
+  "verdict": "PASS",
+  "checks": [
+    "11 independently generated split seeds; old V7 trajectory retained",
+    "16 masks per split, exact rates, separated burst lengths, no cross-episode burst",
+    "shared test masks/requirements across five seed pairs and three baseline methods",
+    "3240 metric rows and 7334400 decisions independently reconstructed",
+    "all observed/0% steps match complete reference"
+  ],
+  "subjects": {
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/metrics.csv": "cee2bf9254944364d1cc0692ac9a6304d7e55c83a0fc8a58148cadb06cdb1735",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-42-complete.npz": "b5422c52dc46231199e59ad89a410a7ba3ebd184ba5ce1b0ec967f8b9c080bce",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-42-partial.npz": "466e75d6df47026540eb868f644eb0379ea5d0322443f466c24c9cf0e47733b9",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-42-reference.npz": "2df8ef3ce2c74079294fa5a6768805f872a030797ec358ab1d36a6c1dff561bb",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-43-complete.npz": "ffee0e93a1cab1d90f41b9cbe35602e7f6cbafbfd225331dae36812cb8def8d5",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-43-partial.npz": "f7264466936b50d52760a263949233c54f77a96ea0f55130a0bdff53fa9d8030",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-43-reference.npz": "37ffc7e50301f9f4197f38af65e0a1f8eb7f24cf94689db86dfa430e7cb7e7f9",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-44-complete.npz": "07c3633ccabb8ce61f22b2272ca4d308ceb293ec2d4a7cdc67ba395d8e14974d",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-44-partial.npz": "85b3053c9794ca748b47d4445b13085f793d1463fdc1e3d4f5b667b9ddd1f551",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-44-reference.npz": "e8bb3751ec68e29bf9419510132a8406d155ac7a877841b2e433fc40fe167b49",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-45-complete.npz": "45a184b669a7899ff7993d0557beb04cb7c2a0069602682a4bececeed0013a07",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-45-partial.npz": "6d278a18c0b8fe4a9747398005299e5a676ac6b9a401483c1d228581db196fd7",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-45-reference.npz": "7770afc13597d32f4e5423cf2263b207e93f81a2aaf5b1949b787a8002618482",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-46-complete.npz": "5e7973b6b7c0c69fb0a4a5cc861f0f054069569e908db5be67c3d58abc2f06ff",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-46-partial.npz": "8ed3c361147863333d27b8ffba94b232f41c21c185ec6c9fc082e242e3a9f5dd",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-46-reference.npz": "ed680113c7be729b0f4f0b3fc9c6935431e153fe950e9a7356243b3111730399",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/split_provenance.json": "f177e990d625f85b22ff7b21aed5a46fd28f78e3619853765f8a3ec22f181165",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/trajectories_and_masks.npz": "ef010b87fe914e79307bb8302a3aeacae2a7607ec1e00e31ec9cb58dc95dfacd",
+    "TASK.md": "998afd26076d28ce340e68ae19417d354d756fdb1cec306e10236de27f665070",
+    "PLAN.md": "bd1796a7c273d0cc7e68940a47f3819008fe082986ef1ae2221d58344c6c3723",
+    "scripts/chapter4/scheme_d_gru_cppo_v1.py": "56b9342cbb89e88875ca32bbf26990eae4ab5a727729882d1040762a26bee39e",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/verification.json": "f69a80e95c0470bd49cb8dc9c0eb959160aa07953718bde708cc26747a5d6f90"
+  },
+  "verifier_code_sha256": "fd93a87999646639a1ae4279f9a4d0a64ad72c91722a73dc87921323df8b5951",
+  "seconds": 7.535304374992847
+}

@@ -1,0 +1,208 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V1",
+  "run_id": "chapter4-scheme-d-gru-cppo-v1",
+  "input_version": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
+  "scope": "independent synthetic office tickets, Scheme D only",
+  "pairs": [
+    [
+      42,
+      1701
+    ],
+    [
+      43,
+      1702
+    ],
+    [
+      44,
+      1703
+    ],
+    [
+      45,
+      1704
+    ],
+    [
+      46,
+      1705
+    ]
+  ],
+  "checkpoint_episode": 3000,
+  "train_episodes": 100,
+  "validation_episodes": 80,
+  "test_episodes": 191,
+  "episode_steps": 16,
+  "test_repeats": 5,
+  "test_seed": 140001,
+  "test_mask_seed": 150001,
+  "train_seeds": {
+    "1701": 121701,
+    "1702": 121702,
+    "1703": 121703,
+    "1704": 121704,
+    "1705": 121705
+  },
+  "validation_seeds": {
+    "1701": 131701,
+    "1702": 131702,
+    "1703": 131703,
+    "1704": 131704,
+    "1705": 131705
+  },
+  "gru_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "gru_window": 8,
+  "gru_hidden": 32,
+  "gru_lr": 0.002,
+  "gru_batch": 256,
+  "gru_epochs": 48,
+  "early_stop": {
+    "min_epochs": 16,
+    "patience": 8,
+    "relative_improvement": 0.001
+  },
+  "variants": [
+    {
+      "key": "gru",
+      "window": 8,
+      "mask": false,
+      "gap": false
+    },
+    {
+      "key": "task_gru",
+      "window": 8,
+      "mask": false,
+      "gap": false
+    }
+  ],
+  "objective": "ordinary MSE; task-aware MSE + inherited routing NLL, coefficient 1",
+  "scenarios": [
+    {
+      "mode": "complete",
+      "rate": 0,
+      "block": 0,
+      "key": "complete_00_0"
+    },
+    {
+      "mode": "random",
+      "rate": 0.1,
+      "block": 0,
+      "key": "random_10_0"
+    },
+    {
+      "mode": "random",
+      "rate": 0.3,
+      "block": 0,
+      "key": "random_30_0"
+    },
+    {
+      "mode": "random",
+      "rate": 0.5,
+      "block": 0,
+      "key": "random_50_0"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 1,
+      "key": "burst_10_1"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 2,
+      "key": "burst_10_2"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 4,
+      "key": "burst_10_4"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 8,
+      "key": "burst_10_8"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 1,
+      "key": "burst_30_1"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 2,
+      "key": "burst_30_2"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 4,
+      "key": "burst_30_4"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 8,
+      "key": "burst_30_8"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 1,
+      "key": "burst_50_1"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 2,
+      "key": "burst_50_2"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 4,
+      "key": "burst_50_4"
+    },
+    {
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 8,
+      "key": "burst_50_8"
+    }
+  ],
+  "observations": [
+    "partial",
+    "complete"
+  ],
+  "methods": [
+    "full",
+    "zero",
+    "locf",
+    "gru",
+    "task_gru",
+    "markov"
+  ],
+  "cp_training": false,
+  "standard_ppo": false,
+  "state_metric": "nearest frozen CNN prototype of five basic categories; no true age in prediction",
+  "test_aggregation": "same 191 episodes tiled 5 times; 16 conditions; nonzero cases equal weighted per seed",
+  "environment_changes": "none; observation-only redaction",
+  "numerical_validation": "exact baseline forward and data; score checks at atol 1e-12",
+  "runtime": {
+    "python": "3.12.13",
+    "torch": "2.12.0",
+    "numpy": "2.4.5",
+    "platform": "macOS-26.6-arm64-arm-64bit"
+  },
+  "single_agent": true,
+  "independent_validation": "separate verification program; not independent native agent",
+  "task_sha256": "998afd26076d28ce340e68ae19417d354d756fdb1cec306e10236de27f665070",
+  "plan_sha256": "bd1796a7c273d0cc7e68940a47f3819008fe082986ef1ae2221d58344c6c3723"
+}

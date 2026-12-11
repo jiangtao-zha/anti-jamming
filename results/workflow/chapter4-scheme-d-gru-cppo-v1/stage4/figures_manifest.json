@@ -1,0 +1,77 @@
+{
+  "01_environment_model_consistency": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/environment_check.json": "f357ea0fab2ae7dd4cc381f900e1492176a709f76412b791b217110ca603ef06",
+      "results/workflow/office-scheme-d-hybrid-v7/environment_check.json": "5a8d1da6cc57264bf1c228b5dd92dc1b9284872ea46fc82c19ce13c50d3d2230",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/v7_reproduction.csv": "5b251aee658a9c1d93d31c1220bbe8b2bf8ded039782a64de093b1cd7aef6e9e"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/01_environment_model_consistency.png": "c38ed138223029c6cd59b2a7a28de30ea67f962ee6d12ed6ccba24975cfd2559",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/01_environment_model_consistency.pdf": "c0dbe7929f07a1f37f91da325011b17b6469df198e951bf4e7c5f079f3e427d9"
+    }
+  },
+  "02_gru_training_validation": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/training.csv": "ca060aff5050684996e03ba61213bf173c5676d71a9d994b091039d3f1c793dc"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/02_gru_training_validation.png": "1f2ee20c64127176c8e33d44cf4950869719abc870b20b28c04d4a707be6a120",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/02_gru_training_validation.pdf": "9e0b91734a79d760669b313367907ad078b95ad9e6981049c0dc8434fe4e3a64"
+    }
+  },
+  "03_accuracy_by_missing_rate": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/rate_summary.csv": "5c04ad2ef40adb504cbcbab40c2bcffcabd9bbe0b079e7924d289622f04193ad"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/03_accuracy_by_missing_rate.png": "2338eb1b611e718a24c956b562b3d25ffaf0136338c79a8dfaf766b6f49d9d2a",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/03_accuracy_by_missing_rate.pdf": "a154901a5f41671a8d1b98724733d7a480d8443c506f08709a9a385c4b3fa130"
+    }
+  },
+  "04_reward_by_missing_rate": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/rate_summary.csv": "5c04ad2ef40adb504cbcbab40c2bcffcabd9bbe0b079e7924d289622f04193ad"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/04_reward_by_missing_rate.png": "44d5b258775df11abe75f910054816e9b7915c64c22c9b15d76426d64fe56a5b",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/04_reward_by_missing_rate.pdf": "f37b2948b6b45f644dc24e55ee682245b99b4451d94076e9f23f11da74eb145d"
+    }
+  },
+  "05_burst_length": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/burst_summary.csv": "ae1a7e24f8f06e065c2fa54aa1054ebf681b3e16f8cc9dd23a863ab2de38810f"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/05_burst_length.png": "f9460183472ac8f8bf7cb5e38bd90b245b4ab0af88815aff7c969a129d1d48dc",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/05_burst_length.pdf": "829e416ebdcc26ce10af616fd07152a48e94972b9b182e8ee1fb625ecc7c4690"
+    }
+  },
+  "06_continuous_parameter_gain": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/overall_summary.csv": "360b60442d5c06243a7acd9b89e2329cc5e91e4893dec13e4e7b3f8d9711010f"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/06_continuous_parameter_gain.png": "b5d5e6ee986f4e130151d10552993b1d54cb576fb4abdd06b41c3331cf8230dd",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/06_continuous_parameter_gain.pdf": "2b67343d726d4d564e588487d131bae7e3cf671b99d119b1f748267ef23f7add"
+    }
+  },
+  "07_state_switch_performance": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/overall_summary.csv": "360b60442d5c06243a7acd9b89e2329cc5e91e4893dec13e4e7b3f8d9711010f"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/07_state_switch_performance.png": "d9da7f86f45146eaed0998a057170a6f52095ee9a70d33f968b76dbed29620d8",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/07_state_switch_performance.pdf": "9b12f4dd72e58d1ef572e71598f7db06d552397e7f78e54bb966f6e5b7a29f51"
+    }
+  },
+  "08_seed_stability": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/seed_summary.csv": "eb6a1168066ccaea1f9e5ace1871e36c627e21223a1698f8771839ef92ac68bb",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/paired_by_seed.csv": "a923c98e694c941b74d73176a44b03172a0937436f047217c8be3e603a8f3877"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/08_seed_stability.png": "518c4fa823ae9fbc33ff2d1606f2f94ec444a8a8a251de8081ab370cee75bcd9",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/08_seed_stability.pdf": "8f961db89bad9a869edddec89bc746918b30d27ead0f0a26e27639aecf490381"
+    }
+  }
+}

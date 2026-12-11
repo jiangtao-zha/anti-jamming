@@ -1,0 +1,17 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V1",
+  "run_id": "chapter4-scheme-d-gru-cppo-v1",
+  "input_version": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
+  "verdict": "PASS",
+  "reviewer": "single-agent programmatic plan check (not native independent Critic)",
+  "subjects": {
+    "TASK.md": "998afd26076d28ce340e68ae19417d354d756fdb1cec306e10236de27f665070",
+    "PLAN.md": "bd1796a7c273d0cc7e68940a47f3819008fe082986ef1ae2221d58344c6c3723"
+  },
+  "checks": [
+    "original V7 reference and five seed pairs",
+    "historical GRU settings and budgets",
+    "all sixteen missing scenarios and two observation conditions",
+    "stage gates, no CPPO training, no scope change"
+  ]
+}

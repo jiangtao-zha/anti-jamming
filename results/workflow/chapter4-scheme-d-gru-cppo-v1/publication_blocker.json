@@ -1,0 +1,35 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V1",
+  "run_id": "chapter4-scheme-d-gru-cppo-v1",
+  "input_version": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
+  "verdict": "BLOCKED",
+  "requested_branch": "task/chapter4-scheme-d-gru-cppo-v1",
+  "confirmed_remote_branch_exists": false,
+  "local_original_checkout_preserved": true,
+  "scientific_verdict": "PASS",
+  "native_workflow_verdict": "BLOCKED",
+  "wall_budget_seconds": 1800,
+  "scientific_packaging_elapsed_seconds": 1287.559443950653,
+  "wall_seconds_at_block": 2016.7064418792725,
+  "write_attempts": [
+    {
+      "channel": "GitHub Git blob API",
+      "status": 403,
+      "error": "Resource not accessible by integration"
+    },
+    {
+      "channel": "GitHub create ref API",
+      "status": 403,
+      "error": "Resource not accessible by integration"
+    },
+    {
+      "channel": "SSH git ls-remote",
+      "error": "ssh: connect to host github.com port 22: Operation not permitted"
+    },
+    {
+      "channel": "HTTPS Git ls-remote",
+      "error": "Failed to connect to 127.0.0.1 port 7890: Could not connect to server"
+    }
+  ],
+  "reason": "Integration does not have effective Git write scope; SSH/HTTPS unavailable in current environment, original repository .git is read-only. Branch search after failure returned no matching ref. Wall budget expired during delivery attempts. No remote commit, ref or push claimed. All scientific files already verified before publication attempts."
+}

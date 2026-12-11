@@ -1,79 +1,45 @@
-# 工单方案 C 的 1000 回合完整观测验证
+# 第四章 · V7 方案 D 冻结 CPPO 的 GRU 补偿研究
 
-任务 `OFFICE-C-1000`，运行 `office-c-1000-001`。本次训练、评测及模型权重均来自独立办公工单仿真。
+Task `CH4-D-GRU-CPPO-V1`，Run `chapter4-scheme-d-gru-cppo-v1`，Input `0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5`。
+
+**四阶段科学实验验收 PASS。** 本轮明确采用单 Agent；末节的 BLOCKED 只表示旧多 Agent 原生身份审批门禁不能真实登记，不是实验失败。详见[完整分析报告](docs/reports/chapter4_scheme_d_gru_cppo_v1.md)。
 
 ## 1. 任务目标
 
-在冻结的方案 C 上比较 CPPO、Standard PPO 和固定派单规则，衡量训练末段表现、整体正确率、切换步正确率及种子间变异，并封存可重载的工单完整观测基线。
+固定第三章五份3000回合CPPO，评价同一独立合成办公工单方案D在不完整观测下六种补偿方法的离散派单与连续预留决策，不重训CPPO、不改变环境。
 
 ## 2. 物理模型与假设
 
-当前类别的连续长度封顶于 3，三档切换概率依次为 1/6、1/4、5/12。切换时在其余四类中均匀抽取。派单动作不影响工单流，正确部门奖励为 1，其余为 0。策略使用当前工单输入，类别年龄和历史用于轨迹生成及分层。
+严格直接复用 V7/V6 方案D：五类工单、15组合状态、原矩阵/初始分布、需求及原评分、原动作/范围/观测。唯一变化是沿用第四章原缺测机制；仅限定合成办公工单，不跨域解释。18份核心文件和6份历史轨迹指纹及复生一致，矩阵元素差0。
 
 ## 3. 最终执行方案
 
-CPPO 和 Standard PPO 在每对种子上共享训练轨迹和动作抽样随机数。每回合第 8 步的非终止截断沿用上一版本的 PPO 续值，第 16 步真实终止的续值为零。日志保留实际 0/1 奖励，留出评测使用固定预算末端权重的贪婪决策。固定规则按当前类别或上一工单类别派单，延迟规则在回合首步使用当前类别。[审定方案](PLAN.md)
+四阶段依次执行和程序级独立验收，全部门禁通过。分别完整复现旧留出、评价缺测基线、15次GRU拟合及解析参考、联合决策归因绘图。所有方法共用第四章轨迹/需求/掩码，冻结权重和缓冲区。任务感知沿用 MSE+派单NLL，不新增连续目标，不引入 Standard PPO。详见 [PLAN.md](PLAN.md)。
 
 ## 4. 仿真参数与运行环境
 
-每次拟合 1000 回合，每回合 16 步，每 8 步更新，批量 8、每次 PPO 更新 3 个 epoch、CPU 单线程。三对 `(初始化种子, 训练轨迹种子)` 分别为 `(42,1701)`、`(43,1702)`、`(44,1703)`。六次拟合各执行 16,000 次交互、2,000 次 PPO 更新和 6,000 次 Adam 更新，正式运行共用 48.15 秒，拟合耗时合计 39.85 秒。
-
-所有方法共用按原始字节封存的留出轨迹，种子为 9101、9102、9103，共 3,072 步，其中回合首步 192、类别持续步 2,042、类别切换步 838。环境配置、文件指纹和 Python、NumPy、PyTorch、Matplotlib 版本见 [metadata.json](results/workflow/office-c-1000-001/formal/metadata.json)，耗时见 [timing.json](results/workflow/office-c-1000-001/formal/timing.json)。
+五种子42/1701到46/1705。V7历史学习率0.0001/0.0003、分头裁剪、8步更新、batch8、3epoch、阈值0.5、3000回合第16步终止的归档模型。此次GRU窗口8、隐藏32、lr0.002、batch256、≤48轮验证早停，实际26–48轮、15次拟合43.42秒。沿用每种子100/80训练/验证回合，独立191测试回合×5掩码安排。CPU单线程，Python3.12.13/PyTorch2.12.0/NumPy2.4.5。固定[运行配置](results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/config.json)。
 
 ## 5. 仿真结果
 
-学习策略汇总为三组拟合种子的均值 ± 样本标准差，`pp` 表示百分点。每组拟合先汇总同一个三轨迹留出集。固定规则是确定性的，汇报一次。
-
-| 方法 | 训练每步奖励率 | 留出整体正确率 | 类别持续步正确率 | 类别切换步正确率 |
-| --- | ---: | ---: | ---: | ---: |
-| CPPO | 86.30% ± 2.18 pp | 93.34% ± 11.54 pp | 93.39% ± 11.45 pp | 93.32% ± 11.57 pp |
-| Standard PPO | 55.56% ± 8.99 pp | 79.20% ± 21.57 pp | 79.09% ± 21.55 pp | 79.47% ± 21.68 pp |
-| 当前类别固定规则 | — | 100.00% | 100.00% | 100.00% |
-| 延迟一张工单的固定规则 | — | 72.72% | 100.00% | 0.00% |
-
-| 种子对 | 训练奖励率 CPPO / PPO | 整体正确率 CPPO / PPO | 切换步正确率 CPPO / PPO |
-| --- | ---: | ---: | ---: |
-| 42 / 1701 | 88.11% / 53.75% | 100.00% / 56.93% | 100.00% / 56.80% |
-| 43 / 1702 | 86.91% / 47.61% | 100.00% / 100.00% | 100.00% / 100.00% |
-| 44 / 1703 | 83.88% / 65.32% | 80.01% / 80.66% | 79.95% / 81.62% |
-
-- **训练收敛。** CPPO 的三种子平均奖励率从前 100 回合的 47.23% 升至末 100 回合的 93.75%。Standard PPO 从 24.73% 升至 70.31%。CPPO 在第 801–900 回合达到 96.71%，种子 44 在末 100 回合下降至 86.50%，仍有训练末段波动。
-- **逐种子差异。** CPPO 的平均配对优势为整体 14.14 ± 25.05 个百分点、切换步 13.84 ± 25.44 个百分点。领先集中在种子 42，种子 43 持平，种子 44 的 CPPO 略低。种子 44 的 CPPO 把全部 614 张合同类工单派往财务部门，持续步和切换步均受影响。
-- **类别切换。** CPPO 的切换步和持续步均值相差 0.07 个百分点。已知当前类别的规则能够达到满分。当前测试衡量类别刚变时的正确派单能力，结果支持将三组 CPPO 权重作为第四章**工单**基线，缺测损失可逐种子与各自完整观测结果比较。
-
-[训练收敛图](results/workflow/office-c-1000-001/formal/plots/training-reward.png) · [算法性能对比图](results/workflow/office-c-1000-001/formal/plots/algorithm-metrics.png) · [种子稳定性对比图](results/workflow/office-c-1000-001/formal/plots/seed-comparison.png) · [原始统计](results/workflow/office-c-1000-001/formal/summary.json)
+V7原奖励0.661957±0.071122、正确率100%、完成率94.35%精确复现。新测试完整参考0.665851；完整缺测50%零填充降到0.339732，任务感知恢复至0.503129（恢复约50.1%的损失）。非零条件全部步，完整缺测普通/任务/解析分别0.568537/0.572055/0.575082；部分缺测零填充0.675488/任务0.610591，即类别仍可见时 GRU 不是最强方法。完整缺测步任务感知较普通派单+1.97百分点（5/5）、奖励+0.012755（4/5）、连续收益+0.002923（仅1/5正）；稳定综合和连续优势未建立。全部种子含最差种子45。详见[总结](results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/summary.json)及[完整报告与图集](docs/reports/chapter4_scheme_d_gru_cppo_v1.md)。
 
 ## 6. 独立验证与验收证据
 
-独立 Critic 复算了六次拟合的逐步奖励、更新数和截断边界，还重载了末端权重，复算了四种策略在同一留出集上的计数、分层得分与三组配对统计。69 个归档文件的指纹一致。三个 CPPO 权重已通过第四章现有加载器逐项回放五类工单的策略概率和动作。三张图均可读取。
-
-[方案审查](results/workflow/office-c-1000-001/plan_review.json) · [小测复核](results/workflow/office-c-1000-001/smoke-review.json) · [正式复核](results/workflow/office-c-1000-001/formal-review.json) · [归档清单](results/workflow/office-c-1000-001/formal/manifest.json)
+阶段[1](results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/verification.json)、[2](results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/verification.json)、[3](results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/verification.json)、[4](results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/verification.json)均PASS。独立程序重载并复算旧V7 81,920个决策、新评价14,668,800个决策及6480个指标、2004个聚合行。15项只读测试通过；8张PNG/PDF图、全部15份GRU权重及模型冻结哈希通过。[最终科学验收](results/workflow/chapter4-scheme-d-gru-cppo-v1/scientific_acceptance.json)。单Agent无独立原生Critic身份，未登记虚假工作流审批。
 
 ## 7. 错误及修正记录
 
-独立小测用副本注入错误续值位置及跨回合切换标记，校验器均成功拦截，原始证据指纹复核一致。正式运行无待修正反馈。[反馈台账](FEEDBACK.json)
+预检阶段通过GitHub逐字节传输已锁定V7中的缺失依赖，未改原环境。正式无环境、参数、数据或评分不一致。图1的科学计数色标与标题重叠，修复仅涉及绘图布局；保存[修复前后指纹](results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/figure_layout_repair.json)和原验收证据，修复后复验PASS。旧原生工作流门禁记录在FEEDBACK.json，不伪装独立子代理。
 
 ## 8. 不确定性与局限性
 
-工单完整观测包含当前类别，CPPO 还使用与类别确定对应的原型信号。两种策略的输入表征和网络不同，实验衡量的是两套既有配置的表现。三组拟合共享同一留出集，标准差描述拟合种子间差异。样本量与观察到的种子差异不足以确认 CPPO 具有稳定优势。
-
-第三章动态雷达基线为 **BLOCKED**。公开输入保留历史动态短测记录，本地历史可定位入口候选。审计范围缺匹配的完整观测权重和留出评测清单。恢复雷达复跑需要成套的动态入口、配置、权重及留出轨迹标识。本阶段的结论适用于合成工单。[基线核验](results/workflow/office-c-1000-001/baseline_audit.json)
+五个既有模型共用一批191独立测试轨迹，不能把重复式掩码评价当成独立抽样；冻结连续头的偏差、原型类别冗余、有限历史与真实状态不可见限制收益。普通与任务感知未直接输出年龄状态，状态指标仅为五类原型恢复。未证明任务感知在完整缺测的综合及预算收益稳定优势；解析历史预测在切换更强。结论不能推广到其他环境或真实雷达。
 
 ## 9. 复现方法
 
-保留了 [训练日志](results/workflow/office-c-1000-001/formal/run.log)、逐步数据、更新记录、权重、训练轨迹和留出轨迹。[训练及绘图复现入口](PLAN.md#复现命令)
-
-独立复算已封存的正式结果，在运行目录中生成新的复核报告。
-
-```sh
-r=results/workflow/office-c-1000-001
-.venv/bin/python -B -m scripts.verify_office_scheme_c_1000ep --stage formal \
-    --input-dir "$r/formal" --report "$r/formal-replay-review.json"
-.venv/bin/python -B -m scripts.agent_workflow check --final
-```
-
-第四章工单实验通过 `scripts.chapter4.baseline.load_frozen(path, pair)` 加载 [1701](results/workflow/office-c-1000-001/formal/fits/cppo--1701/complete_cppo.pt)、[1702](results/workflow/office-c-1000-001/formal/fits/cppo--1702/complete_cppo.pt)、[1703](results/workflow/office-c-1000-001/formal/fits/cppo--1703/complete_cppo.pt) 权重，`pair`依次为 `0`、`1`、`2`。使用 [tracks](results/workflow/office-c-1000-001/formal/tracks) 下的三个 `capped_age--holdout-*.npz` 及同一份配置和 [特征原型](results/workflow/office-c-1000-001/formal/prototypes.npz)。
+按[PLAN.md](PLAN.md)和[报告第8节](docs/reports/chapter4_scheme_d_gru_cppo_v1.md)在V7子分支根目录用原.venv按阶段复跑，使用新目录。输出轨迹、掩码、原始动作/奖励、全部GRU权重、指标、图、验证日志及指纹清单。正式结果在隔离路径运行，未覆盖本地当前检出。远端发布 BLOCKED：GitHub 创建 blob/ref 均 403；SSH 22端口受限，HTTPS 代理不可达；本地 .git 只读。再次查询目标分支为空。发布重试时原墙钟预算耗尽，停止继续写入。已保存精确 V7 基线的完整本地提交资料及[发布阻塞证据](results/workflow/chapter4-scheme-d-gru-cppo-v1/publication_blocker.json)，不宣称已创建/提交/推送远端分支。
 
 ## 10. 最终状态
 
-PASS
+BLOCKED

@@ -1,0 +1,777 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V1",
+  "run_id": "chapter4-scheme-d-gru-cppo-v1",
+  "base_commit": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
+  "scientific_verdict": "PASS",
+  "native_workflow_verdict": "BLOCKED",
+  "publication_verdict": "BLOCKED",
+  "requested_branch": "task/chapter4-scheme-d-gru-cppo-v1",
+  "file_count": 127,
+  "files": [
+    {
+      "path": "FEEDBACK.json",
+      "size": 2157,
+      "sha256": "5b86a4787e509207de42dcb79216214da7e99d42f533f46db00f84ae85ce5948",
+      "git_sha": "3361e05ff6ab1fa88312dc21ad2d1409792b90c0"
+    },
+    {
+      "path": "LESSONS.md",
+      "size": 2193,
+      "sha256": "1b8bb5d82847488093a55afaf8781440a631074f359d978b4976d85e654283c0",
+      "git_sha": "1fc4ce1a0ff4624dcc0e2ccde0137d3401dc5a5f"
+    },
+    {
+      "path": "PLAN.md",
+      "size": 5707,
+      "sha256": "bd1796a7c273d0cc7e68940a47f3819008fe082986ef1ae2221d58344c6c3723",
+      "git_sha": "52d3d31edfcad9c7e837c360acda7ea02a50e4a0"
+    },
+    {
+      "path": "RESULT.md",
+      "size": 5214,
+      "sha256": "96dc664ee6abdedac9857dc37095e21864bcde7d7bfb26f86ba0ca7d258f573a",
+      "git_sha": "44c61ac1924faf64e291aa0c8e375eb38473dfed"
+    },
+    {
+      "path": "TASK.md",
+      "size": 1854,
+      "sha256": "998afd26076d28ce340e68ae19417d354d756fdb1cec306e10236de27f665070",
+      "git_sha": "ce6ddc00d156c8e4cfda16a83b407c36aa533eeb"
+    },
+    {
+      "path": "docs/reports/chapter4_scheme_d_gru_cppo_v1.md",
+      "size": 23700,
+      "sha256": "8945c3d1b217193eff62c45dc6367e396fde9559b9a84eb84406a4aabefd0d4d",
+      "git_sha": "bb84b1b4a4a0315aeb74b6e015e8f5bfb0612338"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/input_manifest.json",
+      "size": 22271,
+      "sha256": "44ece7891a02968025fbc1dad92fec0039fb2276be22e1486eeffd6933c091b1",
+      "git_sha": "87b14136445ae1124863fd17c4b77d152e1f9272"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/legacy_workflow_gate.json",
+      "size": 790,
+      "sha256": "2094ae9acae2f2429e67bdabc5baf127e3145cace9a63864ed54ef9fdd9f8fea",
+      "git_sha": "91ec5905b55d410e35ddd0e7e757bd05eaf0bdf1"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/chapter4_regressions.log",
+      "size": 1378,
+      "sha256": "2129510a1a6f5b0c1e77a111a831f823f14bf980a36b41c433fd76106fb0b23e",
+      "git_sha": "cca71ccdbe8d7f9227cde3b15d648f73d46bb5b1"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/figure_layout_repair.json",
+      "size": 558,
+      "sha256": "d3e18ac01e770df53ec6c4b937d6961217f1b0162d850ca354086b4563791be9",
+      "git_sha": "b7c6266cb6c5c370e786aa77e9a638389f7bbb9f"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/legacy_workflow_check.log",
+      "size": 8,
+      "sha256": "57ae2fe82645cb38f3b828263b6ee49a867e4d57a08fcc77c2306594981188d2",
+      "git_sha": "c998aabbafe8a3ab9cebc28569626ef5f09c7356"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/phase1.log",
+      "size": 99,
+      "sha256": "d540f9f55c7bdba6ec70b13354374b612698dbe2563c612bb36fef953ccfe3cc",
+      "git_sha": "f30e9a4ceaff554f40b52b1dde4cf681f10edd2c"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/phase2.log",
+      "size": 261,
+      "sha256": "3c0166e1b6007260f17a1a7ae9a4f0014c226fdf0d5f94fc803cd4a25c611eeb",
+      "git_sha": "3432a78a7bad214262494a9b730469282b803f30"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/phase3.log",
+      "size": 1113,
+      "sha256": "f2f9b1a101a8e7f0027170b416bdbbfd1b21b45a73640301a54d7cd9985e721a",
+      "git_sha": "99de2578e4a896679598cbf9efd859214c491e70"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/phase4.log",
+      "size": 426,
+      "sha256": "c5cf749b119b090b59f5aa867223d0415d14d1f18baa7576160b0c41424058b1",
+      "git_sha": "7a5386e3b93c44e31ac366c5e3fdb7ad0f3f6163"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/v6_read_only_regressions.log",
+      "size": 666,
+      "sha256": "7a134918bfe3b235f27fec5f1fbad910ee8cf499d0ee5a47adae6fb651ca809a",
+      "git_sha": "f82d1f07fd7f352577c9c94c3ffb84df4916dcb4"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/v7_regressions.log",
+      "size": 716,
+      "sha256": "ed9f2bcdbc50ebf789762b959e60188bdb6dff5634dba427dde9894df2b6bd2e",
+      "git_sha": "ba9d99e5fe89a7dae713b32a9897bf1477dfcec1"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/verify1.log",
+      "size": 266,
+      "sha256": "c4e7e6e64745a43d7a886b761b24165652a4ce636aad8af3bead07e22bacb1b7",
+      "git_sha": "8b51e16d3b2379b8342eed93b534facde0944d09"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/verify2.log",
+      "size": 491,
+      "sha256": "6e402ea190d39c2e754bed9e917ddb60ec3c35c12a012d5252ae79a77e5f0b68",
+      "git_sha": "251e4d7e44b57ac84532e703618a51953a4dc70a"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/verify3.log",
+      "size": 575,
+      "sha256": "bdd0682910491520348c9d1818a51cb29697ffbd280d9406460d91008f68c8b5",
+      "git_sha": "65eef91edd0deae1565dea48ad7c607fe291c6b0"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/verify4-before-figure-layout-repair.json",
+      "size": 5197,
+      "sha256": "9487e455415dc8d036d94def433f237f69c7ddd449456d890a3bf92181073701",
+      "git_sha": "a323c2214b757a72f051463a20bd8f6e6fcf57e5"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/verify4-final.log",
+      "size": 269,
+      "sha256": "a4cf15456001c8ba52f23038676800d633fe50c9b51dc581a24a8824599955c2",
+      "git_sha": "9aa2a086a3bc26b0a58850decc6f2d7df8e38634"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/verify4.log",
+      "size": 269,
+      "sha256": "a4cf15456001c8ba52f23038676800d633fe50c9b51dc581a24a8824599955c2",
+      "git_sha": "9aa2a086a3bc26b0a58850decc6f2d7df8e38634"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/plan_check.json",
+      "size": 670,
+      "sha256": "5bfb3f53e1636e03a804da3691f5976b06e524dc9a7cbd29fc6a8dc41cd3636a",
+      "git_sha": "580cb5e2ed2851ee6832a397f4f8fcad6dd43d05"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/publication_blocker.json",
+      "size": 1448,
+      "sha256": "3b86c6a0b67c17ce25367a31f6f04e0f0b114c618a9c47b5c1669cc8d105e557",
+      "git_sha": "0a2f2935ba5e4531dcf39622d8dd7d4f0ec03fab"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/scientific_acceptance.json",
+      "size": 20059,
+      "sha256": "e1417cc016b0812091d09ca3da1da5085f13a449809fb9da1c637c6cd754ecb4",
+      "git_sha": "f3d3ec92de70c01b389f20b5118c11ebde8bc2a0"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/config.json",
+      "size": 4002,
+      "sha256": "8885718392c453fa7ffffea16ee4eadd8570cb10bb1a26098d61e60d4a8db061",
+      "git_sha": "794c5421481a044a7cd6a4f7997e41c3d8de14bf"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/environment_check.json",
+      "size": 9905,
+      "sha256": "f357ea0fab2ae7dd4cc381f900e1492176a709f76412b791b217110ca603ef06",
+      "git_sha": "792a8bd86161ce4196b53f89fc0643b75975f315"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/model_fingerprints.json",
+      "size": 2588,
+      "sha256": "8056e4ceea8c5325ff02ecea6db8f8acb6b937b6c7dac851cc3268d9f6e5f666",
+      "git_sha": "a3380d2bfa2b015731f08af241caf244d76ff7e6"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/v7_reproduction.csv",
+      "size": 593,
+      "sha256": "5b251aee658a9c1d93d31c1220bbe8b2bf8ded039782a64de093b1cd7aef6e9e",
+      "git_sha": "562541ab1925080a2c3206553149a60889cd33f2"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage1/verification.json",
+      "size": 1649,
+      "sha256": "f69a80e95c0470bd49cb8dc9c0eb959160aa07953718bde708cc26747a5d6f90",
+      "git_sha": "b889c4a57a54fe179a638c5bdcee28a3882836c5"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/metrics.csv",
+      "size": 909045,
+      "sha256": "cee2bf9254944364d1cc0692ac9a6304d7e55c83a0fc8a58148cadb06cdb1735",
+      "git_sha": "a811278ad82965e8485f76193fe381d2cc9ac6a1"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-42-complete.npz",
+      "size": 222016,
+      "sha256": "b5422c52dc46231199e59ad89a410a7ba3ebd184ba5ce1b0ec967f8b9c080bce",
+      "git_sha": "5fa99ebdf0029113f857162c1d3ae91340c00799"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-42-partial.npz",
+      "size": 317443,
+      "sha256": "466e75d6df47026540eb868f644eb0379ea5d0322443f466c24c9cf0e47733b9",
+      "git_sha": "391f732cec3d19cd67bb23f4565eebaaf2e8e2c9"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-42-reference.npz",
+      "size": 14976,
+      "sha256": "2df8ef3ce2c74079294fa5a6768805f872a030797ec358ab1d36a6c1dff561bb",
+      "git_sha": "68374033be34bf4e82c1072052ddf68954f2377b"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-43-complete.npz",
+      "size": 222576,
+      "sha256": "ffee0e93a1cab1d90f41b9cbe35602e7f6cbafbfd225331dae36812cb8def8d5",
+      "git_sha": "becb2a109187cdd148acf4606e54afce9a90eaab"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-43-partial.npz",
+      "size": 311322,
+      "sha256": "f7264466936b50d52760a263949233c54f77a96ea0f55130a0bdff53fa9d8030",
+      "git_sha": "aaefa04001f90ab6420077d50ca2365e9874c87c"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-43-reference.npz",
+      "size": 15090,
+      "sha256": "37ffc7e50301f9f4197f38af65e0a1f8eb7f24cf94689db86dfa430e7cb7e7f9",
+      "git_sha": "4fb955534f748ef502bd89783df63b5dfdbda991"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-44-complete.npz",
+      "size": 230139,
+      "sha256": "07c3633ccabb8ce61f22b2272ca4d308ceb293ec2d4a7cdc67ba395d8e14974d",
+      "git_sha": "9d7896e956efc513aca54bc2232edba068e024bc"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-44-partial.npz",
+      "size": 352760,
+      "sha256": "85b3053c9794ca748b47d4445b13085f793d1463fdc1e3d4f5b667b9ddd1f551",
+      "git_sha": "e9e93bed8ebf380d797b4160af7ae6a103ca5cda"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-44-reference.npz",
+      "size": 14988,
+      "sha256": "e8bb3751ec68e29bf9419510132a8406d155ac7a877841b2e433fc40fe167b49",
+      "git_sha": "91a2141b0f6ccd807e27e86841a28b05676d6fe5"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-45-complete.npz",
+      "size": 268776,
+      "sha256": "45a184b669a7899ff7993d0557beb04cb7c2a0069602682a4bececeed0013a07",
+      "git_sha": "bdace958738633d49c1f6e900eccbd522888a6e2"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-45-partial.npz",
+      "size": 387589,
+      "sha256": "6d278a18c0b8fe4a9747398005299e5a676ac6b9a401483c1d228581db196fd7",
+      "git_sha": "86ff64445bdb95974bb6075235a8633f04ac57d6"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-45-reference.npz",
+      "size": 20401,
+      "sha256": "7770afc13597d32f4e5423cf2263b207e93f81a2aaf5b1949b787a8002618482",
+      "git_sha": "10c677bb6ea041974bd5f566200870ee60a33eb2"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-46-complete.npz",
+      "size": 221112,
+      "sha256": "5e7973b6b7c0c69fb0a4a5cc861f0f054069569e908db5be67c3d58abc2f06ff",
+      "git_sha": "20fc85ae4a44d7e381ce64c75cd0214c06e78204"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-46-partial.npz",
+      "size": 315222,
+      "sha256": "8ed3c361147863333d27b8ffba94b232f41c21c185ec6c9fc082e242e3a9f5dd",
+      "git_sha": "c274c568929b61a8a5b87274bd7a121c42110ffe"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/raw/seed-46-reference.npz",
+      "size": 14973,
+      "sha256": "ed680113c7be729b0f4f0b3fc9c6935431e153fe950e9a7356243b3111730399",
+      "git_sha": "aaf34287f1bb3631e86fb836139901fafeb87bbe"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/split_provenance.json",
+      "size": 11602,
+      "sha256": "f177e990d625f85b22ff7b21aed5a46fd28f78e3619853765f8a3ec22f181165",
+      "git_sha": "9e2bb2ccab48b4042781d490377e638b7ff2b862"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/trajectories_and_masks.npz",
+      "size": 209058,
+      "sha256": "ef010b87fe914e79307bb8302a3aeacae2a7607ec1e00e31ec9cb58dc95dfacd",
+      "git_sha": "b96bd16295d12d0699c12e2d295ff86b1ed60b59"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage2/verification.json",
+      "size": 4058,
+      "sha256": "c1d17a2b2bfb548964c57c2b3ea7565faf7557332ed2f6af89c94d98bf47b208",
+      "git_sha": "a999c8d26794c56517483c9c805b26e2fcea03f2"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/analytic_posterior.npz",
+      "size": 287461,
+      "sha256": "35786e18ab81ec8a35f0c0d9a5e9282b870f5be74510a14c580de02075ce8a8a",
+      "git_sha": "2c0ab815e4940aa8b97b7304cbd33ca32c8a9509"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/frozen_after_training.json",
+      "size": 1143,
+      "sha256": "4fe37f073f1cad149579e3f35c20c15bc1e767653485a5575b71382018fdac52",
+      "git_sha": "6e58a3166dde0baeee7ced00c3fbdbc1d01d196b"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/metrics.csv",
+      "size": 969787,
+      "sha256": "b817c32dab9458bb30d0195159b248015b66a042652c470cad6198456bdefef5",
+      "git_sha": "d151074d191167fe84da1ba6e4d1578d9ff7a560"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-42-complete.npz",
+      "size": 1338436,
+      "sha256": "73ba905ad2070fecdc588fc9c629921dd6a3e292304aa9c89d1f9deb925f9c14",
+      "git_sha": "eb9cae020c250c54b3068bb27b0eca3e3e720c57"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-42-partial.npz",
+      "size": 1423545,
+      "sha256": "56dbe2f32de1045410bf5d97f505f181a1505023e6e4a87fa4934ee2d8dc202f",
+      "git_sha": "f1b21bc52c1508f5a8a377dc9b5e6023f14ae1fd"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-43-complete.npz",
+      "size": 1298898,
+      "sha256": "ead749a8cbdf40bbc6160f75eec5778bb16fc6266779df8f5412e48ab905513f",
+      "git_sha": "6894c56d3e6718ddf224b04d73fcf118328ab3e0"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-43-partial.npz",
+      "size": 1379791,
+      "sha256": "6df44acb7994f1de281481f89e5d11b75632c984619d783d48a538618ee60731",
+      "git_sha": "e461bdfb036ecc8aada2a8d57f56ed206de13c48"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-44-complete.npz",
+      "size": 1386723,
+      "sha256": "5e99a28f13dc8b907834aa678c73892c12d0d0ec7c92c27d459c6b40a4f31dc4",
+      "git_sha": "6ff97fff9728427d73e2d8ebb2ea071eeb20ad3f"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-44-partial.npz",
+      "size": 1489913,
+      "sha256": "5e7c2fd8a79669f44ab7cc38052823eba7abe6f4bd472cdb9f1bf9afaa11fad3",
+      "git_sha": "91d4c966300420e9f8cf1db9b34eae7674e723a7"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-45-complete.npz",
+      "size": 1552246,
+      "sha256": "5e44d4e47fa883bde07f4ca20050c8cb60498f4ab8cc64cfc84b81297cc8345e",
+      "git_sha": "e3d18eaeb243bab7c830bab7a6d6e43d9e62a32c"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-45-partial.npz",
+      "size": 1656457,
+      "sha256": "8442a457f1ceb77f78e2cc07a0f3d002a61c91d1301c6b8f2d3d62e98814ddcd",
+      "git_sha": "1e5e715c9e2ab26aa9d94d56d6ca39d4402a42eb"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-46-complete.npz",
+      "size": 1340989,
+      "sha256": "25c77e4d9572bacfb04043fcc586b88d22a1301094ade555148b7d887c87d242",
+      "git_sha": "285eb6105912f411290101032c74d055a274507b"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/raw/seed-46-partial.npz",
+      "size": 1425629,
+      "sha256": "782cb6c5afd323b2982f02f1cfd0cdb1794660478a42dddf50b8a01fa59657d4",
+      "git_sha": "ff298916b83c45d2f064d722c01024778d79bf33"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/selected_validation.csv",
+      "size": 4217,
+      "sha256": "5a1591a3ea58e42645e059e85457e8a9f7c621089d4aebdec987e690f38b7a98",
+      "git_sha": "8967e0a9ee65a486ba367d42293e52f236c02743"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/training.csv",
+      "size": 91005,
+      "sha256": "ca060aff5050684996e03ba61213bf173c5676d71a9d994b091039d3f1c793dc",
+      "git_sha": "cfcb7f45d3716da4475ea90d5243bf06aac5fbe2"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/verification.json",
+      "size": 8610,
+      "sha256": "c52d884878f72522da70a4ca81899f8fd0ef58f417a8dc2eadb97e51d57be8e5",
+      "git_sha": "00d9dbd8450985c46b08c534f15cf3d95a6c09ee"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-42/complete/task_gru.pt",
+      "size": 149089,
+      "sha256": "43ddf981e35971f7533ac0ed759bc53196b98c0ccbec55815f4b45ac3ea804a7",
+      "git_sha": "6bf36675b30655e6a1635b79314afc104951e974"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-42/complete/training.csv",
+      "size": 7405,
+      "sha256": "5c65c5475034eafce4f7910e12addf83bd4401c02cdad95310ef00d55f4bfb05",
+      "git_sha": "c9dc5a2eb31b53d8020c379b44c19adda0834584"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-42/partial/task_gru.pt",
+      "size": 149089,
+      "sha256": "f034adaf4c5afbd72faf58ff6f74b99055e6cc97b8fb85d3997678164bd18131",
+      "git_sha": "a2700e00e7b9be23b1b6d66946191c99ec365040"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-42/partial/training.csv",
+      "size": 7364,
+      "sha256": "83f4a353732d6221872175679b9ec7f68417c5956ac8aec87dbbebc130dabf44",
+      "git_sha": "4ceeef13f6ceda6d7b8f5e0897633231f1b811a0"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-42/shared/gru.pt",
+      "size": 148645,
+      "sha256": "c1923a04ab48504fa76d0efedfa6d87653a55d47809e8beac729f4bf954886a5",
+      "git_sha": "ac10f60030573ad7a3374affcc84f05162153fab"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-42/shared/training.csv",
+      "size": 5620,
+      "sha256": "6ffa1db9d2f21f0ebf43ddd98ee546cf2bf3fe79c4d142f3647fc9ad49582263",
+      "git_sha": "fafd777dd27c5b8ddfa6cd8ac07c02dc899a3cca"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-43/complete/task_gru.pt",
+      "size": 149089,
+      "sha256": "05e84330b20403f120a6ecc25bdff93bf5ad3ab00693ae40e6d8bae0b41a0be6",
+      "git_sha": "3415a7d3b9052d18be1ac92288e07757a6bc8d3b"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-43/complete/training.csv",
+      "size": 6880,
+      "sha256": "2b6c25108cffb446eda41372a7a873778e3f9c2dbeffb907d1d0e38f4e9a8445",
+      "git_sha": "1627526efa82b154a88bff3929cecacb1dc90674"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-43/partial/task_gru.pt",
+      "size": 149089,
+      "sha256": "0fa748608176161253ba7289cb0ce245b92063f67a8db86f84afd1e321829d28",
+      "git_sha": "567ef113f6ccc700dc1ace1455980482bf715462"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-43/partial/training.csv",
+      "size": 8393,
+      "sha256": "682ba05e214ca9e45f915a9bf4d44f885d7b22fe41e34353ce34cef043786c6f",
+      "git_sha": "85f268b81ca4384d76d5a1446acf7ec3ffd641ea"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-43/shared/gru.pt",
+      "size": 148645,
+      "sha256": "95f71673f4c85181089d69aac062354e280df509c87828ec63dd325966de47b5",
+      "git_sha": "c8eb7e8d50d85dfd287efeef4ea44649b7514761"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-43/shared/training.csv",
+      "size": 4578,
+      "sha256": "a0fe5781a66de863fbbc518fb27ff9237e8f8894473949eda3bf0b9f5881edfc",
+      "git_sha": "93d0c240494ba598335f6c9093456fdcde1bfc3f"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-44/complete/task_gru.pt",
+      "size": 149089,
+      "sha256": "3f7da8bb31f96742666d7679a1271d814b63ff50e9d545a19b2460a86ea50ab1",
+      "git_sha": "3b26d36696b0d47aadb7b2716743d6fa25ad69c7"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-44/complete/training.csv",
+      "size": 4997,
+      "sha256": "3a5bdaf23fe6efd9f4b9b6a926b48e5cfa136462e7482fc9be435b78b31ad908",
+      "git_sha": "4101d5c0b5a7e444b8dd7dc1e9657faed33084a4"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-44/partial/task_gru.pt",
+      "size": 149089,
+      "sha256": "6ced9324a45f21e4578aa0db3815d6ada1d48d90a17eafe45013429ef4adb3fd",
+      "git_sha": "1aec0d81ced33bc4917e23a392cf5e847f3ec3a4"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-44/partial/training.csv",
+      "size": 4956,
+      "sha256": "5a1f1082b7d30f101427eda650289f091bd75302d140f47fa5d355ad82c322f0",
+      "git_sha": "d5da4c2ad91332af98359a9d4f0888e3966bf976"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-44/shared/gru.pt",
+      "size": 148645,
+      "sha256": "39c671706dccb786c584ef260d5f24f283e7b1851cb8fb09fe4d1ca37690f016",
+      "git_sha": "020375bb48aca13539f8358cbd01095c5e68fa5f"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-44/shared/training.csv",
+      "size": 3568,
+      "sha256": "e7d03acef99504ecb696619dee809e4075600dc169c196f15b66f7fc689eb983",
+      "git_sha": "34c3db04b1c31b66da8a83df52434fb33d241538"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-45/complete/task_gru.pt",
+      "size": 149089,
+      "sha256": "93a8625fea4f1a5a9232ec8ce26443ddb241da9866ce06e4710eb5fdf790e899",
+      "git_sha": "054960a79be37ffc906c768a5a54704043526077"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-45/complete/training.csv",
+      "size": 6542,
+      "sha256": "84f699c35a2c991cd72c640a5f0cfdac217bd61c86820cf9456f563738647c7d",
+      "git_sha": "05db903f07bbcdb28de871db06876ae7bb1bdf5b"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-45/partial/task_gru.pt",
+      "size": 149089,
+      "sha256": "02be27e3fc187856a8b606babb9edf338b6c5fd74207f0288d5eb3804355090f",
+      "git_sha": "6cb540d10a939ee00f45f5336f88649f23416ee7"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-45/partial/training.csv",
+      "size": 6513,
+      "sha256": "de9ce486c3a3b4601f8501283119952596ec70e7e9e53dcf5a0b607c08add541",
+      "git_sha": "b961a690ab038c2d1bd1e9795ce4e96a49862346"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-45/shared/gru.pt",
+      "size": 148645,
+      "sha256": "2b2102eb81f7e3c1a426736b541b919cf6cdab5aa966377dd2316fcc9f08b05d",
+      "git_sha": "e9604424b910fc471cba9490cc1717dd9f891807"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-45/shared/training.csv",
+      "size": 5470,
+      "sha256": "030da5df6ea0e45b206d2442ebee8488df8320fc8fdbbcf039272b244608efbc",
+      "git_sha": "5fb09546c5bd0cf05bb411a66628c5cce66c8261"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-46/complete/task_gru.pt",
+      "size": 149089,
+      "sha256": "bad8b5c2da41a43f6cf452c47eaf2ad7ce8b73b79cc20c959d25ecbde5fdc4fa",
+      "git_sha": "da7dc0d0f56cd1a40768aaa2b9e5c07ba59fb319"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-46/complete/training.csv",
+      "size": 8099,
+      "sha256": "c3e6f29dd551b17a23348582ae58f5ed8376ab610bc74cb5b03bc7ed7f0575d6",
+      "git_sha": "d721c45394111bb02d7f058e30253afed0fc4df7"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-46/partial/task_gru.pt",
+      "size": 149089,
+      "sha256": "30dbb021f51d93422b571c2e61cfd4b40b1b3bc4c5d71ded909677ea97d5411f",
+      "git_sha": "aeae3aa6efc92a535163813c8a44c2c90bc9b4a9"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-46/partial/training.csv",
+      "size": 7194,
+      "sha256": "11457a7f3520371086331eb20930bf6f11c8ece1f5feaa79edf36952995c61fe",
+      "git_sha": "073732ae5c3d19c22c57a5b86f66444cd25d445b"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-46/shared/gru.pt",
+      "size": 148645,
+      "sha256": "16d96e4e3511613985af8418dbaece649734c0101d849fbfac75cce84298c256",
+      "git_sha": "2c389fe35c55b47c579550868584ace7c6f074e9"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-46/shared/training.csv",
+      "size": 6072,
+      "sha256": "d5ddc9b5ed83bf5d4179097849b6f76c6699155cd9b0c43dfcde89fc7d09be65",
+      "git_sha": "36ac71a4670a79a386300c02247b9046ebb1a993"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/burst_summary.csv",
+      "size": 308491,
+      "sha256": "ae1a7e24f8f06e065c2fa54aa1054ebf681b3e16f8cc9dd23a863ab2de38810f",
+      "git_sha": "cda23fc7bb5c1f463b255006af6ab8421b0b5516"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/condition_summary.csv",
+      "size": 1208411,
+      "sha256": "b815cd84186b9f6c307e465ad8b0960b7456675a3803d8c83f2f7c3ee076d5a5",
+      "git_sha": "e8bee18c8b96ea6d4dcf52bcc505a7a5941b33c6"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/01_environment_model_consistency.pdf",
+      "size": 22871,
+      "sha256": "c0dbe7929f07a1f37f91da325011b17b6469df198e951bf4e7c5f079f3e427d9",
+      "git_sha": "4d6222008e249ba3cf841e48bde2f68dbc93b8ea"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/01_environment_model_consistency.png",
+      "size": 113181,
+      "sha256": "c38ed138223029c6cd59b2a7a28de30ea67f962ee6d12ed6ccba24975cfd2559",
+      "git_sha": "2c1c092d62a8288151fc357be05341a2769b0f35"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/02_gru_training_validation.pdf",
+      "size": 29601,
+      "sha256": "9e0b91734a79d760669b313367907ad078b95ad9e6981049c0dc8434fe4e3a64",
+      "git_sha": "d44364529611fd57d2aa57898ad92f378eed26f0"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/02_gru_training_validation.png",
+      "size": 211740,
+      "sha256": "1f2ee20c64127176c8e33d44cf4950869719abc870b20b28c04d4a707be6a120",
+      "git_sha": "07f5c9b9352d0a449d9d493496028afea67d2707"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/03_accuracy_by_missing_rate.pdf",
+      "size": 24838,
+      "sha256": "a154901a5f41671a8d1b98724733d7a480d8443c506f08709a9a385c4b3fa130",
+      "git_sha": "f5961f1c434ab9c68c3bc89ba05646dce66f1e23"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/03_accuracy_by_missing_rate.png",
+      "size": 105737,
+      "sha256": "2338eb1b611e718a24c956b562b3d25ffaf0136338c79a8dfaf766b6f49d9d2a",
+      "git_sha": "c4a2ef02024b05dd21dd2bb150b5c9a9992a5d45"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/04_reward_by_missing_rate.pdf",
+      "size": 24584,
+      "sha256": "f37b2948b6b45f644dc24e55ee682245b99b4451d94076e9f23f11da74eb145d",
+      "git_sha": "60f1bfbfdca2207a0962591a58d41cd1e846e586"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/04_reward_by_missing_rate.png",
+      "size": 167283,
+      "sha256": "44d5b258775df11abe75f910054816e9b7915c64c22c9b15d76426d64fe56a5b",
+      "git_sha": "09ce336b1a68cad11f8cef6d719dfe20bd19d19f"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/05_burst_length.pdf",
+      "size": 31981,
+      "sha256": "829e416ebdcc26ce10af616fd07152a48e94972b9b182e8ee1fb625ecc7c4690",
+      "git_sha": "2c9c18b4e2a9c2ffbfe0ade5599e37d69f21eecd"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/05_burst_length.png",
+      "size": 215872,
+      "sha256": "f9460183472ac8f8bf7cb5e38bd90b245b4ab0af88815aff7c969a129d1d48dc",
+      "git_sha": "aee965ddb70208336254ae775e1edf7f5acd94eb"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/06_continuous_parameter_gain.pdf",
+      "size": 20649,
+      "sha256": "2b67343d726d4d564e588487d131bae7e3cf671b99d119b1f748267ef23f7add",
+      "git_sha": "bae32085ad2ab465166bd245d323683aba01b289"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/06_continuous_parameter_gain.png",
+      "size": 118036,
+      "sha256": "b5d5e6ee986f4e130151d10552993b1d54cb576fb4abdd06b41c3331cf8230dd",
+      "git_sha": "344a92e4cef5f31e8ce435b97c1c3a02616ef801"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/07_state_switch_performance.pdf",
+      "size": 23070,
+      "sha256": "9b12f4dd72e58d1ef572e71598f7db06d552397e7f78e54bb966f6e5b7a29f51",
+      "git_sha": "3cb88ff049c1b8f6f038525eb9f4f48a211d6b48"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/07_state_switch_performance.png",
+      "size": 86903,
+      "sha256": "d9da7f86f45146eaed0998a057170a6f52095ee9a70d33f968b76dbed29620d8",
+      "git_sha": "c4375234e380c9d60b9d1cc2911a0f7c6f791a5c"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/08_seed_stability.pdf",
+      "size": 25693,
+      "sha256": "8f961db89bad9a869edddec89bc746918b30d27ead0f0a26e27639aecf490381",
+      "git_sha": "d3a7c4a90d28cb61714c72c8fe5df4427e9ac9ce"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures/08_seed_stability.png",
+      "size": 201122,
+      "sha256": "518c4fa823ae9fbc33ff2d1606f2f94ec444a8a8a251de8081ab370cee75bcd9",
+      "git_sha": "b9e452e781469ad6e3ffc63f070b02ee1809c29c"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/figures_manifest.json",
+      "size": 4983,
+      "sha256": "7bf83f44eb190ee896cb7447ae2b81c8b169493bc0843664608acda37e2007d4",
+      "git_sha": "949b9cfe49947c33357442ce850b6a6f8023b9d9"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/overall_summary.csv",
+      "size": 78444,
+      "sha256": "360b60442d5c06243a7acd9b89e2329cc5e91e4893dec13e4e7b3f8d9711010f",
+      "git_sha": "dadd6207f2a065fd93e766a21f6959e4c1f20cce"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/paired_by_seed.csv",
+      "size": 183188,
+      "sha256": "a923c98e694c941b74d73176a44b03172a0937436f047217c8be3e603a8f3877",
+      "git_sha": "d6e2870b2308f167cd7864f8f1736cd1c6019154"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/paired_summary.csv",
+      "size": 137879,
+      "sha256": "a4526471d7d88fcb64032ed96b71fae4cf9853b0f7d893f0f7a05fc4bba78e3f",
+      "git_sha": "021bbf79600056ee5d3d0e670b00b23fbf74052f"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/rate_summary.csv",
+      "size": 260364,
+      "sha256": "5c04ad2ef40adb504cbcbab40c2bcffcabd9bbe0b079e7924d289622f04193ad",
+      "git_sha": "0868f969e42f94cbe0447f3d536a1e26d6e260c4"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/seed_summary.csv",
+      "size": 103558,
+      "sha256": "eb6a1168066ccaea1f9e5ace1871e36c627e21223a1698f8771839ef92ac68bb",
+      "git_sha": "5cad02c8be222343ffe8e7012ef375f7d2e8dc7f"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/summary.json",
+      "size": 68923,
+      "sha256": "c2c6318a4e5231b000d46553384497fd9b726fb6aa4f047e40a085189b4eaff0",
+      "git_sha": "8d23b84b594b7f8e4335a9419ea4466defea23fd"
+    },
+    {
+      "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage4/verification.json",
+      "size": 5196,
+      "sha256": "f2123c3f94aa196f24f255d22490f520f846b9db261fc5d20245ba9b47967f30",
+      "git_sha": "ea3aa9f9a155a3667e1962c40be497073994fa98"
+    },
+    {
+      "path": "results/workflow/office-c-1000-001/feedback-before-chapter4-v7.json",
+      "size": 600,
+      "sha256": "9c8b1a170cf6381a1f8bebd6f1811d6116bd65a119dfd39f1fd1793f020dffb8",
+      "git_sha": "11a13e9f4690070caae920ebfb46869b82a30515"
+    },
+    {
+      "path": "scripts/chapter4/analyze_scheme_d_gru_cppo_v1.py",
+      "size": 22628,
+      "sha256": "b0000d565038d95c202283365e1ebcc465881f84bd3eb9c177d9ce13b2cc629e",
+      "git_sha": "e5e216e29615262e2ffa93b9b3b421d595d0bcfc"
+    },
+    {
+      "path": "scripts/chapter4/scheme_d_gru_cppo_v1.py",
+      "size": 27554,
+      "sha256": "56b9342cbb89e88875ca32bbf26990eae4ab5a727729882d1040762a26bee39e",
+      "git_sha": "c44b74d85a6af772530fd9b381e0747827724df5"
+    },
+    {
+      "path": "scripts/chapter4/verify_scheme_d_gru_cppo_v1.py",
+      "size": 21285,
+      "sha256": "fd93a87999646639a1ae4279f9a4d0a64ad72c91722a73dc87921323df8b5951",
+      "git_sha": "a69668f05f99f269ccd54d85ad04821b2b3863af"
+    },
+    {
+      "path": "tests/test_chapter4_scheme_d_gru_cppo_v1.py",
+      "size": 5188,
+      "sha256": "92cbdb72f84c20bf3facfcfe4c268dda335fa373ffbc7adcb6a0cc88e18779c9",
+      "git_sha": "660f26613cc21591de752e2d102162ad0a691250"
+    }
+  ],
+  "bytes": 26022707,
+  "scientific_packaging_elapsed_seconds": 1287.559443950653,
+  "note": "After wall budget exhausted, packaging existing verified artifacts only; no further training or experiment fixes."
+}

@@ -14,3 +14,7 @@
 ## 预测评分复算
 
 F-OFFICE-SMOKE-001 源于校验程序按被审数据的类型分配复算缓冲区。独立复算从目标形状和明确的浮点、布尔类型分配结果。故障样本要同时覆盖概率不正确但最高概率类别相同，以及损失数组被截成整数这两种情况。[核验记录](results/workflow/office-markov-001/score_precision_review.json)
+
+## 单 Agent 科学验收与图表复核
+
+F-CH4-PLOT-001：一致性图的科学计数法色标偏移文字会与长标题重叠。对零差异矩阵显式显示实际最大绝对误差并取消重叠色标；保存修复前后图指纹，重新执行阶段4源数据/图文件校验，并检查数值表哈希未变。[图表修复证据](results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/figure_layout_repair.json)。本任务为用户明确指定的单Agent实验，程序级验收和原生多Agent审批不能混用或冒充身份。
