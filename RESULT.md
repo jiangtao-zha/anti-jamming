@@ -1,47 +1,48 @@
-# 第四章 V2 验收记录
+# V3 单 Agent 实验交付
 
-四阶段科学验收 PASS。末节 BLOCKED 对应旧工作流的多角色签审和跨会话时限。用户指定单 Agent，未虚构审批。[完整报告](docs/reports/chapter4_scheme_d_gru_cppo_v2.md)
+四阶段程序验收 PASS。末节 BLOCKED 仅对应旧原生多角色身份门禁。详见[研究报告](docs/reports/chapter4_scheme_d_gru_cppo_v3.md)。
 
 ## 1. 任务目标
-从 67025a5 比较 A 冻结、B 输出头与 Critic、C 端到端三种新增训练方式。
+研究初始化、训练顺序和重建约束。
 
 ## 2. 物理模型与假设
-仅合成办公工单模型 D。18 个源码指纹、V7 权重、V1 历史和缺测接口全部复验。无真实系统推论。
+仅合成办公方案 D，18 核心文件不变。
 
 ## 3. 最终执行方案
-A0 留档。三组同目标同预算，B 冻结 Actor 共享层，全部冻结归一化运行统计量。选点与末轮诊断分开。
+按 PLAN.md 固定五种训练方式和 V1 固定对照。
 
 ## 4. 仿真参数与运行环境
-Python 3.12.13、PyTorch 2.12.0、NumPy 2.4.5。5 对种子，2 种缺测类型，16 场景，16 步回合。训练、验证、测试分别为 100、80、191 回合。详见 PLAN.md。
+原项目 Python 3.12、PyTorch、NumPy、Matplotlib、Pillow。五种子按本机进程执行数值计算，单 Agent。每次 307200 步。
 
 ## 5. 仿真结果
-30 次验证均选初值，平均奖励 0.589849。末轮 A/B/C 为 0.532697、0.531878、0.527084。未观察到稳定提升。
+D 综合平均最高 0.60155，C 从零组最高 0.58620，A 跨种子 SD 最低。E 十次均选回初值。
 
 ## 6. 独立验证与验收证据
-各 stage 目录 verification.json、末轮 terminal_verification.json 和 logs/regressions.log 可查。分离程序复核 36,000 次更新、6,054 行汇总及八张图。21 项回归通过。
+各阶段 verification.json 分离程序核验，11 张图、26 项回归通过。无独立原生代理签名。
 
 ## 7. 错误及修正记录
-F-CH4-V2-001 已关闭。仅修正 float32 范数归约校验容差，原始失败记录及复核见 logs。训练及环境未改。
+第一次只读核查早于最后拟合写盘，见 logs/early_read.log。待全部记录齐备后完整复核通过。无训练重跑。图形缓存警告未影响 PNG 和 PDF 文件。
 
 ## 8. 不确定性与局限性
-五种子共享测试集，观察到的退化限于当前目标和预算。科学验收约在第 1485 秒完成。断线恢复后归档与回归已超过 3600 秒，未增加训练。
+初值效应与目标冲突无法等同。历史 3000 回合独立计时不可得。有限样本，详见报告。
 
 ## 9. 复现方法
-在单独检出中使用相同依赖和归档的 V1 复核与协议文件。避免覆盖原数据。末轮诊断在主测试之后、第四阶段之前运行。
+在独立检出和原依赖下运行。只读验收可直接运行末行测试。若从头复现，请使用新的 V3 输出目录（先将已有 V3 结果目录整体移至备份位置），保留 V1/V2 归档。在全新执行前重新登记工作流起始时间。计时和文件哈希可能随平台变化。
 
 ```sh
 set -e
-r=results/workflow/chapter4-scheme-d-gru-cppo-v2
-for i in 1 2 3; do
-  python -B -m scripts.chapter4.scheme_d_gru_cppo_v2 phase$i "$r"
-  python -B -m scripts.chapter4.verify_scheme_d_gru_cppo_v2 "$i" "$r"
-done
-for action in run verify; do
-  python -B -m scripts.chapter4.terminal_checkpoint_diagnostic_v2 "$action" "$r"
-done
-python -B -m scripts.chapter4.analyze_scheme_d_gru_cppo_v2 "$r"
-python -B -m scripts.chapter4.verify_scheme_d_gru_cppo_v2 4 "$r"
-python -B -m unittest -v tests.test_chapter4_scheme_d_gru_cppo_v2 tests.test_chapter4_scheme_d_gru_cppo_v1 tests.test_office_scheme_d_hybrid_v7
+r=results/workflow/chapter4-scheme-d-gru-cppo-v3
+mkdir -p "$r/logs"
+python -B -c 'from scripts.agent_workflow import *; import time; p=Path("FEEDBACK.json"); s=read_json(p); s.update(started_at=time.time(),block_reason=None,block_evidence=None); write_json(p,s)'
+python -B -c 'from scripts.chapter4.scheme_d_gru_cppo_v3 import *;v6.v5.v4.setup_torch();phase1()'
+python -B -c 'from scripts.chapter4.verify_scheme_d_gru_cppo_v3 import *;v6.v5.v4.setup_torch();verify1()'
+python -B -c 'from scripts.chapter4.scheme_d_gru_cppo_v3 import phase2;phase2()'
+python -B -c 'from scripts.chapter4.verify_scheme_d_gru_cppo_v3 import *;v6.v5.v4.setup_torch();verify2()'
+python -B -m scripts.chapter4.evaluate_scheme_d_gru_cppo_v3 test
+python -B -m scripts.chapter4.evaluate_scheme_d_gru_cppo_v3 verify
+python -B -m scripts.chapter4.analyze_scheme_d_gru_cppo_v3
+python -B -m scripts.chapter4.audit_scheme_d_gru_cppo_v3
+python -B -m unittest -v tests.test_chapter4_scheme_d_gru_cppo_v3 tests.test_chapter4_scheme_d_gru_cppo_v2 tests.test_chapter4_scheme_d_gru_cppo_v1 tests.test_office_scheme_d_hybrid_v7
 ```
 
 ## 10. 最终状态

@@ -1,46 +1,20 @@
 {
-  "task_id": "CH4-D-GRU-CPPO-V2",
-  "run_id": "chapter4-scheme-d-gru-cppo-v2",
-  "input_version": "67025a5effd09e66312a78856a61b63bd1513bbd",
+  "task_id": "CH4-D-GRU-CPPO-V3",
+  "run_id": "chapter4-scheme-d-gru-cppo-v3",
+  "input_version": "3ff6065363d995f279b7f42c5587ac6561b203ea",
   "max_fixes": 3,
   "wall_budget_seconds": 3600,
-  "started_at": 1796971919.629856,
-  "block_reason": "Single Agent requested. Native multi-role approvals unavailable. Packaging after session interruption exceeded workflow wall budget. Scientific stages passed within budget.",
+  "started_at": 1797050972.232996,
+  "block_reason": "Single Agent requested; separate native agent signatures unavailable. Scientific checks passed.",
   "plan_review": null,
   "feedback": [],
   "acceptance": null,
-  "scientific_feedback": [
-    {
-      "feedback_id": "F-CH4-V2-001",
-      "task_id": "CH4-D-GRU-CPPO-V2",
-      "run_id": "chapter4-scheme-d-gru-cppo-v2",
-      "input_version": "67025a5effd09e66312a78856a61b63bd1513bbd",
-      "category": "validation",
-      "description": "Float32 norm reduction mismatch in 55 of 36000 gradient records at original tight tolerance",
-      "evidence": "results/workflow/chapter4-scheme-d-gru-cppo-v2/logs/norm_reduction_audit.json",
-      "root_cause": "distinct float32 reduction orders",
-      "owner": "single-agent-verifier",
-      "target": "scripts/chapter4/verify_scheme_d_gru_cppo_v2.py",
-      "reverify": "read-only reverify stage 1/2; all 30 update hashes unchanged",
-      "status": "CLOSED",
-      "history": [
-        "OPEN",
-        "FIXING",
-        "VERIFYING",
-        "CLOSED"
-      ],
-      "closing_evidence": {
-        "path": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/verification.json",
-        "sha256": "27eec0c02f8df30b318da23b72fa4751ab1ccd1d3db4125cae441c66b7e119f3"
-      }
-    }
-  ],
   "scientific_acceptance": {
-    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v2/scientific_acceptance.json",
-    "sha256": "6819faed7eddbb4fc8f655a55c6828ceaba494b05ead734b4f21bf092ca6f308"
+    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v3/scientific_acceptance.json",
+    "sha256": "288bc7a814f7e78a121f292d088d17d39fe21533ff526002c29ab836c02e6aa6"
   },
   "block_evidence": {
-    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v2/legacy_workflow_gate.json",
-    "sha256": "1c32cc43fa7fc5ff211a80125d5ee7092b61ac33fd08576cf261e9e840e01e07"
+    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v3/scientific_acceptance.json",
+    "sha256": "288bc7a814f7e78a121f292d088d17d39fe21533ff526002c29ab836c02e6aa6"
   }
 }

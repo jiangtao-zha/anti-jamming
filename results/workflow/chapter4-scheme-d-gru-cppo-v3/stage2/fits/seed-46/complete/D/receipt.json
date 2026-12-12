@@ -1,0 +1,309 @@
+{
+  "seed": 46,
+  "path": 1705,
+  "observation": "complete",
+  "mode": "D",
+  "source": {
+    "cppo": "2a8d992eb2aba53a9c781127f3cf7ac6a8b13cb005a25a1591d83b3653196983",
+    "gru_seed": 310046
+  },
+  "stages": [
+    {
+      "end": 400,
+      "stage": "joint",
+      "seconds": 9.074932542163879,
+      "delta": {
+        "gru": 11.016618600658838,
+        "feature": 1.1215779078274732,
+        "actor_shared": 0.9675597883686904,
+        "route_head": 0.19553843737913948,
+        "mean_head": 0.03477951179278052,
+        "scale_head": 0.28302601609753003,
+        "critic": 3.7694423250291265
+      },
+      "allowed": [
+        "gru",
+        "feature",
+        "actor_shared",
+        "route_head",
+        "mean_head",
+        "scale_head",
+        "critic"
+      ]
+    },
+    {
+      "end": 800,
+      "stage": "joint",
+      "seconds": 8.726856334134936,
+      "delta": {
+        "gru": 7.348233082603217,
+        "feature": 0.7672053807976265,
+        "actor_shared": 0.6319673736303758,
+        "route_head": 0.15424212179851735,
+        "mean_head": 0.06717583882575023,
+        "scale_head": 0.06904432828974748,
+        "critic": 1.33889698296189
+      },
+      "allowed": [
+        "gru",
+        "feature",
+        "actor_shared",
+        "route_head",
+        "mean_head",
+        "scale_head",
+        "critic"
+      ]
+    },
+    {
+      "end": 1200,
+      "stage": "joint",
+      "seconds": 9.42496379208751,
+      "delta": {
+        "gru": 7.488101390242859,
+        "feature": 1.0993525819543333,
+        "actor_shared": 0.9230342944675087,
+        "route_head": 0.1314550457810247,
+        "mean_head": 0.1272018477950533,
+        "scale_head": 0.20563526492248793,
+        "critic": 0.5424485506310924
+      },
+      "allowed": [
+        "gru",
+        "feature",
+        "actor_shared",
+        "route_head",
+        "mean_head",
+        "scale_head",
+        "critic"
+      ]
+    }
+  ],
+  "base_pass": null,
+  "supervised_samples": 0,
+  "aux_forward_seconds": 0.0,
+  "rollouts": 1200,
+  "steps": 307200,
+  "adam_steps": 3600,
+  "trainable_parameters": 435944,
+  "selected_update": 500,
+  "best_validation_reward": 0.5147763697096825,
+  "final_validation_reward": 0.4992864611037493,
+  "initial_validation_reward": 0.495794358539946,
+  "selected_sha256": "77f4e2887bfa6f93ac59e046014d6dd7d0acd8dc2c114e19c37164a8345f5cd7",
+  "final_sha256": "7d03d9e66202dc019808c802a629f04097cefcbed68f39d05b8711dc5b24d079",
+  "groups": {
+    "gru": {
+      "allowed": true,
+      "initial": {
+        "parameters": "7cf6a6eadf7dc7c1cdc0a51f69af5a9be9664d44f63d1d3fd7821d20451ae123",
+        "buffers": "58105ae27ccee3433493b540bafe4ca0cc1b11d7c507bd2c6a767609472fd073",
+        "count": 36480
+      },
+      "final": {
+        "parameters": "7498b6a5333b50af11fddbad8122a3ea878521d099a61f43ccf415036a5fbb57",
+        "buffers": "58105ae27ccee3433493b540bafe4ca0cc1b11d7c507bd2c6a767609472fd073",
+        "count": 36480
+      },
+      "selected": {
+        "parameters": "4b7ad036d623f81fc51e0278f30c315c77a8878501e34afe228ec1ac761e4962",
+        "buffers": "58105ae27ccee3433493b540bafe4ca0cc1b11d7c507bd2c6a767609472fd073",
+        "count": 36480
+      },
+      "nonzero_gradient_steps": 3600,
+      "max_gradient_norm": 2.565006357226313,
+      "mean_gradient_norm": 0.26117450711038637,
+      "actual_final_delta_l2": 18.629977904397393,
+      "actual_selected_delta_l2": 12.282117963342527,
+      "optimizer_parameter_steps": [
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600
+      ]
+    },
+    "feature": {
+      "allowed": true,
+      "initial": {
+        "parameters": "2bcdd693fda7e1694c9e6f5e3c026736f37d78e3c82ec4cc0c8d126cd4d5049a",
+        "buffers": "14dbae51401aad91b15dbbe77915a9973bd93bd3908c470b7c50f93f21b74bb1",
+        "count": 298336
+      },
+      "final": {
+        "parameters": "546f615fe6d3cfc88ec442b93cb318e9e71a432d99b3ea79462038ab1a7bc951",
+        "buffers": "14dbae51401aad91b15dbbe77915a9973bd93bd3908c470b7c50f93f21b74bb1",
+        "count": 298336
+      },
+      "selected": {
+        "parameters": "452311667cc62b8501a01b18e8d267f980e91ba5a7345e2986a87bef34bd16e5",
+        "buffers": "14dbae51401aad91b15dbbe77915a9973bd93bd3908c470b7c50f93f21b74bb1",
+        "count": 298336
+      },
+      "nonzero_gradient_steps": 3600,
+      "max_gradient_norm": 17.894651038462786,
+      "mean_gradient_norm": 0.9294149197427996,
+      "actual_final_delta_l2": 2.0188943739948453,
+      "actual_selected_delta_l2": 1.1920911670223795,
+      "optimizer_parameter_steps": [
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600
+      ]
+    },
+    "actor_shared": {
+      "allowed": true,
+      "initial": {
+        "parameters": "e21121efbe37f20791ec51d319bfe88f1326e3b6d42f830f53ac0fa589b578f0",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50048
+      },
+      "final": {
+        "parameters": "a64e226a2627495a33696b3a1171c9b53e9ef6fc0e8aba719bbf800dbf62aef8",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50048
+      },
+      "selected": {
+        "parameters": "d299b8321786b5a40fb5627c9a3a4369e06c76aa3c4e09bb9ab7c8132832d522",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50048
+      },
+      "nonzero_gradient_steps": 3600,
+      "max_gradient_norm": 7.469371247590266,
+      "mean_gradient_norm": 0.5849540461822352,
+      "actual_final_delta_l2": 1.6908668319608424,
+      "actual_selected_delta_l2": 1.0626774781096342,
+      "optimizer_parameter_steps": [
+        3600,
+        3600,
+        3600,
+        3600
+      ]
+    },
+    "route_head": {
+      "allowed": true,
+      "initial": {
+        "parameters": "ab45155e2bab55a9af77e67c0640713f948e892405374bf1cfd9c452cfb70de9",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 645
+      },
+      "final": {
+        "parameters": "6fb3a1f9e01902c5035f41170a9b475a93d135b8e1b949526964b33a0128e057",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 645
+      },
+      "selected": {
+        "parameters": "d573164f679e41a9f11a2b9ccf521096bc78786ca6c143965e19d5504b000376",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 645
+      },
+      "nonzero_gradient_steps": 3600,
+      "max_gradient_norm": 0.2280584820514707,
+      "mean_gradient_norm": 0.043658900178110804,
+      "actual_final_delta_l2": 0.35306680846447763,
+      "actual_selected_delta_l2": 0.22550442110939686,
+      "optimizer_parameter_steps": [
+        3600,
+        3600
+      ]
+    },
+    "mean_head": {
+      "allowed": true,
+      "initial": {
+        "parameters": "6a334c3d5f85e5a48201c07fe5462c061d1064c9d2869b65a7292d342e945382",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "final": {
+        "parameters": "34dae8d2309fa0213ac40b7d5a336e0bd34c15154bc651f09bfd6c154f51623a",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "selected": {
+        "parameters": "3b1d7536b390e720a921d0b430f3b1088cf5e3ced18dcd04934d3f677180c531",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "nonzero_gradient_steps": 3600,
+      "max_gradient_norm": 15.560215203959334,
+      "mean_gradient_norm": 1.3481372375058274,
+      "actual_final_delta_l2": 0.151980715443306,
+      "actual_selected_delta_l2": 0.04705635502626531,
+      "optimizer_parameter_steps": [
+        3600,
+        3600
+      ]
+    },
+    "scale_head": {
+      "allowed": true,
+      "initial": {
+        "parameters": "6fe6a989e8425edf665586d33fcbb013798efaacfbac158d5d8b14056658b655",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "final": {
+        "parameters": "64fab047b1d4efbb0e7dbd46109a1f0bbf16dded6212d4e81601055c946ee85c",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "selected": {
+        "parameters": "f705a2ce8edb62f75e50fc7dd941a11c69228175f379b79b9b837fde3fa96dae",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "nonzero_gradient_steps": 3591,
+      "max_gradient_norm": 1.4122017682452717,
+      "mean_gradient_norm": 0.09933483281953505,
+      "actual_final_delta_l2": 0.2274418170195125,
+      "actual_selected_delta_l2": 0.29462312435574495,
+      "optimizer_parameter_steps": [
+        3600,
+        3600
+      ]
+    },
+    "critic": {
+      "allowed": true,
+      "initial": {
+        "parameters": "d3dc87c86301d581ce0cae85376cb6e8c292c00b9bf9f70a84ab75647a74ad18",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50177
+      },
+      "final": {
+        "parameters": "333f4ba18a54a6f742488820ae67f5c1cd5f3f521c308d14dc5abdf9ce863e2d",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50177
+      },
+      "selected": {
+        "parameters": "6abee168a2e4609940f66dc64b2ff3afd13154016003ecb12ccae17a067c9fb5",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50177
+      },
+      "nonzero_gradient_steps": 3600,
+      "max_gradient_norm": 8.341147336097238,
+      "mean_gradient_norm": 2.1310783493987104,
+      "actual_final_delta_l2": 5.175139900778218,
+      "actual_selected_delta_l2": 4.239851026883841,
+      "optimizer_parameter_steps": [
+        3600,
+        3600,
+        3600,
+        3600,
+        3600,
+        3600
+      ]
+    }
+  },
+  "seconds": 27.969662208110094,
+  "validation_seconds": 2.304390833247453
+}

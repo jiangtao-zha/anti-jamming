@@ -1,0 +1,16 @@
+Verified (42, 1701) partial
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v3-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v3.py", line 57, in verify2
+    d=fit_dir(dest,pair[0],obs,mode);r=read_json(d/'receipt.json')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v3-worktree/scripts/agent_workflow.py", line 47, in read_json
+    return json.loads(path.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/workflow/chapter4-scheme-d-gru-cppo-v3/stage2/fits/seed-42/complete/D/receipt.json'
