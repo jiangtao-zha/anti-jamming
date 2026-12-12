@@ -1,0 +1,75 @@
+43 partial replay OK
+42 partial replay OK
+44 partial replay OK
+46 partial replay OK
+42 complete replay OK
+46 complete replay OK
+43 complete replay OK
+44 complete replay OK
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v4-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v4.py", line 27, in replay
+    val=data[f'{name}_{i}_{k}'];eq(pred[k],val)
+                                ^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/Users/jiangtao/anti_jamming/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 7640 (0.0131%)
+Mismatch at index:
+ [1557]: 0.4742085337638855 (ACTUAL), 0.4742085039615631 (DESIRED)
+Max absolute difference among violations: 2.9802322e-08
+Max relative difference among violations: 6.284645e-08
+ ACTUAL: array([0.860361, 0.874731, 0.47948 , ..., 0.874731, 0.472898, 0.876248],
+      shape=(7640,), dtype=float32)
+ DESIRED: array([0.860361, 0.874731, 0.47948 , ..., 0.874731, 0.472898, 0.876248],
+      shape=(7640,), dtype=float32)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v4-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v4.py", line 52, in <module>
+    if __name__=='__main__':verify()
+                            ^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v4-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v4.py", line 50, in verify
+    with ProcessPoolExecutor(5) as pool:n=sum(pool.map(replay,PAIRS))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 1 / 7640 (0.0131%)
+Mismatch at index:
+ [1557]: 0.4742085337638855 (ACTUAL), 0.4742085039615631 (DESIRED)
+Max absolute difference among violations: 2.9802322e-08
+Max relative difference among violations: 6.284645e-08
+ ACTUAL: array([0.860361, 0.874731, 0.47948 , ..., 0.874731, 0.472898, 0.876248],
+      shape=(7640,), dtype=float32)
+ DESIRED: array([0.860361, 0.874731, 0.47948 , ..., 0.874731, 0.472898, 0.876248],
+      shape=(7640,), dtype=float32)

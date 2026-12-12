@@ -1,0 +1,32 @@
+test_empty_ablation (tests.test_chapter4_scheme_d_gru_cppo_v4.V4Tests.test_empty_ablation) ... ok
+test_matching (tests.test_chapter4_scheme_d_gru_cppo_v4.V4Tests.test_matching) ... ok
+test_no_hidden_or_future (tests.test_chapter4_scheme_d_gru_cppo_v4.V4Tests.test_no_hidden_or_future) ... ok
+test_receipts (tests.test_chapter4_scheme_d_gru_cppo_v4.V4Tests.test_receipts) ... ok
+test_recovery (tests.test_chapter4_scheme_d_gru_cppo_v4.V4Tests.test_recovery) ... ok
+test_selection (tests.test_chapter4_scheme_d_gru_cppo_v4.V4Tests.test_selection) ... ok
+test_all_six_zero_mask_methods_bypass_compensation (tests.test_chapter4_scheme_d_gru_cppo_v1.Chapter4V7ReadOnlyTest.test_all_six_zero_mask_methods_bypass_compensation) ... ok
+test_causal_markov_matches_direct_filter (tests.test_chapter4_scheme_d_gru_cppo_v1.Chapter4V7ReadOnlyTest.test_causal_markov_matches_direct_filter) ... ok
+test_exact_inherited_mask_quotas_and_burst_lengths (tests.test_chapter4_scheme_d_gru_cppo_v1.Chapter4V7ReadOnlyTest.test_exact_inherited_mask_quotas_and_burst_lengths) ... ok
+test_history_does_not_consume_masked_truth_or_future (tests.test_chapter4_scheme_d_gru_cppo_v1.Chapter4V7ReadOnlyTest.test_history_does_not_consume_masked_truth_or_future) ... ok
+test_hybrid_feature_adapter_is_bitwise_equal (tests.test_chapter4_scheme_d_gru_cppo_v1.Chapter4V7ReadOnlyTest.test_hybrid_feature_adapter_is_bitwise_equal) ... ok
+test_original_scoring_and_counterfactual_identity (tests.test_chapter4_scheme_d_gru_cppo_v1.Chapter4V7ReadOnlyTest.test_original_scoring_and_counterfactual_identity) ... ok
+test_stage_gate_detects_changed_output (tests.test_chapter4_scheme_d_gru_cppo_v1.Chapter4V7ReadOnlyTest.test_stage_gate_detects_changed_output) ... ok
+test_unchanged_environment_and_checkpoint (tests.test_chapter4_scheme_d_gru_cppo_v1.Chapter4V7ReadOnlyTest.test_unchanged_environment_and_checkpoint) ... ok
+test_common_rollout_exact_reward_and_gradient_scopes (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_common_rollout_exact_reward_and_gradient_scopes) ... ok
+test_environment_sources_unchanged (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_environment_sources_unchanged) ... ok
+test_future_frames_do_not_change_current_query (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_future_frames_do_not_change_current_query) ... ok
+test_gate_rejects_tampering (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_gate_rejects_tampering) ... ok
+test_history_interface_and_no_hidden_features (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_history_interface_and_no_hidden_features) ... ok
+test_norm_roundoff_repair_bounded_and_raw_unmodified (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_norm_roundoff_repair_bounded_and_raw_unmodified) ... ok
+test_same_initial_tensors_scopes_and_frozen_buffers (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_same_initial_tensors_scopes_and_frozen_buffers) ... ok
+test_schedule_and_exact_episode_budget (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_schedule_and_exact_episode_budget) ... ok
+test_selected_and_final_overlay (tests.test_chapter4_scheme_d_gru_cppo_v2.V2ReadOnlyTest.test_selected_and_final_overlay) ... ok
+test_fixed_routes_and_exact_paired_decomposition (tests.test_office_scheme_d_hybrid_v7.BiasProtocolTest.test_fixed_routes_and_exact_paired_decomposition) ... ok
+test_reject_invalid_bias_and_budget_without_clipping (tests.test_office_scheme_d_hybrid_v7.BiasProtocolTest.test_reject_invalid_bias_and_budget_without_clipping) ... ok
+test_reproducible_bank_with_all_markov_states (tests.test_office_scheme_d_hybrid_v7.BiasProtocolTest.test_reproducible_bank_with_all_markov_states) ... ok
+test_uniform_physical_minutes_and_unmodified_a (tests.test_office_scheme_d_hybrid_v7.BiasProtocolTest.test_uniform_physical_minutes_and_unmodified_a) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.274s
+
+OK

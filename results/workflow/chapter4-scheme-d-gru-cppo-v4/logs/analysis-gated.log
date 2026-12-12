@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v4-worktree/scripts/chapter4/analyze_scheme_d_gru_cppo_v4.py", line 56, in <module>
+    if __name__=='__main__':summarize()
+                            ^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v4-worktree/scripts/chapter4/analyze_scheme_d_gru_cppo_v4.py", line 16, in summarize
+    gate('test');OUT.mkdir(exist_ok=True)
+    ^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v4-worktree/scripts/chapter4/scheme_d_gru_cppo_v4.py", line 24, in gate
+    a=read_json(R/name/'verification.json')
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v4-worktree/scripts/agent_workflow.py", line 47, in read_json
+    return json.loads(path.read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/workflow/chapter4-scheme-d-gru-cppo-v4/test/verification.json'

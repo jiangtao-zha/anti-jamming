@@ -1,0 +1,349 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V4",
+  "run_id": "chapter4-scheme-d-gru-cppo-v4",
+  "input_version": "daa3a2d035d9cbad8e55fde75da098539a377865",
+  "scientific": "PASS",
+  "legacy": "BLOCKED",
+  "files": {
+    "FEEDBACK.json": {
+      "size": 1151,
+      "sha256": "dfa2d57a559a2c930bc1bb60e5b9b96dd9fb59c98ed694e07ac8728cf41d24d3",
+      "blob": "3fae4e752972629f2640b5a245541e4cadb91c3c"
+    },
+    "LESSONS.md": {
+      "size": 2965,
+      "sha256": "858107c407fb47666ab6e6d22f72e118dd9f9d68f2650f62aa1125e3a0f9b4e4",
+      "blob": "56edf83f28661aae1fca379b384af0f6b6de03ec"
+    },
+    "PLAN.md": {
+      "size": 1662,
+      "sha256": "31b90128169db806002e3bd35fa6dfe1636baadb81966191896f8655d6b803c7",
+      "blob": "37941b2c1278b22859b4f34fa5e3c9bc80c0498b"
+    },
+    "RESULT.md": {
+      "size": 2532,
+      "sha256": "05ec1d03df7e8e96fa209d776dc4417dd711202e3f846eedc90ad730e8c0a016",
+      "blob": "c0f7e046cae20dfa752cac0178f8f4f6e90fc6dc"
+    },
+    "TASK.md": {
+      "size": 458,
+      "sha256": "000fe04ae626518c298bb641a620b4f87cfe4155312f082af60bcc516b829030",
+      "blob": "034b5b408cf9cf9f709a88ef9793a8987791762e"
+    },
+    "docs/reports/chapter4_scheme_d_gru_cppo_v4.md": {
+      "size": 11611,
+      "sha256": "93a342b2c79e1cc9d34e851a6cca677bc0d5b591d88d829c324d198f31ab72c2",
+      "blob": "6149de0cc0d6c9d9d72675d594ffc0d96ad01536"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figure_sources.json": {
+      "size": 2242,
+      "sha256": "998cf5f927fcaea1a8e264b5546fa3fd18dbb769a8c3f59bf571e40e9f2ee696",
+      "blob": "76aabbe13d453285d1d476198e4504d893d9503b"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/01_reward.pdf": {
+      "size": 108764,
+      "sha256": "b483c92242ef39770dcae41f579a683a113ce3e573697b4d686be9386a024318",
+      "blob": "a2d176039f5ae2982311d8865d71c203605f418b"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/01_reward.png": {
+      "size": 292670,
+      "sha256": "1efb2e3c8cc59f811752dab9f30c66277581a82addadde3b705aeb6ce7593262",
+      "blob": "9e31d36ba796628f0cbb2eaa9aae81452c494e59"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/02_accuracy.pdf": {
+      "size": 110963,
+      "sha256": "fb5565ca3c052b62e392bca80c8f15d82127544dae6159351fb31ff68284a1d9",
+      "blob": "0be2229d3bfd7e29f0971d894c3e0f9164fae0f6"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/02_accuracy.png": {
+      "size": 291363,
+      "sha256": "6110dd92664915c55f454e0edb757c1ba5fb816fb61fb8f4fee8b59bb0cfc9b5",
+      "blob": "5ca033fcebce4bc7a0084d78f032d28f347a3636"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/03_burst.pdf": {
+      "size": 105985,
+      "sha256": "68d499dfb474ccbe2c10fbc240c1601348ed0c13c368f2f059d06c01bbd7fd6b",
+      "blob": "7ba304b1fb778702b730ad1fa3d2294cb02b51b7"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/03_burst.png": {
+      "size": 235465,
+      "sha256": "40542124141f61d15bb496c5c19f6afe05adfd2970bc7e8e01ecbce7b6b3caa8",
+      "blob": "2a870804d8fa3fb5a083914ed2b90847ea3599e0"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/04_switch.pdf": {
+      "size": 89283,
+      "sha256": "2570388ef9b51766b28e559929505e6d693f3c59065185d85fc6b2cf24a88f5d",
+      "blob": "c9b776d9835485aaeda42cd98a3422c4728529a9"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/04_switch.png": {
+      "size": 151010,
+      "sha256": "05fe197afe53bf10ef57503b9a6fdd9f72001b5e1385efc7cb11a282a93eb1f6",
+      "blob": "3de621dc75c700784eed405e5a32196419ee61ea"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/05_history.pdf": {
+      "size": 92862,
+      "sha256": "c784560f38dce8c0f9c06e6489a4f3d49c34b4f680c5b37cdfc785cfe14ab204",
+      "blob": "056f08667d2e23b9825b655e735c879f297ba8e8"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/05_history.png": {
+      "size": 159837,
+      "sha256": "80eb3bf274656a736333169718b46373a7b2f8865120561d50e4b549f6b97667",
+      "blob": "09be66b650300dde87064761d4aab122edd3921c"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/06_recovery.pdf": {
+      "size": 112330,
+      "sha256": "373f06396d6097e03b741d053cf4a3257ef4dede22dbb9245e2167ff5cdffa2c",
+      "blob": "b645a10e960eaa516fd480895941d63f10cea3fe"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/figures/06_recovery.png": {
+      "size": 214827,
+      "sha256": "f2c78977b6230e5b70037745e44e407a5805a8bef074c81321eed37cec6cf7f2",
+      "blob": "1de378b27b7bb82903f3f79ddfd8ad0453da6e9b"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/paired.csv": {
+      "size": 6620957,
+      "sha256": "da65321c0427e0536be27e1aeabb1f73beb918a315ddadf1d9918745b9d3c91a",
+      "blob": "c63dd610fbf7a3bc529520dbb4291305cab41908"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/seed.csv": {
+      "size": 25449422,
+      "sha256": "f612bfe02c2832926fb75b88f6885068b2c6bc2166bf5c38b28da70c779bc91b",
+      "blob": "75968705bb7bbb9b935a8e297debfc7c463f9eb4"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/summary.csv": {
+      "size": 5191431,
+      "sha256": "e0f7d2964bf25f348618cc6b94b4a9144464a9423c1f2efd7cb40d41eb2cb1e4",
+      "blob": "4dae3b701b45aed78c74ad90ef4d9dcb521be4e4"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/analysis/verification.json": {
+      "size": 2594,
+      "sha256": "7cf8b8418bc948933c9fcd662a0c82f2464522e695c1dde27e927a40f0e53643",
+      "blob": "fae01c9e233a2dedf38e846613bb7c2d2403f7b6"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/environment/environment.json": {
+      "size": 10117,
+      "sha256": "d2e10923477cee27e092db9fe0bc1b4871a7fd716e47dae55dd2985f64b15e50",
+      "blob": "4584895b685a8f7a09be26acec577dfe0541f4ce"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/environment/models.json": {
+      "size": 65688,
+      "sha256": "7656090bbca55e67b3197487ddfcf31354b44ea75cd299a3788d9179713c0d4a",
+      "blob": "82a480a33f6f909ed222a829cae5c9b7748525a8"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/environment/verification.json": {
+      "size": 464,
+      "sha256": "2c2e9fc82655a73ef976f6bbf7c0da91816001370bbe749b9cb9ecf97e1095aa",
+      "blob": "b68c90ba34485fa8bd3f9ccc4abfeb514406db3a"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/analysis-gated.log": {
+      "size": 1788,
+      "sha256": "da32185323e9862fea50e8ae22e2245c5c0f0bf19dc3819ad37ac953b9b32102",
+      "blob": "13c2548f4396c575a8161db0f575923afb85d072"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/analysis.log": {
+      "size": 24,
+      "sha256": "6ffacf4d30c30953cc90bab80bfed746cadc7c2d7764a5f572d133d3d6359a9a",
+      "blob": "168d958d70b74b17275c7e89c4a73dde1ef2932f"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/audit.log": {
+      "size": 57,
+      "sha256": "ee6997d7f512a607129c2622b3236318425925488d919980298805ae3c5f4910",
+      "blob": "5924bd072d1287fee70982471ba4d3e0d9a796a3"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/legacy.log": {
+      "size": 8,
+      "sha256": "57ae2fe82645cb38f3b828263b6ee49a867e4d57a08fcc77c2306594981188d2",
+      "blob": "c998aabbafe8a3ab9cebc28569626ef5f09c7356"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/lock.log": {
+      "size": 271,
+      "sha256": "5a5b8b0e71d6ca309e965e3458e987bd1561d0bf7a913a0addcabd15ea369e81",
+      "blob": "d48285942d7608e44626b84a69966a65898f28f8"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/plot.log": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/replay-initial.log": {
+      "size": 4321,
+      "sha256": "80e0ff18e1af6da5cbb618bb72b552ebb13a597afed9fdb5181b8a15daaa5595",
+      "blob": "9a7df65fb0924f316831f5298e9ffd3b1c709bed"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/replay.log": {
+      "size": 362,
+      "sha256": "c11a4c05678642618bf5d4941a7fc5c6b9246f958fbbb25808204b0a2d2c4cf9",
+      "blob": "2fc08942a425b67cb1a6cf1653100403be678928"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/test.log": {
+      "size": 215,
+      "sha256": "c41a830d3d352511296b85f6d9c1f459a869078cfde2e03bf78d81a0f98aaae1",
+      "blob": "395a387b6f97a6af4efb122c9f59b34da6e133f3"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/logs/tests.log": {
+      "size": 3976,
+      "sha256": "286d7a950f340ac0f4d5f9dbf0ad50bd3b8c5f9980037e0139306ca21c1cafdc",
+      "blob": "5c50a2a568d1c79f9e99aba740a08bc0a9789568"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/scientific_acceptance.json": {
+      "size": 1688,
+      "sha256": "152bb6e528afdc15aabb391e3d173ff81a509b59683423beae6692365b9a2f82",
+      "blob": "9337f6ca7a5db7fdbce3ea6014c7c431483f7c9c"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/42.csv": {
+      "size": 782853,
+      "sha256": "8440c53392e25a3b77b01efffc2e26d34a814a79feaaeba86c5f47980ce492fd",
+      "blob": "2e451b3606225e8db22aeb36a001812f0e6e453a"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/42_complete.npz": {
+      "size": 910594,
+      "sha256": "67dae00ff58a0b5bb401d571157512962471c5a4d366678d7f9c8d9e4966d310",
+      "blob": "af5a16adbb0514c7fb694b1ee2e3757e524de201"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/42_partial.npz": {
+      "size": 1462341,
+      "sha256": "4d97cb45fc7cc73a9d7bb4d948cba2db508628799dce696e3b9c84c924d7a453",
+      "blob": "2bd62355e38e69cf59be60a005910487332a8f8f"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/43.csv": {
+      "size": 787061,
+      "sha256": "654e2b16e6f6e63ce1141a85a45135f1623ec738fd28f3c7dbfa105ad7d3c7bb",
+      "blob": "dd0a45073c9fcef92ffb81ffc61df8cf777d2219"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/43_complete.npz": {
+      "size": 879215,
+      "sha256": "4b28421abb17ab29aa48a6c4acf8c874b03441bc7f9f4101736eca6b43fd7c9d",
+      "blob": "06619a6466258c2bc4d9357a6b5920f14df89b7b"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/43_partial.npz": {
+      "size": 1397851,
+      "sha256": "fc534269cbfb791d1a13f008897b4b6200e265f60f0e9aef3c73b709583e5179",
+      "blob": "bfbbcfc74a4880258ce141256fca8448652d73af"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/44.csv": {
+      "size": 797851,
+      "sha256": "9403fda04e15475300d497a9a6980808d3189c793e634da0bfcc4f0f919ea483",
+      "blob": "b1390d2a7e86c08a604bacd5b5cff0cd9755a50a"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/44_complete.npz": {
+      "size": 926847,
+      "sha256": "d2b07ad4943efa9050073d42c3d6ee11422c5223b2afc3c278be35d43441c045",
+      "blob": "235a76510e95751d4061e650d8b3ec74627ce9bb"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/44_partial.npz": {
+      "size": 1494727,
+      "sha256": "8476c1850b51d871ef896a2e05fd3e412b837ba167ce18f7aef21ea68c4c758f",
+      "blob": "15dee175f4fc4d7a103350afd7ebb50b96ff9878"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/45.csv": {
+      "size": 801286,
+      "sha256": "1c3374394f7a1a4597bf0170de24e4a742e6aa8cce6bd43607a78a085e28709e",
+      "blob": "334c24efdd33984a327c6e85440b3c462eae3529"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/45_complete.npz": {
+      "size": 929433,
+      "sha256": "091fc644e0c0402ea06f5ffc29c1168ffc8ebdbd483faff1c60eee7a1b5e1fc4",
+      "blob": "289388da003740819e25f753d5257950600bf655"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/45_partial.npz": {
+      "size": 1503985,
+      "sha256": "1ba886d5c71f9b6feca80edb4f2c9e392d0b489cba3d737aae6d668f3bd866c2",
+      "blob": "5fdf07852e65bd6d159319704391d5357cec43f1"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/46.csv": {
+      "size": 790838,
+      "sha256": "765b76111490c8914d3df60ec124132ba5bb720edb9ea6f041041c4ac31f33f7",
+      "blob": "8ba147dd7a2c57291a61b0dd48107d3eeb467a5f"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/46_complete.npz": {
+      "size": 888187,
+      "sha256": "33536b4eca59a6c1b0a73c1adf5eaf656fa165fc3f150f07c017a26a70127f37",
+      "blob": "b641c4f86294138f6126d05b02f5bbf9bb0f102d"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/46_partial.npz": {
+      "size": 1439203,
+      "sha256": "31f6023c132806bd8467ac9517c0a55dc441173050ca2fadce17fb7f09da212a",
+      "blob": "b594642559a6304ff971721339186250d47fdd2c"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/data.npz": {
+      "size": 48832,
+      "sha256": "4d2900e78392994c7e9e299a392e3a4710b858258168b11d07d8a5bb4e6c5032",
+      "blob": "2a07ce29b5b756dd806c097d690047d4d5a364d1"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/selection.json": {
+      "size": 317,
+      "sha256": "05e23e04303f164c617c521c9a81fb9fbc55c7b3b51d376e2a9ef775262875e7",
+      "blob": "d56c29d5b3fd1461d341861f9acb823ccef19ccb"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/split.json": {
+      "size": 670,
+      "sha256": "b620f4ac37cb18a98da91c923c5a170b5d5340a6a09218394c9b141ce6e24e72",
+      "blob": "5a4f06b5527396c3bef58ec670502965d868df5a"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/test/verification.json": {
+      "size": 2731,
+      "sha256": "069af01f0466559cd14f9e106efb6cefc426cf45dd9f5717d5966eb0ef5aaf98",
+      "blob": "cce9124cac780a0e390fde84757e3e64ba670e29"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/v3_feedback.json": {
+      "size": 810,
+      "sha256": "e905c5ba00d511d91e1ac581eb1a2e2cd76ec18a805eef4a3fa5b56f5f43ccd5",
+      "blob": "bd6f8a1e9d18963c37516de49bcfe44dc27a6c9b"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/validation/actions.npz": {
+      "size": 1994409,
+      "sha256": "68814b046d8cdee23af7cd274130c1c06ab6addedfa309746163a07d1addb6ae",
+      "blob": "fd007feb3764cdcd840de80fa26aedace6152bc6"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/validation/data.npz": {
+      "size": 14455,
+      "sha256": "209d7d2e57c2bf7c669de7ea86c404ef0547e5017ed6a5ac439f3f86f4f8a25e",
+      "blob": "b19c5e7a24a3f1ad7a214c9777380ffde0aa42ab"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/validation/metrics.csv": {
+      "size": 55994,
+      "sha256": "132da7977ee779c30facf0ea3803487ed316aac15cf9184049020d8f59e3bbc8",
+      "blob": "7f0fe6f2806b11e98ddb53403aa845b7e790c2bc"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/validation/split.json": {
+      "size": 669,
+      "sha256": "fb6c8c4235cf8c4349b645a36ee4a47ff60bf501b36d43e582d31775b6b14c5b",
+      "blob": "b4a6abcf3a205a6d3e6782f2c60c93ec89f2651d"
+    },
+    "results/workflow/chapter4-scheme-d-gru-cppo-v4/validation/verification.json": {
+      "size": 939,
+      "sha256": "eefb96e600142dc84035a0d0868d78a3936cbb2c2be008b0522382b645c857f5",
+      "blob": "2afad66e311a8978ba7f54b314b75613059ede15"
+    },
+    "scripts/chapter4/analyze_scheme_d_gru_cppo_v4.py": {
+      "size": 3047,
+      "sha256": "03c8eb8aaa063969653f90c08aa4a597bd1b57936c49c48efc06d074d8152d44",
+      "blob": "2ea2b3d54349c5b35f479bbf2edd12a255d6c887"
+    },
+    "scripts/chapter4/audit_scheme_d_gru_cppo_v4.py": {
+      "size": 3107,
+      "sha256": "164aca499195401cacb1034a86a96dabdc2fef55cb0561b712ca5bfe3f7d8c9f",
+      "blob": "f8ee85d2991454547d8b98b61fb7e3cd3d33fbab"
+    },
+    "scripts/chapter4/plot_scheme_d_gru_cppo_v4.py": {
+      "size": 6249,
+      "sha256": "6c0e8d35f2c574d368d369a9cfa3698b82c12d20283dfd1dfcef9b6a6fcfe1f2",
+      "blob": "531219379903c420147222c7bf02b3ab4923c865"
+    },
+    "scripts/chapter4/scheme_d_gru_cppo_v4.py": {
+      "size": 8094,
+      "sha256": "ccb58c9d6d90d1067e080d45018fb4d2c2a3f7534832c96f6c4f9e33bde9eedb",
+      "blob": "472c80bb0be174fea715216715580832d846d871"
+    },
+    "scripts/chapter4/verify_scheme_d_gru_cppo_v4.py": {
+      "size": 4030,
+      "sha256": "e8f4af9b60c69e97259e79d9861fbe9308aecae08e4693cdcf8afb0d46cca631",
+      "blob": "ebb639cf3d059dd2eff24d87e30fb47dcd92f281"
+    },
+    "tests/test_chapter4_scheme_d_gru_cppo_v4.py": {
+      "size": 1629,
+      "sha256": "c24133a85fd44a9e5d9dc54434d10e8ca69a98b74ad84b64d57275d3849c5006",
+      "blob": "0765eac16fa92d90bd57821f882773ef38e33566"
+    }
+  }
+}
