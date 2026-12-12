@@ -1,53 +1,46 @@
 {
-  "task_id": "CH4-D-GRU-CPPO-V1",
-  "run_id": "chapter4-scheme-d-gru-cppo-v1",
-  "input_version": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
+  "task_id": "CH4-D-GRU-CPPO-V2",
+  "run_id": "chapter4-scheme-d-gru-cppo-v2",
+  "input_version": "67025a5effd09e66312a78856a61b63bd1513bbd",
   "max_fixes": 3,
-  "wall_budget_seconds": 1800,
-  "started_at": 1796965092.081064,
-  "block_reason": "Scientific stages PASS; native Agent identity approval blocked by single-Agent mode; GitHub publication denied and wall budget exhausted during delivery.",
+  "wall_budget_seconds": 3600,
+  "started_at": 1796971919.629856,
+  "block_reason": "Single Agent requested. Native multi-role approvals unavailable. Packaging after session interruption exceeded workflow wall budget. Scientific stages passed within budget.",
   "plan_review": null,
   "feedback": [],
   "acceptance": null,
-  "scientific_acceptance": {
-    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/scientific_acceptance.json",
-    "sha256": "e1417cc016b0812091d09ca3da1da5085f13a449809fb9da1c637c6cd754ecb4",
-    "verdict": "PASS"
-  },
-  "scientific_repairs": [
+  "scientific_feedback": [
     {
-      "feedback_id": "F-CH4-PLOT-001",
-      "task_id": "CH4-D-GRU-CPPO-V1",
-      "run_id": "chapter4-scheme-d-gru-cppo-v1",
-      "input_version": "0438edf4c0cc93d48a1e0a95a5a4c125c6dd9fd5",
-      "category": "implementation",
-      "description": "Overlapping colorbar offset and title in figure 1",
-      "root_cause": "scientific notation on the zero-difference colorbar",
-      "owner": "single-agent",
-      "target": "scripts/chapter4/analyze_scheme_d_gru_cppo_v1.py",
-      "reverify": "stage4 verification and unchanged numerical table hashes",
-      "evidence": "results/workflow/chapter4-scheme-d-gru-cppo-v1/logs/figure_layout_repair.json",
+      "feedback_id": "F-CH4-V2-001",
+      "task_id": "CH4-D-GRU-CPPO-V2",
+      "run_id": "chapter4-scheme-d-gru-cppo-v2",
+      "input_version": "67025a5effd09e66312a78856a61b63bd1513bbd",
+      "category": "validation",
+      "description": "Float32 norm reduction mismatch in 55 of 36000 gradient records at original tight tolerance",
+      "evidence": "results/workflow/chapter4-scheme-d-gru-cppo-v2/logs/norm_reduction_audit.json",
+      "root_cause": "distinct float32 reduction orders",
+      "owner": "single-agent-verifier",
+      "target": "scripts/chapter4/verify_scheme_d_gru_cppo_v2.py",
+      "reverify": "read-only reverify stage 1/2; all 30 update hashes unchanged",
       "status": "CLOSED",
       "history": [
         "OPEN",
         "FIXING",
         "VERIFYING",
         "CLOSED"
-      ]
+      ],
+      "closing_evidence": {
+        "path": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/verification.json",
+        "sha256": "27eec0c02f8df30b318da23b72fa4751ab1ccd1d3db4125cae441c66b7e119f3"
+      }
     }
   ],
+  "scientific_acceptance": {
+    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v2/scientific_acceptance.json",
+    "sha256": "6819faed7eddbb4fc8f655a55c6828ceaba494b05ead734b4f21bf092ca6f308"
+  },
   "block_evidence": {
-    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/publication_blocker.json",
-    "sha256": "3b86c6a0b67c17ce25367a31f6f04e0f0b114c618a9c47b5c1669cc8d105e557"
-  },
-  "publication": {
-    "verdict": "BLOCKED",
-    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/publication_blocker.json",
-    "sha256": "3b86c6a0b67c17ce25367a31f6f04e0f0b114c618a9c47b5c1669cc8d105e557"
-  },
-  "legacy_workflow_gate": {
-    "verdict": "BLOCKED",
-    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v1/legacy_workflow_gate.json",
-    "sha256": "2094ae9acae2f2429e67bdabc5baf127e3145cace9a63864ed54ef9fdd9f8fea"
+    "path": "results/workflow/chapter4-scheme-d-gru-cppo-v2/legacy_workflow_gate.json",
+    "sha256": "1c32cc43fa7fc5ff211a80125d5ee7092b61ac33fd08576cf261e9e840e01e07"
   }
 }

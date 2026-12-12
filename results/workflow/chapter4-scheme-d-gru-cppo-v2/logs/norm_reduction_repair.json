@@ -1,0 +1,14 @@
+{
+  "feedback_id": "F-CH4-V2-001",
+  "category": "validation",
+  "reason": "Compare two float32 gradient norm reductions with an explicit roundoff allowance of 128 float32 epsilon; all other numerical, source, frozen, and reward conditions remain unchanged.",
+  "old_rtol": 3e-06,
+  "new_rtol": 1.52587890625e-05,
+  "old_atol": 1e-06,
+  "new_atol": 2e-06,
+  "observed_relative_max": 5.815233618721147e-06,
+  "observed_absolute_max": 6.354677765685324e-05,
+  "verifier_before": "6d736a4bf02179837e1cd011cacfe0889e7814c411a035da2be9d5562194fd2b",
+  "verifier_after": "558628af32a271fd2d30bba8db11f503c5541aa643a3ff58dfd66d07d9bbde41",
+  "all_30_update_files_unchanged": true
+}

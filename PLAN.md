@@ -1,21 +1,22 @@
-# CH4-D-GRU-CPPO-V1 · 固定方案
+# CH4-D-GRU-CPPO-V2 固定研究方案
 
-输入提交和环境指纹来自 V7 的 `results/workflow/office-scheme-d-hybrid-v7/`。仅使用独立办公工单，不调用雷达仿真/评分。V6 原有 6000 回合扩展实验的第 3000 回合归档是本轮五个检查点；不使用第 6000 回合权重。第三章训练配置核对而不复跑。
+## 输入与方法的定义
+父提交 `67025a5effd09e66312a78856a61b63bd1513bbd`。V1 全部原始档案保留；阶段1运行旧独立检验器只读复验。调用原 V7/V6 `v1.check_env/inputs/load_frozen/new_track` 和 V1 `missing.observe/history/masks_for/simulate/measure`。同一初始化为五份 V7 3000回合 CPPO + 对应 V1 部分或完整缺测任务感知 GRU。A0 不做新增更新；A/B/C 是公平追加训练组。A：仅 GRU；B：GRU、Actor 离散输出头、连续均值及尺度输出头、全部 Critic MLP（Actor.shared 冻结，按用户“决策头”范围）；C：GRU、CNN特征提取器、Actor全部和 Critic。所有模型保持 eval 模式，BatchNorm running_mean/running_var/num_batches_tracked 等缓冲区冻结；C 中 BatchNorm affine 是可训练参数。原结构、输入、动作、采样及评分不改。全部对照使用同一个新目标；不把 A0 的历史监督目标和新增训练混同。
 
-## 固定实验设计和预算
-- V7 原始 1024×16 测试逐步重放，只用来校验。源文件、原型、资源规格、15×15 转移矩阵、初始分布、6 份 V6 轨迹、5 份原始文件与张量 SHA-256、历史优化器组和每个 18000 更新步、归档前向、离散和连续输出、评分均比对。零缺测直接通过完整观测参考，不训练 CPPO。
-- 严格调用 V6 `training_track` 生成 GRU 训集、V6 `bank` 生成验证/测试，并用同一 `dynamics.sample_states` 恢复审计用组合状态；不重新实现转移或需求/评分。采用旧 D/E 第四章预算：每个配对模型 100 个训练、80 个验证回合；所有种子共用 191 个新测试回合，五次掩码安排合并为 955×16 步。每回合 16 步。训练路径种子为 `120000+path`，验证为 `130000+path`，测试 `140001`，掩码根种子 `150001`（测试），训练/验证掩码为 `[路径种子,3042,场景索引]`。新随机流独立于 V7 和旧第四章。自然重复的类别轨迹保留；完整状态+需求事件不跨划分共享。任何测试数据不得进入训练、验证早停或模型选择。新测试需求随轨迹重复，同一掩码配对，各方法与各种子共用。
-- 完全复用 `scheme_c.SCENARIOS`、`masks_for`、`missing.observe/history/last_observed/complete_with_gru`。0% 一场景；非零三档×随机、四种分隔连续长度，共15场景。缺测只遮蔽特征，部分缺测保留真实可见类别，完整缺测类别编码为零。上一有效帧与 GRU 仅填补信号特征；初始无历史时零补偿；不改类别输入维度。解析法复用已知 D 矩阵及 W=8 的历史类别后验，加权原特征原型。解析法不读取缺测真实类别或未来。完整观测时所有方法精确旁路、未缺测位置严格继承参考。
-- 复用原 `TicketGRU`、`scheme_c.VARIANTS`（两者历史窗口8、隐藏32）、`run.missing_examples` 和 `run.fit_gru`。每个 V7 模型使用其初始化种子 42…46 配对；普通 GRU 共享一次拟合，任务感知 GRU 部分/完整缺测各拟合一次；总计15次，不搜索。学习率 .002、batch256、epochs≤48，原 `supplement.STOP` min_epochs16/patience8/relative=.001，按独立验证最小损失存档；普通为 MSE，任务感知按历史 `classification_loss` 为 MSE+离散派单 NLL，不新增连续参数训练目标。连续头的效果独立评估，不保证收益。所有 CPPO 权重和 buffer 在训练前后逐字节相同，只允许 GRU optimizer step。
-- 所有方法按贪心离散头 + 连续头均值的原 `v6.greedy/squash_unit` 决策，用 `env.process` 原合法映射、实际需求和奖励。按区域/缺测率/模式/长度/种子/切换与持续统计。策略正确率为正确部门；状态预测为对补偿后的 CNN 特征最近原型所恢复的五类基本状态（与派单正确率区分；完整观测类别可见；GRU不显式输出15种年龄组合状态）。参数绝对差仅在正确派单上比类别理论最优分钟，另外报告全部位置的理论期望奖励差。连续独立收益 = 实际奖励减去在同一步、同部门、同需求的 V7 原默认预算奖励。总差分解为固定预算策略差+连续预算收益差。完成率和平均奖励以原公式，跨种子先各自统计再均值/样本标准差和最差种子；非零条件等权，不把重复掩码当独立回合。解析参考不预先要求胜负。暂不引入 Standard PPO。
-- 预算 1800 秒、最多3次返工。不得增加训练规模或丢弃不利结果。运行各阶段前检查上一验收证据绑定的 SHA-256；失败保持日志、记录原因，基线不一致不修改基线。
+## 训练目标和预先固定预算
+- 新增统一采用 V7/V6 原有**分头 PPO 裁剪**（`v4.split_actor_loss`）、原奖励、原 GAE、价值裁剪 MSE、原离散熵系数和 0.5 梯度范数裁剪；保留历史 gamma=.99、lambda=.95、clip=.2、entropy=.01、value clip=.2。无新增奖励、无辅助 oracle 标签或连续监督，不用测试数据；联合训练通过实际 sampled return/advantage 给离散/连续/价值分支提供梯度。A 中冻结 Actor/Critic 的梯度仍可沿合法输入反传至 GRU，不更新冻结参数。
+- 用原 GRU 窗口8/隐藏32；其学习率 .002，CPPO 主网络/离散头/Critic/特征/共享层 .0001、连续两头 .0003。只为许可参数建立 fresh Adam（不继承历史优化器动量）；3个 PPO epoch，每 rollout 256步（16个完整16步回合），同一 minibatch256，GAE 无跨回合，整回合末 bootstrap=0。每次 rollout 在当前策略新采样，同一外生轨迹、需求、mask 和公共随机均匀/高斯数（不同方法可有不同动作和回报，属 on-policy 而非数据偏差）。原 V1 48轮是旧监督训练上限，新预算单独锁定。每拟合 100个训练回合×16场景的银行完整走4遍，固定400个 rollout=102400交互，1200 Adam step。30次拟合，共3,072,000个交互及36,000个梯度步，不早停/搜索；诊断只做首批 forward/backward 小测而不 step。每50 rollout验证一次（0,50,…400），选独立验证15个非零条件等权全步奖励最大点，平局最早，允许0点；保留最终和选中权重、验证逐步记录、训练实际奖励、参数与 buffer hash、每次梯度范数及最终/选中 L2 参数变化。原历史上限48轮未增加结构搜索。
+- 训练银行每对100回合：路径种子 `220000+path` 用原 V6 训练轨迹生成；验证80回合 `230000+path` 用原 V6 评价银行。掩码根 `[seed,3042,场景索引]` 与V1相同方式；公共 schedule 与动作随机源 `[seed,path,260001]`，每遍所有(场景,回合)的独立固定排列，每16回合一批，三组/两观测共享。独立于V1全部 RNG。观察只根据 V1 已遮蔽输入；为了使 C 可微，使用原 history 对合法可见类别编码构建历史，再沿真实 CNN 表征做可微 gather/矩阵乘，原始 W+1 输入、mask/gap、无有效历史零输出与 V1 逐元素核对。不让监督真值或需求进入 forward。
+- 新测试在所有模型选择锁定后生成：固定路径 `240001`、掩码根 `250001`，191个独立回合、5份掩码安排，沿用V1的完整组合16缺测条件及两种观察；所有方法与五种子共用。保留全观测、零填充、上一有效帧、普通GRU、解析历史预测、V1任务感知 A0 及新增A/B/C 共9方法。完整观测与未遮蔽位置旁路GRU，但更新后 CPPO 可与V7不同。旧V7 1024×16完整留出仅用于阶段3能力保持补充，绝不用于训练/选择。禁止跨划分状态+需求事件重复，允许自然类别序列重复，不改转移规律。
+- 主要评价：15个非零场景先各自等权、每种子后平均；部分/完整分别以及二者等权作为总体对比，不按测试动态择权。全部/缺测/切换缺测/其余原V1分层分别计分。连续独立收益沿用原 V1 同一所选部门+需求的默认预算反事实，理论最优差距沿用原 V1 给定类别的期望理论值，分钟差只在正确路由子集。五种子配对 A−A0、B−A、C−A、C−B 的均值、样本SD、最差、正向种子数；不删难种子45。
+- 训练稳定性：真实 sampled reward 的25-rollout窗口曲线，验证为确定性奖励；收敛速度定义为首次达到从初值至最佳值95%改进的固定验证点（无改善记0）；中期0..200及后期200..400的验证峰谷最大回落、最终相对最佳回落、训练平滑回落、种子间奖励SD与最差、计算耗时和训练参数量。稳定性从上述多个指标和问题选择回答，不能只按最高奖励。选中与最终若不更新某模块或选0，分别如实报告；不以收益为科学门禁。
 
-## 命令及可证伪验收
-以下在 V7 基础形成的新分支根目录用 `.venv` 执行，输出到新空目录 `r=results/workflow/chapter4-scheme-d-gru-cppo-v1`（复跑可指定其他新目录）。
+## 阶段命令和验收门禁
+在 V2 工作树根用原 `.venv`（或原仓库 `.venv/bin/python` 绝对路径）。`r=results/workflow/chapter4-scheme-d-gru-cppo-v2`；每阶段生成后运行分离校验程序，无 PASS 不进入下一阶段。预算3600 s、累计最多3次返工；只允许既定规模，不以测试调整训练。V1 只读原四阶段重放已保存 `v1_replay.json`，正式阶段1核对它和新接口。
 
-1. `.venv/bin/python -B -m scripts.chapter4.scheme_d_gru_cppo_v1 phase1 "$r"`；`.venv/bin/python -B -m scripts.chapter4.verify_scheme_d_gru_cppo_v1 1 "$r"`：逐元素核对完整旧测试、模型 forward、0%旁路、合法动作和指纹。任一不一致禁止 phase2。
-2. `.venv/bin/python -B -m scripts.chapter4.scheme_d_gru_cppo_v1 phase2 "$r"`；`.venv/bin/python -B -m scripts.chapter4.verify_scheme_d_gru_cppo_v1 2 "$r"`：轨迹和掩码独立重建、原始评分/独立公式复算、缺测与正常位置边界、配对与各场景覆盖。
-3. `.venv/bin/python -B -m scripts.chapter4.scheme_d_gru_cppo_v1 phase3 "$r"`；`.venv/bin/python -B -m scripts.chapter4.verify_scheme_d_gru_cppo_v1 3 "$r"`：全部15份权重可重载、验证所选epoch最小损失、CPPO张量前后不变、未来/掩码反例测试、解析后验滤波复算，全部条件和五种子及评分重建一致。无需 GRU 获胜。
-4. `.venv/bin/python -B -m scripts.chapter4.analyze_scheme_d_gru_cppo_v1 "$r"`；`.venv/bin/python -B -m scripts.chapter4.verify_scheme_d_gru_cppo_v1 4 "$r"`：从真实逐步数据重算各汇总/配对与八张图，验证输出和完整性；目标为科学实验验收，不以优势为门禁。
+1. `.venv/bin/python -B -m scripts.chapter4.scheme_d_gru_cppo_v2 phase1 "$r"`；`.venv/bin/python -B -m scripts.chapter4.verify_scheme_d_gru_cppo_v2 1 "$r"`：锁定旧证据、18源文件、V7/V1模型、原输入 forward等价、因果接口及初始组指纹。
+2. `...scheme_d_gru_cppo_v2 phase2 "$r"`；`...verify_scheme_d_gru_cppo_v2 2 "$r"`：11条独立路径中的10个拟合路径、mask/公共schedule复算、30拟合的采样及梯度/实际更新、冻结和buffer、1200步、验证原始评分及可重载的选中/终点。
+3. `...scheme_d_gru_cppo_v2 phase3 "$r"`；`...verify_scheme_d_gru_cppo_v2 3 "$r"`：全新第11条测试路径在训练锁定后生成，全部9方法逐条件重放和独立计分，旧V7完整能力保持。
+4. `.venv/bin/python -B -m scripts.chapter4.analyze_scheme_d_gru_cppo_v2 "$r"`；`...verify_scheme_d_gru_cppo_v2 4 "$r"`：独立重算条件/配对/稳定性与真实八张PNG/PDF图，记录科学验收。运行本任务回归测试与适用V1/V7只读回归，归档结果。
 
-另外运行相关 V6/V7 和第四章测试。单 Agent 下验收是程序级独立重算（非原生独立评审 Agent）；旧工作流多 Agent 身份检查不伪造通过。根 RESULT/FEEDBACK 记录这一区分。
+单 Agent 使用分离程序验收，证据绑定 TASK/PLAN、输入提交、产物与代码指纹。既有 native-agent 工作流门禁不允许虚构审查身份，单独如实登记。科学验收仅检查实验协议及数据，不以预期领先为PASS条件。分支从用户指定父commit创建，Git发布使用已恢复的原有本地代理，不覆盖当前检出/其它分支、不合并。

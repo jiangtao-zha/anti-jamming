@@ -1,0 +1,39 @@
+{
+  "base_commit": "67025a5effd09e66312a78856a61b63bd1513bbd",
+  "verdict": "PASS",
+  "v1_acceptance_sha256": "e1417cc016b0812091d09ca3da1da5085f13a449809fb9da1c637c6cd754ecb4",
+  "v1_acceptance_subject_count": 121,
+  "v1_core_source_count": 18,
+  "stage_checks": {
+    "1": [
+      "18 source fingerprints, 6 trajectory fingerprints, exact V7 kernel/resources",
+      "5 original checkpoints reloaded and forward signatures verified",
+      "81920 original V7 choices/rewards independently reconstructed",
+      "zero-mask interface and frozen state verified"
+    ],
+    "2": [
+      "11 independently generated split seeds; old V7 trajectory retained",
+      "16 masks per split, exact rates, separated burst lengths, no cross-episode burst",
+      "shared test masks/requirements across five seed pairs and three baseline methods",
+      "3240 metric rows and 7334400 decisions independently reconstructed",
+      "all observed/0% steps match complete reference"
+    ],
+    "3": [
+      "all fifteen GRU files reloaded; W=8,H=32; minimum independent validation loss, <=48 epochs",
+      "all five complete CPPO weights and buffers unchanged",
+      "causal-mask adversarial checks, blank initial history and no cross-episode access",
+      "analytical D posterior independently filtered by query time",
+      "3240 metric rows and 7334400 compensated decisions independently reconstructed",
+      "zero-mask and unchanged observed-position reference verified"
+    ],
+    "4": [
+      "2004 aggregation rows recomputed from 6480 verified metric rows",
+      "all five seed results, 11 paired contrasts; budget/route difference identity",
+      "summary values match underlying table",
+      "8 PNG and 8 PDF figures validated, source and file fingerprints recorded"
+    ]
+  },
+  "seconds": 36.763112917076796,
+  "v1_summary_sha256": "c2c6318a4e5231b000d46553384497fd9b726fb6aa4f047e40a085189b4eaff0",
+  "scope": "read-only replay of independent synthetic office-ticket study, before archiving old root task records"
+}

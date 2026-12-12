@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v2-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v2.py", line 262, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v2-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v2.py", line 253, in main
+    checks=globals()[f'verify{n}'](folder);dest=folder/f'stage{n}';subjects=s.subjects(dest)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v2-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v2.py", line 194, in verify2
+    rec=receipts[pair[0],obs,mode];raw,_=verify_fit(folder,data,pair,obs,mode,signals,labels,initials[pair[0],obs],rec)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v2-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v2.py", line 146, in verify_fit
+    close(u[:,2],u[:,3]+.5*u[:,4],atol=1e-6);close(u[:,7],np.linalg.norm(g,axis=1),atol=1e-6,rtol=3e-6)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/results/workflow/chapter4-scheme-d-gru-cppo-v2-worktree/scripts/chapter4/verify_scheme_d_gru_cppo_v2.py", line 23, in close
+    def close(got,want,atol=1e-12,rtol=0):np.testing.assert_allclose(got,want,atol=atol,rtol=rtol)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jiangtao/anti_jamming/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Users/jiangtao/anti_jamming/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=3e-06, atol=1e-06
+
+Mismatched elements: 11 / 1200 (0.917%)
+First 5 mismatches are at indices:
+ [51]: 2.752366304397583 (ACTUAL), 2.752376589090196 (DESIRED)
+ [53]: 2.637075901031494 (ACTUAL), 2.6370857810316735 (DESIRED)
+ [408]: 1.5752331018447876 (ACTUAL), 1.5752390470465027 (DESIRED)
+ [409]: 1.5641968250274658 (ACTUAL), 1.5642027212566672 (DESIRED)
+ [525]: 2.6695802211761475 (ACTUAL), 2.6695905452936683 (DESIRED)
+Max absolute difference among violations: 1.2211835e-05
+Max relative difference among violations: 4.00459311e-06
+ ACTUAL: array([9.354403, 8.344499, 8.733205, ..., 3.008156, 2.784813, 2.45837 ],
+      shape=(1200,))
+ DESIRED: array([9.354416, 8.344512, 8.733216, ..., 3.00816 , 2.784818, 2.458376],
+      shape=(1200,))

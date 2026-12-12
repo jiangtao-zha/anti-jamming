@@ -1,0 +1,238 @@
+{
+  "seed": 46,
+  "path": 1705,
+  "observation": "partial",
+  "mode": "C",
+  "source": {
+    "cppo_file_sha256": "2a8d992eb2aba53a9c781127f3cf7ac6a8b13cb005a25a1591d83b3653196983",
+    "cppo_tensor_sha256": "470cd268e69a28067b7912c07d80ff2c71cec29cd444b65ded33c3e9b7f3d7b6",
+    "gru_file": "results/workflow/chapter4-scheme-d-gru-cppo-v1/stage3/weights/seed-46/partial/task_gru.pt",
+    "gru_file_sha256": "30dbb021f51d93422b571c2e61cfd4b40b1b3bc4c5d71ded909677ea97d5411f",
+    "gru_epoch": 33
+  },
+  "rollouts": 400,
+  "steps": 102400,
+  "adam_steps": 1200,
+  "trainable_parameters": 435944,
+  "selected_update": 0,
+  "best_validation_reward": 0.626335627063137,
+  "final_validation_reward": 0.5738970896437114,
+  "initial_validation_reward": 0.626335627063137,
+  "selected_sha256": "e3732f3f23327e442a36f5ec5ca81b043c5ceacc42fbf7354c66fd7dc1e6162a",
+  "final_sha256": "e614a24a3cc3b58a62342ec8e54c0b2bc9d3275b69255419afe18958435b76e8",
+  "groups": {
+    "gru": {
+      "allowed": true,
+      "initial": {
+        "parameters": "bb8e7d6dfb8e425b45a4eb279bb3c05314ab095ab20e9a7c2576240f60ae17c6",
+        "buffers": "58105ae27ccee3433493b540bafe4ca0cc1b11d7c507bd2c6a767609472fd073",
+        "count": 36480
+      },
+      "final": {
+        "parameters": "27b617db3b0877155a15b1e842906db1904d737c0ffc6a1fc76001cb0b60b42b",
+        "buffers": "58105ae27ccee3433493b540bafe4ca0cc1b11d7c507bd2c6a767609472fd073",
+        "count": 36480
+      },
+      "selected": {
+        "parameters": "bb8e7d6dfb8e425b45a4eb279bb3c05314ab095ab20e9a7c2576240f60ae17c6",
+        "buffers": "58105ae27ccee3433493b540bafe4ca0cc1b11d7c507bd2c6a767609472fd073",
+        "count": 36480
+      },
+      "nonzero_gradient_steps": 1200,
+      "max_gradient_norm": 1.187942821512492,
+      "mean_gradient_norm": 0.30599853934694243,
+      "actual_final_delta_l2": 13.69133201019329,
+      "actual_selected_delta_l2": 0.0,
+      "optimizer_parameter_steps": [
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200
+      ]
+    },
+    "feature": {
+      "allowed": true,
+      "initial": {
+        "parameters": "2bcdd693fda7e1694c9e6f5e3c026736f37d78e3c82ec4cc0c8d126cd4d5049a",
+        "buffers": "14dbae51401aad91b15dbbe77915a9973bd93bd3908c470b7c50f93f21b74bb1",
+        "count": 298336
+      },
+      "final": {
+        "parameters": "3d8919fe8330afc9ecf29ee5f8a1bd8f40b1aa72f2d90f8f567d30e110a3e7d7",
+        "buffers": "14dbae51401aad91b15dbbe77915a9973bd93bd3908c470b7c50f93f21b74bb1",
+        "count": 298336
+      },
+      "selected": {
+        "parameters": "2bcdd693fda7e1694c9e6f5e3c026736f37d78e3c82ec4cc0c8d126cd4d5049a",
+        "buffers": "14dbae51401aad91b15dbbe77915a9973bd93bd3908c470b7c50f93f21b74bb1",
+        "count": 298336
+      },
+      "nonzero_gradient_steps": 1200,
+      "max_gradient_norm": 21.16857493835434,
+      "mean_gradient_norm": 2.1004940212183887,
+      "actual_final_delta_l2": 1.0784438631266857,
+      "actual_selected_delta_l2": 0.0,
+      "optimizer_parameter_steps": [
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200
+      ]
+    },
+    "actor_shared": {
+      "allowed": true,
+      "initial": {
+        "parameters": "e21121efbe37f20791ec51d319bfe88f1326e3b6d42f830f53ac0fa589b578f0",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50048
+      },
+      "final": {
+        "parameters": "d04747fb5ab3348f3ad6257c2ffd4adbb8dc9cb619160fb673fb93816aa3c1a7",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50048
+      },
+      "selected": {
+        "parameters": "e21121efbe37f20791ec51d319bfe88f1326e3b6d42f830f53ac0fa589b578f0",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50048
+      },
+      "nonzero_gradient_steps": 1200,
+      "max_gradient_norm": 7.491715875803633,
+      "mean_gradient_norm": 0.622884001709958,
+      "actual_final_delta_l2": 0.9311578132274989,
+      "actual_selected_delta_l2": 0.0,
+      "optimizer_parameter_steps": [
+        1200,
+        1200,
+        1200,
+        1200
+      ]
+    },
+    "route_head": {
+      "allowed": true,
+      "initial": {
+        "parameters": "ab45155e2bab55a9af77e67c0640713f948e892405374bf1cfd9c452cfb70de9",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 645
+      },
+      "final": {
+        "parameters": "ee43e12efebf6d312ada72b7fdd9254ffbaac3fa28b947d42c60bc5c3b006da6",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 645
+      },
+      "selected": {
+        "parameters": "ab45155e2bab55a9af77e67c0640713f948e892405374bf1cfd9c452cfb70de9",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 645
+      },
+      "nonzero_gradient_steps": 1200,
+      "max_gradient_norm": 0.21944518921824135,
+      "mean_gradient_norm": 0.06728870581907889,
+      "actual_final_delta_l2": 0.23131756451873528,
+      "actual_selected_delta_l2": 0.0,
+      "optimizer_parameter_steps": [
+        1200,
+        1200
+      ]
+    },
+    "mean_head": {
+      "allowed": true,
+      "initial": {
+        "parameters": "6a334c3d5f85e5a48201c07fe5462c061d1064c9d2869b65a7292d342e945382",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "final": {
+        "parameters": "e25f3a78923308f5d9ffef2d2a67c3d67599396f491627dcfb1f5008457db411",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "selected": {
+        "parameters": "6a334c3d5f85e5a48201c07fe5462c061d1064c9d2869b65a7292d342e945382",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "nonzero_gradient_steps": 1200,
+      "max_gradient_norm": 14.058024495336705,
+      "mean_gradient_norm": 0.9535489858511713,
+      "actual_final_delta_l2": 0.04994239370488627,
+      "actual_selected_delta_l2": 0.0,
+      "optimizer_parameter_steps": [
+        1200,
+        1200
+      ]
+    },
+    "scale_head": {
+      "allowed": true,
+      "initial": {
+        "parameters": "6fe6a989e8425edf665586d33fcbb013798efaacfbac158d5d8b14056658b655",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "final": {
+        "parameters": "a2af55e1ad7b00dfdd469073587c30d348f6afc14565bede2c80ac4c906f96d8",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "selected": {
+        "parameters": "6fe6a989e8425edf665586d33fcbb013798efaacfbac158d5d8b14056658b655",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 129
+      },
+      "nonzero_gradient_steps": 1200,
+      "max_gradient_norm": 0.47465257094869484,
+      "mean_gradient_norm": 0.0874945396216843,
+      "actual_final_delta_l2": 0.09941596570150457,
+      "actual_selected_delta_l2": 0.0,
+      "optimizer_parameter_steps": [
+        1200,
+        1200
+      ]
+    },
+    "critic": {
+      "allowed": true,
+      "initial": {
+        "parameters": "d3dc87c86301d581ce0cae85376cb6e8c292c00b9bf9f70a84ab75647a74ad18",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50177
+      },
+      "final": {
+        "parameters": "f851877dcf1a6be3d681b7513b4bfa48cbcea3d7a5435e23c83f626a08598e60",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50177
+      },
+      "selected": {
+        "parameters": "d3dc87c86301d581ce0cae85376cb6e8c292c00b9bf9f70a84ab75647a74ad18",
+        "buffers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "count": 50177
+      },
+      "nonzero_gradient_steps": 1200,
+      "max_gradient_norm": 8.232853468513202,
+      "mean_gradient_norm": 2.0190060471923617,
+      "actual_final_delta_l2": 4.808166320668337,
+      "actual_selected_delta_l2": 0.0,
+      "optimizer_parameter_steps": [
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200
+      ]
+    }
+  },
+  "seconds": 4.86747833294794,
+  "validation_seconds": 0.35667029302567244
+}

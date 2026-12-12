@@ -1,0 +1,18 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V2",
+  "run_id": "chapter4-scheme-d-gru-cppo-v2",
+  "input_version": "67025a5effd09e66312a78856a61b63bd1513bbd",
+  "task_sha256": "e0d27743427350bbadb892a57a495505baf8b6067c9f4b4cc808746968e7df70",
+  "plan_sha256": "75a2c8e3be303ab1b6b805fa9e6112fa3405ece0422c95722486db0dc49c1127",
+  "scope": "secondary fixed-final-checkpoint diagnostic required to interpret full-observation retention and actual training even when independent validation selects update 0",
+  "methods": [
+    "A",
+    "B",
+    "C"
+  ],
+  "final_update": 400,
+  "data": "exact same already planned fresh V2 test and V7 full holdout; no new trajectories or training",
+  "selection": "never use terminal test for selection; primary remains earliest maximum independent validation as already locked",
+  "registered_before_test": true,
+  "training_steps_added": 0
+}

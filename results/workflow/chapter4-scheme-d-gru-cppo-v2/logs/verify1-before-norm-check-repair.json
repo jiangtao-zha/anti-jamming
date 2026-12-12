@@ -1,0 +1,28 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V2",
+  "run_id": "chapter4-scheme-d-gru-cppo-v2",
+  "input_version": "67025a5effd09e66312a78856a61b63bd1513bbd",
+  "stage": 1,
+  "producer": "single-agent:experiment-program",
+  "reviewer": "single-agent:separate-programmatic-verifier",
+  "native_independent_agent": false,
+  "verdict": "PASS",
+  "subjects": {
+    "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage1/config.json": "c9d934920c06cc1bd6a6e050b8e2b32e6d0327cb9925b2b9f734535d77d6bb36",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage1/environment_check.json": "00a61588b953442f0ab4f7342bbf49322d0a77a57d7b2924dff0abb9b2a1608b",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage1/initial_fingerprints.json": "55d7d4403ab852459b9284ae05357d4864c067bc47f6272fe64d39e029b32361",
+    "TASK.md": "e0d27743427350bbadb892a57a495505baf8b6067c9f4b4cc808746968e7df70",
+    "PLAN.md": "75a2c8e3be303ab1b6b805fa9e6112fa3405ece0422c95722486db0dc49c1127",
+    "scripts/chapter4/scheme_d_gru_cppo_v2.py": "d253ea04f0cb17158637580f0f4d19d38414aab3478e0661314fde471a8bac5a",
+    "scripts/chapter4/verify_scheme_d_gru_cppo_v2.py": "6d736a4bf02179837e1cd011cacfe0889e7814c411a035da2be9d5562194fd2b",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v2/v1_replay.json": "e4d7d4cd948000e2ed258a280b9339a784bd03fb6a1102cdffe6724612b1b1bd",
+    "results/workflow/chapter4-scheme-d-gru-cppo-v2/plan_check.json": "65267a3dc595a91fb810c7cf30b1d3c09df2a383c1a6e8e45c88b76851ba6ba1"
+  },
+  "checks": [
+    "All V1 signed subjects and original replay verified",
+    "18 immutable source hashes, exact 15-state kernel and resources",
+    "10 paired initial CPPO/GRU tensor groups and source checkpoints",
+    "separate forward/history checks against V1, and explicit trainability/buffer scope"
+  ],
+  "seconds": 0.4535820831079036
+}

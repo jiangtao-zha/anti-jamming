@@ -1,0 +1,18 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V2",
+  "run_id": "chapter4-scheme-d-gru-cppo-v2",
+  "input_version": "67025a5effd09e66312a78856a61b63bd1513bbd",
+  "verdict": "PASS",
+  "native_independent_agent": false,
+  "subjects": {
+    "TASK.md": "e0d27743427350bbadb892a57a495505baf8b6067c9f4b4cc808746968e7df70",
+    "PLAN.md": "75a2c8e3be303ab1b6b805fa9e6112fa3405ece0422c95722486db0dc49c1127"
+  },
+  "checks": [
+    "old V1 four-stage replay passed",
+    "3 equal fixed-budget fits per seed/observation",
+    "no test generation before selection",
+    "same new PPO objective and explicit trainability/buffers",
+    "five seed pairs and every 16 scenario retained"
+  ]
+}

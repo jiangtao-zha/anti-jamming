@@ -1,0 +1,76 @@
+{
+  "01_network_trainability": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/module_summary.csv": "40852711c289c673c45b2aa0b6203ea22f8ca52227521438cdee2b61c9dbc6a8",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage1/config.json": "c9d934920c06cc1bd6a6e050b8e2b32e6d0327cb9925b2b9f734535d77d6bb36"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/01_network_trainability.png": "7769e09cc29b8c259f9afba6ce06dc419d9c701ad571081f5078c5bd99e1f1e6",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/01_network_trainability.pdf": "57ff6e3b3a43da29db123425889a53f363752a31895aad90fc12ed7d6bbd00a2"
+    }
+  },
+  "02_training_validation_convergence": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/curve_summary.csv": "23b11ab6406568148385f385c782bad2de90c70526677eaea47256589fe57233"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/02_training_validation_convergence.png": "206528a31cc526ecd1f59c3d237a16a5decf87395c08ce827a23c2e38378b0e2",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/02_training_validation_convergence.pdf": "3467cb92acbe0192252903e883b965fca0eaef1e96218d452ee7a7bd31f36ee4"
+    }
+  },
+  "03_reward_by_missing_rate": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/rate_summary.csv": "b78ead12b4c35a102d71833188bf30254a5efd01eec4a7fd842479fe4a890558"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/03_reward_by_missing_rate.png": "208cff135fcd4dd197c4f2812ad9cdcf789b74a1ae09a9b06b86ecbdd07e8251",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/03_reward_by_missing_rate.pdf": "f541e598b31f03919cb2015fa109cf27727cbe9078f82f9f809c0114b9359d25"
+    }
+  },
+  "04_route_accuracy_by_missing_rate": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/rate_summary.csv": "b78ead12b4c35a102d71833188bf30254a5efd01eec4a7fd842479fe4a890558"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/04_route_accuracy_by_missing_rate.png": "835cbc5f55a637cc77cb6a52b3d5340e14b8a08c88005c48ddca63f591d99789",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/04_route_accuracy_by_missing_rate.pdf": "87c0806117d040202a0e46826775ab344e061b83a19b4e0857a3e8bc99e8fe37"
+    }
+  },
+  "05_continuous_parameter_gain": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/nonzero_summary.csv": "f4aebe3043c10d76e37d612fe4759682dc35af687bc2dd76a28e47667b6fa2f8"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/05_continuous_parameter_gain.png": "2d77ab16ea3195e115f0613d3401d04bfc88726d73e171e213755f5d5961cb5a",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/05_continuous_parameter_gain.pdf": "544513a3f4fa2b8e4d2926ea329febdabdbf3a58d1cbba59bdfe650a4e60b797"
+    }
+  },
+  "06_burst_length_performance": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/burst_summary.csv": "73d0dc0f4e4f0f5f808f5da25692b3f8fb1007fd362d3748b1e166f391af6864"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/06_burst_length_performance.png": "d17d84f2a97a8c62202507b956b4ba1e855a41b270bb8714490282bcc03ad18f",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/06_burst_length_performance.pdf": "bb984f624edfc5cdd5dcca8f825e0dda437d235f285bd472457568e3cf2e47aa"
+    }
+  },
+  "07_seed_stability": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/seed_summary.csv": "fbf677a0a4a31ab09045ce93ada294f50329056ed50843bf26dbb35044304ed0",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/paired_by_seed.csv": "d477c4a7b97763d67f4e173b75de4f66c30473837250349f77381bb75f4ae9d2"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/07_seed_stability.png": "18997ef668eb35b0287fbfde9fe0243c4fdbbd8e4ec150578f57ece2587b76ba",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/07_seed_stability.pdf": "530a6117f5a7a1d4e1b74094e62971300afb1229a96634bfbabca4e9a530cbb2"
+    }
+  },
+  "08_complete_observation_retention": {
+    "sources": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/retention_summary.csv": "5dc5c0823d99ef1cff722f7e42fef40d69e24f3116ff3c2bf12dbb311fb33d26"
+    },
+    "files": {
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/08_complete_observation_retention.png": "9c9cbba2b6c5d73e5b0cad95f80e08dd113a34c413d5e73929e1cdf9d1c326fe",
+      "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage4/figures/08_complete_observation_retention.pdf": "db954020c65928687b3dfdc57681328770acbaf5f74dad22feafe8c697291e58"
+    }
+  }
+}

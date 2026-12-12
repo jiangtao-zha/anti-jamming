@@ -1,0 +1,221 @@
+{
+  "feedback_id": "F-CH4-V2-001",
+  "stage": 2,
+  "observation": "Module norm computed by sum of float32 squared elements; torch.clip_grad_norm_ uses per-tensor vector_norm and different float32 reduction ordering. Gradient magnitude and frozen-group tests unchanged.",
+  "absolute_max": 6.354677765685324e-05,
+  "relative_max": 5.815233618721147e-06,
+  "float32_epsilon": 1.1920928955078125e-07,
+  "records": [
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-42/complete/A/updates.npz",
+      "sha256": "afb469c04d4948da246a2b3c81bafc3069ff47078a677f11e800ccf6a1bc8b46",
+      "max_absolute": 1.3560211034047143e-06,
+      "max_relative": 8.336192710528463e-07,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-42/complete/B/updates.npz",
+      "sha256": "1c0c027376a866ad20d5c8e4706d365d0aa6f9c0e20c65d4a1eff0203a0d272a",
+      "max_absolute": 1.3054953463154106e-05,
+      "max_relative": 4.56238935712212e-06,
+      "failed_old_tolerance": 25
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-42/complete/C/updates.npz",
+      "sha256": "c244087e85b9dd3fa226bd21af6a0376c58ff694e5280b9538cedfb82e8a5b50",
+      "max_absolute": 6.354677765685324e-05,
+      "max_relative": 3.5707552811541973e-06,
+      "failed_old_tolerance": 3
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-42/partial/A/updates.npz",
+      "sha256": "f71bcc2df8562696d965c5f53628e4c13a7006bb8a59ce64027ddb5616bc9181",
+      "max_absolute": 9.033905756794525e-07,
+      "max_relative": 1.0281580123856578e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-42/partial/B/updates.npz",
+      "sha256": "2d1ba5c51a2674d27390fd9bef7055aefb0f74c4b9a46112f47858995f7fa9cc",
+      "max_absolute": 1.2905326141066098e-05,
+      "max_relative": 4.0045931059107955e-06,
+      "failed_old_tolerance": 11
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-42/partial/C/updates.npz",
+      "sha256": "cd30fa4f434f9ba3e1a52d67642d5b06e6787a2145c4da0a6d7094c86723ca3a",
+      "max_absolute": 4.244640631156926e-05,
+      "max_relative": 3.5453879470922876e-06,
+      "failed_old_tolerance": 1
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-43/complete/A/updates.npz",
+      "sha256": "e719b0b0bc2d056a70ffeecb6e4bc8dfc6f09154156aeac2d9e3f74758570f62",
+      "max_absolute": 5.565813316898982e-07,
+      "max_relative": 6.200129323104367e-07,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-43/complete/B/updates.npz",
+      "sha256": "589143c125211207617c53c1418a5577720d07786931fabb641ce4b8a1c95aa1",
+      "max_absolute": 4.25952536842189e-06,
+      "max_relative": 2.1866173294347134e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-43/complete/C/updates.npz",
+      "sha256": "6532769ea266828438d424a5cbbecabcc11fd9608c076f92ea5b1be92027569f",
+      "max_absolute": 6.0226136486818405e-06,
+      "max_relative": 2.2608492506423785e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-43/partial/A/updates.npz",
+      "sha256": "e9e642b3f7a2e6683d3b7ecdf1feffe72ef1b673b17f664722075d30f870cfea",
+      "max_absolute": 1.391828998720257e-06,
+      "max_relative": 1.0871140576543596e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-43/partial/B/updates.npz",
+      "sha256": "e927922efd25b40488e18c6b32982cac139f36611c98d8ff9ec1ae37078ff295",
+      "max_absolute": 5.453388045140173e-06,
+      "max_relative": 2.4305370843906877e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-43/partial/C/updates.npz",
+      "sha256": "8db5a8379e7d3921362f3350bb39d8c7f109d2714a450dc94fb61836169584d4",
+      "max_absolute": 7.764709492708022e-06,
+      "max_relative": 2.253959332308899e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-44/complete/A/updates.npz",
+      "sha256": "adef202808fbdf07a1f9251af1ab51aa78c7cd040de80ae0faeb27208ba31939",
+      "max_absolute": 6.022337146749379e-07,
+      "max_relative": 9.536418062965481e-07,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-44/complete/B/updates.npz",
+      "sha256": "8957f87ad79df25fabbc4942092ee06f87f91893e0417a49135f6c0256b20602",
+      "max_absolute": 6.070488818288311e-06,
+      "max_relative": 2.9234303628848518e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-44/complete/C/updates.npz",
+      "sha256": "0296d21f510b536ad0f07e0915e0194387c6bb8760b6b31718d01e4cd64bbd14",
+      "max_absolute": 9.834953733189877e-06,
+      "max_relative": 1.5816597323135124e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-44/partial/A/updates.npz",
+      "sha256": "a74115864cb62bc1e4d7da16a599783f7758dfad3e6f0fbbb6afb2bf429af718",
+      "max_absolute": 1.202805796962636e-06,
+      "max_relative": 1.0558611893817652e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-44/partial/B/updates.npz",
+      "sha256": "e0a41c9e976152ba3f681c415d0ef1a60eadf74d7f9595ca0c8ed9a4f67b0467",
+      "max_absolute": 4.644551225396754e-06,
+      "max_relative": 1.7828963530220581e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-44/partial/C/updates.npz",
+      "sha256": "a6c3348daf9222c900aa679609a0e0eaca7edbe0a145b2cf9201b723b653e759",
+      "max_absolute": 8.080237114960198e-06,
+      "max_relative": 1.7181152646075856e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-45/complete/A/updates.npz",
+      "sha256": "1b7551c1341985cfd8a315bd69914a71dbe74a48a5c365e3a693b828328c1c2f",
+      "max_absolute": 1.0645786987506511e-06,
+      "max_relative": 8.592189733795134e-07,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-45/complete/B/updates.npz",
+      "sha256": "5468cdcc9cc606ef411b53df74adc9360062604449031879b9c43ca023e0cdac",
+      "max_absolute": 6.690861941827109e-06,
+      "max_relative": 2.7349086841327915e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-45/complete/C/updates.npz",
+      "sha256": "5427e69ae8ecdef0062cf3c14f5805a31469a87092a58b7975ac6157e7d7308b",
+      "max_absolute": 1.9384916964071408e-05,
+      "max_relative": 2.4324081596822044e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-45/partial/A/updates.npz",
+      "sha256": "eca1eb3bf3af4d95decda2b650a598b2fac13679becdddcf62f0299c9f453356",
+      "max_absolute": 2.336891732568347e-06,
+      "max_relative": 7.255023448127672e-07,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-45/partial/B/updates.npz",
+      "sha256": "42b669516ea1417108fc64d72a5e8c58ede1a8457a2eb0e482e899d47bfc14f8",
+      "max_absolute": 5.9096759894572415e-06,
+      "max_relative": 3.328773903881131e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-45/partial/C/updates.npz",
+      "sha256": "12ce470c5def316f7ecda2d6340f47d39d63cb8d67fe0a9459d87b6e0160899a",
+      "max_absolute": 2.305415646830511e-05,
+      "max_relative": 2.268790869482309e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-46/complete/A/updates.npz",
+      "sha256": "17901275bf4d7ae69aebe106602b7f5973ae35c376326056213f530b1baa4705",
+      "max_absolute": 3.7927665241799247e-07,
+      "max_relative": 6.370426612964786e-07,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-46/complete/B/updates.npz",
+      "sha256": "c80dee1cf01883dd34ac7177bdbd6f7fee6d8db13e124b0bd0e0f5414c6138af",
+      "max_absolute": 8.783687911240179e-06,
+      "max_relative": 3.807435201510773e-06,
+      "failed_old_tolerance": 2
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-46/complete/C/updates.npz",
+      "sha256": "02915f46fbcbbb927f0282b3ebaaa3047e840fc9afb2ac8b4782d12a9a8136be",
+      "max_absolute": 4.416446074984037e-05,
+      "max_relative": 5.423127448422223e-06,
+      "failed_old_tolerance": 7
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-46/partial/A/updates.npz",
+      "sha256": "03f2eb54be0c2540b834f8a968c7149a30b4cbae29bff757064041ffd7a75c56",
+      "max_absolute": 5.264037519214781e-07,
+      "max_relative": 1.1156239957326973e-06,
+      "failed_old_tolerance": 0
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-46/partial/B/updates.npz",
+      "sha256": "7d313081367f4c5701e22651b2b8702fa74cb28aa5534f55f74498d05f11a0e2",
+      "max_absolute": 8.741208127549527e-06,
+      "max_relative": 3.751230294199195e-06,
+      "failed_old_tolerance": 2
+    },
+    {
+      "file": "results/workflow/chapter4-scheme-d-gru-cppo-v2/stage2/fits/seed-46/partial/C/updates.npz",
+      "sha256": "d566f604113d17df95d50ca17e53987060907230a30b090d17287f7e31e02ba9",
+      "max_absolute": 4.995285626918644e-05,
+      "max_relative": 5.815233618721147e-06,
+      "failed_old_tolerance": 4
+    }
+  ],
+  "verifier_before_sha256": "6d736a4bf02179837e1cd011cacfe0889e7814c411a035da2be9d5562194fd2b"
+}

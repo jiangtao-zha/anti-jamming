@@ -1,0 +1,216 @@
+{
+  "task_id": "CH4-D-GRU-CPPO-V2",
+  "run_id": "chapter4-scheme-d-gru-cppo-v2",
+  "input_version": "67025a5effd09e66312a78856a61b63bd1513bbd",
+  "scope": "independent synthetic office tickets, Scheme D only",
+  "pairs": [
+    [
+      42,
+      1701
+    ],
+    [
+      43,
+      1702
+    ],
+    [
+      44,
+      1703
+    ],
+    [
+      45,
+      1704
+    ],
+    [
+      46,
+      1705
+    ]
+  ],
+  "observations": [
+    "partial",
+    "complete"
+  ],
+  "scenarios": [
+    {
+      "key": "complete_00_0",
+      "mode": "complete",
+      "rate": 0,
+      "block": 0
+    },
+    {
+      "key": "random_10_0",
+      "mode": "random",
+      "rate": 0.1,
+      "block": 0
+    },
+    {
+      "key": "random_30_0",
+      "mode": "random",
+      "rate": 0.3,
+      "block": 0
+    },
+    {
+      "key": "random_50_0",
+      "mode": "random",
+      "rate": 0.5,
+      "block": 0
+    },
+    {
+      "key": "burst_10_1",
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 1
+    },
+    {
+      "key": "burst_10_2",
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 2
+    },
+    {
+      "key": "burst_10_4",
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 4
+    },
+    {
+      "key": "burst_10_8",
+      "mode": "burst",
+      "rate": 0.1,
+      "block": 8
+    },
+    {
+      "key": "burst_30_1",
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 1
+    },
+    {
+      "key": "burst_30_2",
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 2
+    },
+    {
+      "key": "burst_30_4",
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 4
+    },
+    {
+      "key": "burst_30_8",
+      "mode": "burst",
+      "rate": 0.3,
+      "block": 8
+    },
+    {
+      "key": "burst_50_1",
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 1
+    },
+    {
+      "key": "burst_50_2",
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 2
+    },
+    {
+      "key": "burst_50_4",
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 4
+    },
+    {
+      "key": "burst_50_8",
+      "mode": "burst",
+      "rate": 0.5,
+      "block": 8
+    }
+  ],
+  "modes": {
+    "A": [
+      "gru"
+    ],
+    "B": [
+      "gru",
+      "route_head",
+      "mean_head",
+      "scale_head",
+      "critic"
+    ],
+    "C": [
+      "gru",
+      "feature",
+      "actor_shared",
+      "route_head",
+      "mean_head",
+      "scale_head",
+      "critic"
+    ]
+  },
+  "learning_rates": {
+    "gru": 0.002,
+    "feature": 0.0001,
+    "actor_shared": 0.0001,
+    "route_head": 0.0001,
+    "mean_head": 0.0003,
+    "scale_head": 0.0003,
+    "critic": 0.0001
+  },
+  "gru_window": 8,
+  "gru_hidden": 32,
+  "gru_historical_max_epochs": 48,
+  "batch": 256,
+  "episodes_per_rollout": 16,
+  "ppo_epochs": 3,
+  "passes": 4,
+  "rollouts": 400,
+  "steps_per_fit": 102400,
+  "adam_steps_per_fit": 1200,
+  "validation_updates": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400
+  ],
+  "train_episodes": 100,
+  "validation_episodes": 80,
+  "test_episodes": 191,
+  "test_repeats": 5,
+  "train_seeds": {
+    "1701": 221701,
+    "1702": 221702,
+    "1703": 221703,
+    "1704": 221704,
+    "1705": 221705
+  },
+  "validation_seeds": {
+    "1701": 231701,
+    "1702": 231702,
+    "1703": 231703,
+    "1704": 231704,
+    "1705": 231705
+  },
+  "test_seed": 240001,
+  "test_mask_seed": 250001,
+  "schedule_seed": 260001,
+  "objective": "V7 split clipped PPO, original reward and GAE, value clipping, discrete entropy; no added reward/supervision",
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "entropy_coef": 0.01,
+  "value_clip_eps": 0.2,
+  "grad_clip": 0.5,
+  "selection": "max validation mean reward over 15 nonzero scenarios (all positions), earliest tie; 0 checkpoint included",
+  "normalization": "eval for all; running buffers fixed; only C affine parameters trainable",
+  "A0": "V1 archived task GRU + V7 CPPO untouched; A/B/C same A0 weights initially",
+  "single_agent": true,
+  "no_search": true,
+  "task_sha256": "e0d27743427350bbadb892a57a495505baf8b6067c9f4b4cc808746968e7df70",
+  "plan_sha256": "75a2c8e3be303ab1b6b805fa9e6112fa3405ece0422c95722486db0dc49c1127"
+}

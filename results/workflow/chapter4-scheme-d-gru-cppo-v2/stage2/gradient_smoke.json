@@ -1,0 +1,98 @@
+[
+  {
+    "seed": 42,
+    "observation": "partial",
+    "mode": "A",
+    "loss": 4.4854278564453125,
+    "gradient_norms": {
+      "gru": 0.6447231534447689,
+      "feature": 0.0,
+      "actor_shared": 0.0,
+      "route_head": 0.0,
+      "mean_head": 0.0,
+      "scale_head": 0.0,
+      "critic": 0.0
+    },
+    "optimizer_steps": 0
+  },
+  {
+    "seed": 42,
+    "observation": "partial",
+    "mode": "B",
+    "loss": 4.4854278564453125,
+    "gradient_norms": {
+      "gru": 0.6447231534447689,
+      "feature": 0.0,
+      "actor_shared": 0.0,
+      "route_head": 0.288144963085146,
+      "mean_head": 3.6638785582450923,
+      "scale_head": 0.47344051026104905,
+      "critic": 8.564942684557328
+    },
+    "optimizer_steps": 0
+  },
+  {
+    "seed": 42,
+    "observation": "partial",
+    "mode": "C",
+    "loss": 4.4854278564453125,
+    "gradient_norms": {
+      "gru": 0.6447231534447689,
+      "feature": 19.726841873607892,
+      "actor_shared": 3.058107640288336,
+      "route_head": 0.288144963085146,
+      "mean_head": 3.6638785582450923,
+      "scale_head": 0.47344051026104905,
+      "critic": 8.564942684557328
+    },
+    "optimizer_steps": 0
+  },
+  {
+    "seed": 42,
+    "observation": "complete",
+    "mode": "A",
+    "loss": 4.43286657333374,
+    "gradient_norms": {
+      "gru": 0.6762787491208053,
+      "feature": 0.0,
+      "actor_shared": 0.0,
+      "route_head": 0.0,
+      "mean_head": 0.0,
+      "scale_head": 0.0,
+      "critic": 0.0
+    },
+    "optimizer_steps": 0
+  },
+  {
+    "seed": 42,
+    "observation": "complete",
+    "mode": "B",
+    "loss": 4.43286657333374,
+    "gradient_norms": {
+      "gru": 0.6762787491208053,
+      "feature": 0.0,
+      "actor_shared": 0.0,
+      "route_head": 0.27298093127036577,
+      "mean_head": 3.5004541919829344,
+      "scale_head": 0.44611397570439965,
+      "critic": 8.265807175025875
+    },
+    "optimizer_steps": 0
+  },
+  {
+    "seed": 42,
+    "observation": "complete",
+    "mode": "C",
+    "loss": 4.43286657333374,
+    "gradient_norms": {
+      "gru": 0.6762787491208053,
+      "feature": 19.502168546278632,
+      "actor_shared": 2.9011225549096666,
+      "route_head": 0.27298093127036577,
+      "mean_head": 3.5004541919829344,
+      "scale_head": 0.44611397570439965,
+      "critic": 8.265807175025875
+    },
+    "optimizer_steps": 0
+  }
+]
