@@ -2,6 +2,38 @@
 
 本项目包含雷达信号仿真、干扰与抗干扰模块、统一的离线评测，以及基于 PPO 的决策试验。各模块通过统一适配器组合测试，生成的样本和评分用于后续的单步与多步决策对照。
 
+## 当前进度与下次接续（2027-01-01）
+
+**当前阶段为论文合稿与证据核对。** 第 3、4 章的方案 D 合成实验已完成，论文稿、技术档案及 11 张配图已整理。继续写作请从[论文材料索引](https://github.com/jiangtao-zha/anti-jamming/blob/task/chapter3-chapter4-research-summary-v3/论文材料索引.md)进入。论文稿基准为 `244263c`，独立材料包为 `d3f4393`，补充第三章 V3 记录后的索引为 `932653a`。
+
+| 章节 | 论文正文与配图 | 合稿时需要保留的结论 |
+| --- | --- | --- |
+| 第 3 章 | [完整观测下的联合决策（5 图）](https://github.com/jiangtao-zha/anti-jamming/tree/task/chapter3-chapter4-research-summary-v3/第3章_论文材料) | 在默认预算下，同路由替换预算的平均收益为 +0.01751。固定预算提高 5% 或 10% 后，平均奖励排序反转。 |
+| 第 4 章 | [不完整观测下的时序补偿（6 图）](https://github.com/jiangtao-zha/anti-jamming/tree/task/chapter3-chapter4-research-summary-v3/第4章_论文材料) | 整帧缺测时，固定决策器的任务感知 GRU 平均恢复 50.68% 的奖励损失，主要改善路由。部分缺测保留类别码时，零填充表现更好。 |
+
+### 下次从这里开始
+
+1. 在原工作机打开 `results/workflow/thesis-summary-worktree`。该目录已检出论文分支。其他机器可在克隆后执行 `git switch task/chapter3-chapter4-research-summary-v3`。先用 `git status -sb` 核对分支与本地改动。
+2. 先读[绪论衔接说明](https://github.com/jiangtao-zha/anti-jamming/blob/task/chapter3-chapter4-research-summary-v3/docs/thesis/thesis_alignment.md)，再核对《第1章_绪论_论文排版稿》。重点区分预设离散参数组合与连续预算，并核对缺测标记、时间间隔是否实际输入模型。雷达抗干扰决策是研究背景，工单仿真结果不能推算雷达检测、测距或跟踪性能。
+3. 在论文分支的 `docs/thesis/chapter3_thesis.md` 和 `docs/thesis/chapter4_thesis.md` 修订正文。核查公式与数据时查阅同目录的两份 `research_summary.md`。定稿后同步两套独立材料，保留章内相对图片路径。第三章技术档案中原列为待核的 V3 报告已找回，合稿时按材料索引补正。
+
+### 主要分支
+
+| 分支 | 用途 |
+| --- | --- |
+| `main` | 仓库默认入口，保留基础框架 |
+| `feat/multi-agent-workflow` | 原工作机仓库根目录，维护实验协作与验收流程 |
+| `task/chapter3-chapter4-research-summary-v3` | **论文写作主分支**，含正文、实验索引、技术档案和独立材料包 |
+| `task/office-scheme-d-hybrid-v7` | 第三章正式评价与固定参数先验敏感性，基准 `0438edf` |
+| `task/office-scheme-d-hybrid-v3` | 第三章独立验证试验，保留负面结果，基准 `522b8d8` |
+| `task/chapter4-gru-adaptation` | 第四章早期 GRU 独立研究记录 |
+| `task/chapter4-scheme-d-gru-cppo-v1` | 冻结 CPPO，检验历史补偿贡献 |
+| `task/chapter4-scheme-d-gru-cppo-v2` | 比较冻结、局部解冻和全网更新 |
+| `task/chapter4-scheme-d-gru-cppo-v3` | 比较随机初始化与继承权重，V3-D 为综合性能候选 |
+| `task/chapter4-scheme-d-gru-cppo-v4` | 第四章统一独立测试与消融，基准 `eca808c` |
+
+远端整理后保留以上 10 个分支。其余 25 个已合并的阶段分支可按 `archive/原分支名` 从[归档标签](https://github.com/jiangtao-zha/anti-jamming/tags)追溯。
+
 ## 多 Agent 工作流
 
 > 按 AGENTS.md 选择研究或固定复跑流程。保留独立方案审查、结果验收、异常与复验记录。任务是……
